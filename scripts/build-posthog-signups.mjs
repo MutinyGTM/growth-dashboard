@@ -33,6 +33,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { isExcludedEmail } from './excluded-emails.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const FROM = '2026-10-21';
@@ -52,6 +53,8 @@ const ev = src.events.map((e) => ({ ...e, at: toPT(e.t), d: toPT(e.t).slice(0, 1
 // --- Signup rows.
 const rows = []; const byKey = new Map(); const byUid = new Map(); const emailOf = new Map();
 for (const e of ev) if (e.em && !emailOf.has(e.uid)) emailOf.set(e.uid, e.em);
+// Internal + blocked spam domains out (scripts/excluded-emails.mjs, Nov 30 2026).
+for (let i = ev.length - 1; i >= 0; i--) if (isExcludedEmail(emailOf.get(ev[i].uid))) ev.splice(i, 1);
 const addRow = (uid, co, at, kind, jt) => {
   const k = `${uid}|${co || ''}`;
   if (byKey.has(k)) return byKey.get(k);

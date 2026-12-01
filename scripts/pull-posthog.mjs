@@ -42,6 +42,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { readSrcJson } from './lib/read-src.mjs'; // real emails (src/*.json are masked)
+import { EXCLUDED_EMAIL_RX, notSpamSql } from './excluded-emails.mjs';
 
 if (existsSync('.env.local')) {
   for (const line of readFileSync('.env.local', 'utf8').split('\n')) {
@@ -61,7 +62,8 @@ const KEY = process.env.POSTHOG_PERSONAL_API_KEY;
 const OUT = 'src/beta-posthog.json';
 const ROLLOUT_UTC = '2026-10-21 01:00:00'; // = Kyle's dashboard 2240501 start (Oct 20 9 PM ET). Nick, Nov 7: match it exactly; anyone before Oct 21 00:00 ET is counted on Oct 21.
 const TZ = 'America/New_York';
-const INTERNAL_EMAIL_RX = /@(mutinyhq\.com|gomomentic\.com)$/i;
+// Internal + blocked spam domains (scripts/excluded-emails.mjs, Nov 30 2026).
+const INTERNAL_EMAIL_RX = EXCLUDED_EMAIL_RX;
 
 const STEPS = [
   ['org', "event = '[Activation] Organization Created'"],
@@ -115,6 +117,7 @@ WHERE timestamp >= toDateTime('${ROLLOUT_UTC}')
       AND timestamp >= toDateTime('${ROLLOUT_UTC}')
       AND NOT (toString(properties.email) ILIKE '%mutiny%')
       AND NOT (toString(properties.email) ILIKE '%@gomomentic.com')
+      ${notSpamSql('toString(properties.email)')}
   )${EXPORT_UIDS.length ? `
     OR coalesce(nullIf(toString(properties.user_id), ''), distinct_id) IN (${EXPORT_UIDS.map((u) => `'${u}'`).join(', ')})` : ''})
   AND person_id NOT IN COHORT 257060
@@ -203,6 +206,7 @@ WHERE timestamp >= toDateTime('${JOINS_FROM_UTC}')
   AND event = '[Activation] Organization Joined'
   AND NOT (toString(properties.email) ILIKE '%mutiny%')
   AND NOT (toString(properties.email) ILIKE '%@gomomentic.com')
+  ${notSpamSql('toString(properties.email)')}
 GROUP BY uid, co, join_type
 ORDER BY t
 LIMIT 100000`;
@@ -267,6 +271,7 @@ WHERE timestamp >= toDateTime('${SIGNUPS_FROM_UTC}')
   AND person_id NOT IN COHORT 257060
   AND NOT (coalesce(toString(person.properties.email), '') ILIKE '%mutiny%')
   AND NOT (coalesce(toString(person.properties.email), '') ILIKE '%@gomomentic.com')
+  ${notSpamSql("coalesce(toString(person.properties.email), '')")}
   AND ${UID_EXPR} IN (
     SELECT distinct_id FROM events
     WHERE timestamp >= toDateTime('${SIGNUPS_FROM_UTC}')
@@ -339,6 +344,7 @@ WHERE timestamp >= toDateTime('${A2_FROM_UTC}')
   AND person_id NOT IN COHORT 257060
   AND NOT (coalesce(toString(person.properties.email), '') ILIKE '%mutiny%')
   AND NOT (coalesce(toString(person.properties.email), '') ILIKE '%@gomomentic.com')
+  ${notSpamSql("coalesce(toString(person.properties.email), '')")}
 GROUP BY uid, co
 ORDER BY t
 LIMIT 100000`;
@@ -381,6 +387,7 @@ WHERE timestamp >= toDateTime('${ONB_FROM_UTC}')
   AND person_id NOT IN COHORT 257060
   AND NOT (coalesce(toString(person.properties.email), '') ILIKE '%mutiny%')
   AND NOT (coalesce(toString(person.properties.email), '') ILIKE '%@gomomentic.com')
+  ${notSpamSql("coalesce(toString(person.properties.email), '')")}
 GROUP BY k, uid, co
 ORDER BY t
 LIMIT 100000`;
@@ -419,6 +426,7 @@ WHERE timestamp >= toDateTime('${A2_FROM_UTC}')
   AND person_id NOT IN COHORT 257060
   AND NOT (coalesce(toString(person.properties.email), '') ILIKE '%mutiny%')
   AND NOT (coalesce(toString(person.properties.email), '') ILIKE '%@gomomentic.com')
+  ${notSpamSql("coalesce(toString(person.properties.email), '')")}
 GROUP BY uid, co
 ORDER BY t
 LIMIT 100000`;
@@ -453,7 +461,7 @@ FROM (
     AND timestamp < now()
     AND person_id NOT IN COHORT 257060
   GROUP BY person_id
-  HAVING NOT (em LIKE '%mutiny%') AND NOT (em LIKE '%@gomomentic.com')
+  HAVING NOT (em LIKE '%mutiny%') AND NOT (em LIKE '%@gomomentic.com') ${notSpamSql('em')}
 )
 GROUP BY d
 ORDER BY d

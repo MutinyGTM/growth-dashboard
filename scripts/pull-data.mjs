@@ -13,6 +13,7 @@
 import { writeFileSync, readFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { readXlsx } from './lib/xlsx-lite.mjs';
+import { SPAM_DOMAINS } from './excluded-emails.mjs'; // blocked bot sign-up domains (Nov 30 2026)
 
 // --- Tiny inline dotenv loader (no extra dep) ------------------------------
 if (existsSync('.env.local')) {
@@ -432,7 +433,7 @@ async function fetchAmplitude() {
   // test account, Nick Oct 20). "mutinyhq" is redundant
   // with "mutiny" as a substring match, but listing both keeps our pull a
   // literal mirror of the chart's filter config.
-  const emailFilter = { group_type: 'User', subprop_op: 'does not contain', subprop_key: 'email', subprop_type: 'event', subprop_value: ['mutinyhq', 'mutiny', 'gomomentic'] };
+  const emailFilter = { group_type: 'User', subprop_op: 'does not contain', subprop_key: 'email', subprop_type: 'event', subprop_value: ['mutinyhq', 'mutiny', 'gomomentic', ...SPAM_DOMAINS] };
 
   // Behavioral cohort "Ever completed [Onboarding] Company Setup Complete"
   // (org-creators). Used to filter the Signups-by-Team split to users who set
@@ -479,7 +480,7 @@ async function fetchAmplitude() {
   const eventWithRefFilter = {
     event_type: '[Onboarding] Company Setup Complete',
     filters: [
-      { subprop_op: 'does not contain', subprop_key: 'email',           subprop_type: 'event', subprop_value: ['mutinyhq', 'mutiny', 'gomomentic'] },
+      { subprop_op: 'does not contain', subprop_key: 'email',           subprop_type: 'event', subprop_value: ['mutinyhq', 'mutiny', 'gomomentic', ...SPAM_DOMAINS] },
       { subprop_op: 'is not',           subprop_key: 'referral_source', subprop_type: 'event', subprop_value: ['(none)'] },
     ],
     group_by: [{ type: 'event', value: 'referral_source' }],
@@ -620,7 +621,7 @@ async function fetchAmplitude() {
   try {
     const csEvent = {
       event_type: '[Onboarding] Company Setup Complete',
-      filters: [{ subprop_op: 'does not contain', subprop_key: 'email', subprop_type: 'event', subprop_value: ['mutinyhq', 'mutiny', 'gomomentic'] }],
+      filters: [{ subprop_op: 'does not contain', subprop_key: 'email', subprop_type: 'event', subprop_value: ['mutinyhq', 'mutiny', 'gomomentic', ...SPAM_DOMAINS] }],
     };
     const cs = await ampSegmentation({ event: csEvent, start: WINDOW_START, end: WINDOW_END, interval: 1, metric: 'uniques' });
     const csSeries = cs?.data?.series?.[0] ?? [];
@@ -1112,7 +1113,7 @@ async function fetchHubspot() {
   const endCompact   = ymdCompact(WINDOW_END);
   const isoToCompact = (iso) => (iso || '').slice(0, 10).replaceAll('-', '');
 
-  const TEST_EMAIL_RX = /mutiny|kedwardsfake|gomomentic/i; // + Momentic test account (Nick, Oct 20)
+  const TEST_EMAIL_RX = new RegExp(`mutiny|kedwardsfake|gomomentic|${SPAM_DOMAINS.map((d) => d.replace(/\./g, '\\.')).join('|')}`, 'i'); // + Momentic test account (Nick, Oct 20)
 
   const meetings = [];
   for (const c of contacts) {

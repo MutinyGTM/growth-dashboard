@@ -21,7 +21,7 @@
 //   2. Walk CATEGORIZATION_RULES top-to-bottom. FIRST regex that matches wins.
 //      → Order is the whole game. More specific / higher-priority patterns sit
 //        above generic ones so they claim the response first.
-//   3. Empty/whitespace input, or nothing matched → 'Other / Unparseable'.
+//   3. Empty/whitespace input, or nothing matched → 'Somewhere else'.
 //
 // WHY THE ORDER IS WHAT IT IS (the non-obvious precedence decisions)
 //   • Influencer/Community named signals (30MPC, MKT1, podcasts…) are checked
@@ -37,7 +37,7 @@
 //
 // THE 9 BUCKETS (a value is ALWAYS assigned; there is no "uncategorized"):
 //   Word of Mouth · Search · AEO · Influencer / Community · YC · Social ·
-//   Email · Joke / Invalid · Other / Unparseable
+//   Email · Joke / Invalid · Somewhere else (was "Other / Unparseable" until Nov 30 2026)
 // ===========================================================================
 
 // Known employer/customer mentions that indicate "heard from coworkers at this
@@ -71,7 +71,8 @@ const CATEGORIZATION_RULES = [
 
   // ── 5. Influencer / Community — broader community / course / content signals
   //       (checked after the high-priority named signals above).
-  { match: /\bhbs\b|alumni|community|\bjaleh\b|wes\s?bush|joel\s?klettke|patrick\s?collins|inbound\s?conference|\bwebinar\b|\bacademy\b|long\s?time\s?listener|^content$|par\s?une\s?formation/i,
+  //       "An event" (Nick, Nov 30 2026) lands here too.
+  { match: /\bhbs\b|alumni|community|\bevents?\b|\bjaleh\b|wes\s?bush|joel\s?klettke|patrick\s?collins|inbound\s?conference|\bwebinar\b|\bacademy\b|long\s?time\s?listener|^content$|par\s?une\s?formation/i,
     bucket: 'Influencer / Community' },
 
   // ── 6. Email — any email mention (incl. typos emial / emai, e-mail, bare
@@ -122,13 +123,13 @@ function normalizeReferralSource(raw) {
 
 // Resolve one raw free-text response → one bucket name. First match wins.
 function categorizeReferralSource(raw) {
-  if (!raw) return 'Other / Unparseable';
+  if (!raw) return 'Somewhere else';
   const normalized = normalizeReferralSource(raw);
-  if (!normalized) return 'Other / Unparseable';
+  if (!normalized) return 'Somewhere else';
   for (const rule of CATEGORIZATION_RULES) {
     if (rule.match.test(normalized)) return rule.bucket;
   }
-  return 'Other / Unparseable';
+  return 'Somewhere else';
 }
 
 // The 9 buckets, in dashboard legend order. Colors are Mutiny-brand tokens in
@@ -142,7 +143,7 @@ const BUCKET_DEFINITIONS = [
   { name: 'Social' },
   { name: 'Email' },
   { name: 'Joke / Invalid' },
-  { name: 'Other / Unparseable' },
+  { name: 'Somewhere else' },
 ];
 
 export {

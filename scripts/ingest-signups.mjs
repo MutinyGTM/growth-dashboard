@@ -59,6 +59,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { readSrcJson } from './lib/read-src.mjs'; // real emails (src/*.json are masked)
+import { isExcludedEmail } from './excluded-emails.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const arg = process.argv[2] || 'data/data-queries';
@@ -136,8 +137,8 @@ let AMP_EVENTS = null; // coverage of data/amplitude/signup_events.json, if pull
 let INTERNAL_EXCLUDED = 0; // internal signups dropped (INTERNAL_EMAIL_RX)
 // Internal / test accounts left out everywhere: @mutinyhq.com (Nick, Oct 7) and
 // @gomomentic.com, the Momentic automated-testing account (Nick, Oct 20).
-const INTERNAL_EMAIL_RX = /@(mutinyhq|gomomentic)\.com$/i;
-const isInternalEmail = (e) => INTERNAL_EMAIL_RX.test((e || '').trim());
+// Nov 30 2026: plus blocked spam/bot domains — list in scripts/excluded-emails.mjs.
+const isInternalEmail = isExcludedEmail;
 let MEETINGS_FROM = null; // first day in the meeting export (when meeting capture is tracked from)
 let EMAILS_FROM = null; // first day in the email delivery export
 // First day in each onboarding export (dashboard footer "data coverage", Oct 20).
@@ -189,7 +190,7 @@ if (src.endsWith('.csv')) {
   const isInternal = (r) => isInternalEmail(r.email);
   const base = allRows.filter((r) => !isInternal(r));
   INTERNAL_EXCLUDED = allRows.length - base.length;
-  console.log(`  excluded ${INTERNAL_EXCLUDED} internal signups (@mutinyhq.com, @gomomentic.com)`);
+  console.log(`  excluded ${INTERNAL_EXCLUDED} internal + spam signups (scripts/excluded-emails.mjs)`);
   HAS_CO_NAME = base.length > 0 && 'company_name' in base[0];
   // New onboarding backfill (Nick, Oct 23): from Oct 21, 2026 (Eastern day,
   // the new-onboarding launch) the new flow leaves user_signups.company_id
