@@ -3686,8 +3686,23 @@ function AllUsersWeeklyCard() {
       footnote={`Everyone in the sign up export (Metabase) in each ${M.grainEach}, on Eastern days: org creators (first person on a new company) plus joiners (joined an existing company by invite, domain match or unknown method). This is wider than Sign ups: from ${monDay(PH_SIGNUP_CUTOVER)} Sign ups only count people PostHog saw fire Organization Created, so org creators it missed (e.g. existing users creating another company) are here but not there. Repeat sign ups by the same person count (two companies = twice), except people on ${CONSOLIDATE_MULTI_ORG_DOMAINS.map((d) => `@${d}`).join(', ')}, counted once (Nov 22 2026). Internal (@mutinyhq.com, @gomomentic.com), ${SPAM_NOTE} and never-completed sign ups are left out. ${lineWeekNote(M)}${M.SHOWS_CUR ? ' (dotted)' : ''}`}
     >
       <StatRow delta={<Delta value={pctChange(WINDOW.allUsers, WINDOW.allUsersPrev)} />}>
-        <Stat label={`Actual · ${range}`} value={fmtInt(P.total)} explain={`${fmtInt(P.total)} users from ${range} = ${fmtInt(P.signups)} sign ups + ${fmtInt(P.joiners)} joiners + ${fmtInt(P.otherCreators)} other org creators.${consolidatedNote(P.consolidated)} ${fmtInt(WINDOW.allUsersPrev)} in the ${M.prior}.`} />
-        <Stat label="Joiners" value={fmtInt(P.joiners)} explain={`${fmtInt(P.joiners)} people joined an existing company from ${range} (${fmtPct(pct(P.joiners, P.total), 0)} of total users).`} />
+        {/* Nick (Nov 30): Joiners stat removed; the breakdown lives in the hover on Actual. */}
+        <Stat label={`Actual · ${range}`} value={fmtInt(P.total)} explain={(
+          <span style={{ display: 'block' }}>
+            <span style={{ display: 'block', marginBottom: 6 }}>{fmtInt(P.total)} users from {range}:</span>
+            {[['Sign ups', P.signups], ['Joiners', P.joiners], ['Other org creators', P.otherCreators]].map(([k, v]) => (
+              <span key={k} style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
+                <span>{k}</span><span style={tabular}>{fmtInt(v)} <span style={{ color: C.muted }}>({fmtPct(pct(v, P.total), 0)})</span></span>
+              </span>
+            ))}
+            <span style={{ display: 'flex', justifyContent: 'space-between', gap: 12, borderTop: `1px solid ${C.grid}`, marginTop: 4, paddingTop: 4, fontWeight: 600 }}>
+              <span>Total users</span><span style={tabular}>{fmtInt(P.total)}</span>
+            </span>
+            {(P.consolidated || !M.noPrior) && (
+              <span style={{ display: 'block', marginTop: 6, color: C.muted }}>{consolidatedNote(P.consolidated).trim()}{!M.noPrior ? ` ${fmtInt(WINDOW.allUsersPrev)} in the ${M.prior}.` : ''}</span>
+            )}
+          </span>
+        )} />
       </StatRow>
       <Legend items={[{ label: `Total users (${M.grainAdj})`, color: C.black, line: true }]} />
       <ZoomContainer height={220}>
@@ -3723,6 +3738,26 @@ const RECENT_SEGMENTS = [
   { value: 'joiners', label: 'Joiners', noun: 'joiners', filter: (s) => Boolean(s.jx) },
 ];
 const RECENT_SIGNUP_DAYS = 7;
+// Email search (Nick, Nov 30). Emails on the page are masked (first letter +
+// •••••@domain, public repo), so a full address is matched on its first letter
+// + domain ("jane@acme.com" → j•••••@acme.com); a bare word ("acme") matches
+// anywhere in the masked email or the user id.
+const userSearchMatcher = (raw) => {
+  const q = (raw || '').trim().toLowerCase();
+  if (!q) return null;
+  const at = q.indexOf('@');
+  return (s) => {
+    const em = (s.email || '').toLowerCase();
+    if (at >= 0) {
+      const local = q.slice(0, at); const dom = q.slice(at + 1);
+      const eAt = em.indexOf('@');
+      if (eAt < 0) return false;
+      const emDom = em.slice(eAt + 1);
+      return (!local || em[0] === local[0]) && (!dom || emDom.startsWith(dom));
+    }
+    return em.includes(q) || (s.uid || '').toLowerCase().includes(q);
+  };
+};
 function RecentSignupsCard() {
   const [open, setOpenState] = useState(() => {
     try { return window.localStorage.getItem('beta-recent-signups-open') !== '0'; } catch (e) { return true; }
@@ -3734,7 +3769,12 @@ function RecentSignupsCard() {
   const from = addDays(DATA_END, -(RECENT_SIGNUP_DAYS - 1));
   const all = React.useMemo(() => allUsersIn(SIGNUP_COUNT_START, DATA_END), []);
   const signupRows = React.useMemo(() => signupsIn(SIGNUP_COUNT_START, DATA_END), []);
-  const rows = React.useMemo(() => (segKey === 'creators' ? signupRows : all.filter(seg.filter)), [all, signupRows, seg, segKey]);
+  const segRows = React.useMemo(() => (segKey === 'creators' ? signupRows : all.filter(seg.filter)), [all, signupRows, seg, segKey]);
+  const [query, setQuery] = useState('');
+  const rows = React.useMemo(() => {
+    const m = userSearchMatcher(query);
+    return m ? segRows.filter(m) : segRows;
+  }, [segRows, query]);
   const week = all.filter((s) => s.d >= from);
   const creators = signupsIn(from, DATA_END).length;
   const joinersWk = week.filter((s) => s.jx).length;
@@ -3762,14 +3802,29 @@ function RecentSignupsCard() {
         </button>
       </div>
       {open && (
-        <div style={{ marginTop: 14 }}>
+        <div style={{ marginTop: 14, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
           <ViewToggle value={segKey} onChange={setSeg} options={RECENT_SEGMENTS.map(({ value, label }) => ({ value, label }))} />
+          <div style={{ position: 'relative', flex: '0 1 280px', minWidth: 200 }}>
+            <input type="search" value={query} onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search by email" aria-label="Search users by email"
+              title="Emails are masked on this page, so a full address matches on its first letter + domain"
+              style={{ width: '100%', boxSizing: 'border-box', fontFamily: FONT_BODY, fontSize: 13, color: C.black, background: C.white, border: `1px solid ${C.lightGrey}`, borderRadius: 4, padding: '6px 10px', outline: 'none' }} />
+          </div>
+        </div>
+      )}
+      {open && query.trim() && (
+        <div style={{ marginTop: 8, fontFamily: FONT_BODY, fontSize: 12.5, color: C.muted }}>
+          {fmtInt(rows.length)} of {fmtInt(segRows.length)} {seg.noun} match “{query.trim()}”
         </div>
       )}
       {open && (rows.length ? (
         <OutcomeTable key={segKey} columns={columns} rows={rows} pageSize={10} noun={seg.noun} minWidth={640} rowKey={(s) => `${s.uid || s.email}|${s.co || ''}|${s.d}`} defaultSort={{ key: 'd', dir: -1 }} />
       ) : (
-        <div style={{ marginTop: 18, padding: '28px 20px', border: `1px dashed ${C.lightGrey}`, borderRadius: 4, fontFamily: FONT_BODY, fontSize: 14, color: C.muted }}>No {seg.noun} yet.</div>
+        <div style={{ marginTop: 18, padding: '28px 20px', border: `1px dashed ${C.lightGrey}`, borderRadius: 4, fontFamily: FONT_BODY, fontSize: 14, color: C.muted }}>
+          {query.trim()
+            ? <>No {seg.noun} match “{query.trim()}”.{segKey !== 'all' && <> <button type="button" onClick={() => setSeg('all')} style={{ fontFamily: FONT_BODY, fontSize: 14, color: C.purple, background: 'none', border: 'none', padding: 0, cursor: 'pointer', textDecoration: 'underline' }}>Search Total users</button></>}</>
+            : <>No {seg.noun} yet.</>}
+        </div>
       ))}
     </Card>
   );
