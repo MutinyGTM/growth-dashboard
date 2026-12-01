@@ -1517,8 +1517,9 @@ function UsersModal({ data, onClose }) {
                 {rows.map((u, i) => (
                   <tr key={`${u.uid}-${u.co}-${i}`} style={fadedOf && fadedOf(u) ? { opacity: 0.38 } : undefined}>
                     <td style={td}>
+                      {/* Optional data.userUrlOf(u) (HubSpot source card, Dec 1): link elsewhere than the admin profile; null → admin profile. */}
                       {u.uid ? (
-                        <a href={`${ADMIN_USER_URL}${u.uid}`} target="_blank" rel="noopener noreferrer" title={`${ADMIN_USER_URL}${u.uid}`} style={{ color: C.purple, textDecoration: 'underline', textUnderlineOffset: 2, ...(u.email ? {} : { fontFamily: "'Geist Mono', 'SF Mono', Consolas, monospace", fontSize: 12 }) }}>{u.email || u.uid}</a>
+                        <a href={data.userUrlOf?.(u) || `${ADMIN_USER_URL}${u.uid}`} target="_blank" rel="noopener noreferrer" title={data.userUrlOf?.(u) || `${ADMIN_USER_URL}${u.uid}`} style={{ color: C.purple, textDecoration: 'underline', textUnderlineOffset: 2, ...(u.email ? {} : { fontFamily: "'Geist Mono', 'SF Mono', Consolas, monospace", fontSize: 12 }) }}>{u.email || u.uid}</a>
                       ) : <span style={{ color: C.muted }}>unknown</span>}
                     </td>
                     {data.stageCols ? data.stageCols.map((c) => <td key={c.label} style={{ ...td, ...tabular }}>{c.render(u)}</td>) : (
@@ -3561,15 +3562,14 @@ function hsSourcesIn(a, b) {
 }
 const HS_MODAL = {
   noun: 'sign up', nounPlural: 'sign ups', dateOf: (s) => s.d,
+  // Email opens the HubSpot contact here (Nick, Dec 1); admin profile if there's no contact.
+  userUrlOf: (u) => (hsRecOf(u)?.hs ? `https://app.hubspot.com/contacts/6371341/record/0-1/${hsRecOf(u).hs}` : null),
   stageCols: [
     { label: 'Signed up', render: (u) => `${monDay(u.d)} ${u.d.slice(0, 4)}` },
     { label: 'Original source', render: (u) => HS_SOURCE_BY_KEY[hsKeyOf(u)].name },
     { label: 'Detail', render: (u) => {
       const h = hsRecOf(u);
-      const txt = hsDetailOf(u) || '—';
-      return h?.hs
-        ? <a href={`https://app.hubspot.com/contacts/6371341/record/0-1/${h.hs}`} target="_blank" rel="noopener noreferrer" title="Open the HubSpot contact" style={{ color: C.black, textDecoration: 'underline', textDecorationColor: C.lightGrey, textUnderlineOffset: 2 }}>{txt}{h.pre && h.src !== 'OFFLINE' ? ' (existing contact)' : ''}</a>
-        : txt;
+      return `${hsDetailOf(u) || '—'}${h?.pre && h.src !== 'OFFLINE' ? ' (existing contact)' : ''}`;
     } },
   ],
 };
@@ -3626,7 +3626,7 @@ function SignupsByHubspotSourceCard() {
         accent={C.purple}
         title="Sign ups by original source (HubSpot)"
         question={`HubSpot “Original Traffic Source” of each sign up's contact · ${view === 'chart' ? M.grainAdj : `${M.label}`}`}
-        footnote={`Every sign up (same people as the Sign ups card) is looked up in HubSpot by email, and counted under its contact's Original Traffic Source (hs_analytics_source), with HubSpot's drill-downs in the table: search engine for search, first page seen for direct traffic, referring site for referrals, network / campaign for social and campaigns. Starts ${monDay(HS_FIRST_DAY)}, ${HS_FIRST_DAY.slice(0, 4)}, when /register began identifying visitors to HubSpot before the sign up (first tracked sign up 2:05 PM ET; earlier sign ups that day are left out). Before that, every new contact was created by Segment and showed Offline sources. Offline sources now means: the contact already existed before the sign up (its original source is from that older first visit), or the sign up still wasn't tracked and Segment created the contact (e.g. no website visit HubSpot could see), or another tool (Sequel.io, Clay) created it first. A contact that existed before the sign up keeps its older original source whatever it is (marked "existing contact" in the list). Not looked up yet = sign ups newer than the last HubSpot lookup (${monDay(HS_LAST_DAY)}). Data: src/beta-hs-sources.json, npm run pull-hubspot-sources (runs inside pull-data), looked up ${betaHsSources?.pulledAt ? monDay(betaHsSources.pulledAt.slice(0, 10)) : '—'}. Click a bar or a table row to list the sign ups, with a link to each HubSpot contact.`}
+        footnote={`Every sign up (same people as the Sign ups card) is looked up in HubSpot by email, and counted under its contact's Original Traffic Source (hs_analytics_source), with HubSpot's drill-downs in the table: search engine for search, first page seen for direct traffic, referring site for referrals, network / campaign for social and campaigns. Starts ${monDay(HS_FIRST_DAY)}, ${HS_FIRST_DAY.slice(0, 4)}, when /register began identifying visitors to HubSpot before the sign up (first tracked sign up 2:05 PM ET; earlier sign ups that day are left out). Before that, every new contact was created by Segment and showed Offline sources. Offline sources now means: the contact already existed before the sign up (its original source is from that older first visit), or the sign up still wasn't tracked and Segment created the contact (e.g. no website visit HubSpot could see), or another tool (Sequel.io, Clay) created it first. A contact that existed before the sign up keeps its older original source whatever it is (marked "existing contact" in the list). Not looked up yet = sign ups newer than the last HubSpot lookup (${monDay(HS_LAST_DAY)}). Data: src/beta-hs-sources.json, npm run pull-hubspot-sources (runs inside pull-data), looked up ${betaHsSources?.pulledAt ? monDay(betaHsSources.pulledAt.slice(0, 10)) : '—'}. Click a bar or a table row to list the sign ups; each email opens that person's HubSpot contact.`}
       >
         <ListUsersButton n={P.total} label="by original source" onClick={() => open('Sign ups by original source', P.list)} />
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 12 }}>
