@@ -3345,6 +3345,18 @@ function ChannelGrowthTable({ M, th, td }) {
   );
 }
 
+// Title ⓘ on the two attribution cards (Nick, Dec 1): the condensed story.
+const attributionTitleTip = (self, showing) => (
+  <span style={{ display: 'block' }}>
+    <b style={{ color: C.black }}>{self ? 'Why they came, in their own words.' : 'How they got to our site, tracked by HubSpot.'}</b>{' '}
+    {self
+      ? 'Their answer to “How did you hear about us?”: word of mouth, podcasts, events, AI chats that tracking can’t see.'
+      : 'The first visit HubSpot recorded (first touch): search, ads, referrals, direct. The route in, not what made them interested.'}
+    <span style={{ display: 'block', marginTop: 5 }}>E.g. hears Mutiny on a podcast, then Googles us: Influencer/Community in self-reported channel, Organic search in traffic source. Two separate methods; read side by side, don’t add up or expect a match.</span>
+    {showing && <span style={{ display: 'block', marginTop: 5 }}>Showing: {showing}</span>}
+  </span>
+);
+
 // Shared top of the info tooltip on the two attribution cards (Nick, Dec 1):
 // why they came (self-reported) vs how they got to the site (traffic source).
 function AttributionStory({ self }) {
@@ -3406,7 +3418,7 @@ function SignupsByChannelCard() {
       <Card from={SIGNUP_COUNT_START}
         accent={C.purple}
         title="Sign ups by self-reported channel"
-        question={`Why they came, in their own words: “How did you hear about us?” · ${view === 'chart' ? M.grainAdj : view === 'growth' ? `share of sign ups, ${M.grainAdj}` : `${M.label} · ${rangeLabel(START, END)}`}`}
+        question={attributionTitleTip(true, view === 'chart' ? M.grainAdj : view === 'growth' ? `share of sign ups, ${M.grainAdj}` : `${M.label} · ${rangeLabel(START, END)}`)}
         footnote={<><AttributionStory self />{`Details: ${SR.perSignup ? `Every signup in the period (Metabase) is looked up in Amplitude by user id and put in exactly one row: its own “How did you hear about us?” answer (referral_source, bucketed with the same rules as the live dashboard's “User signups by Channel”); otherwise, for signups that joined a company that already had a signup, how they joined (PostHog “Organization Joined” join type, tracked from ${PH_JOINS_FROM ? monDay(PH_JOINS_FROM) : 'Aug 28'}, ${PH_JOINS_FROM ? PH_JOINS_FROM.slice(0, 4) : '2026'}): Joined via invite (accepted an invite; also Amplitude “User Invitation Completed” when PostHog has no join type) or Joined via domain match (found their team's company through their email domain, no invite); joiners with neither are Joined (method unknown), mostly before PostHog tracked it; otherwise Other (created a company but no answer in Amplitude). Only company setup asks the question, so joiners are never asked. Rows add up to Overall. Internal (@mutinyhq.com, @gomomentic.com test account) signups and ${SPAM_NOTE} are left out, like the rest of this page.` : `Channel = the signup's self-reported answer (Amplitude referral_source daily totals), bucketed with the same rules as the live dashboard's “User signups by Channel”. Only company setup asks the question. Joined via invite = Amplitude “User Invitation Completed” (daily unique users). Joined (method unknown) = signups on a company that already had an earlier signup (Metabase), minus those invites; the domain-match split needs per-signup data. Other = what's left. Answers are daily totals here, not per person, so the split is approximate — run npm run pull-amp-events for exact per-signup rows.`} Overall = all sign ups in the window, matching the rest of this page. Since Nov 7, 2026 a sign up is the first person on a new company (org creator), so people who joined an existing company aren't sign ups and the joiner rows are empty; they're counted in Total users. Never-completed signups (no workspace, or one never named) are left out of every sign up number on this page; use “View never-completed sign ups” under the card to see them.${view === 'table' ? ` Sign up → activated = share of the row's signups in the period that have activated (${ACT_DEF_TEXT}) so far, same as the funnel. ${SR.perSignup ? `Every row is exact: it's the share of that row's signups that have activated (hover a cell for the count).` : `It's filled in only where we know each signup's group: the two joiner rows share one rate (${fmtPct(SR.actJoined.rate, 1)}, ${fmtInt(SR.actJoined.k)} of ${fmtInt(SR.actJoined.n)}) because the joiner split is only an Amplitude total; channel rows need each person's answer (run npm run pull-amp-events) — together, company creators (the people who were asked) activated at ${fmtPct(SR.actCreators.rate, 1)} (${fmtInt(SR.actCreators.k)} of ${fmtInt(SR.actCreators.n)}).`}` : ''}${view === 'growth' ? ` Growth: each channel's share of that week's sign ups, for the weeks in the reporting period; the last point is the week in progress. Hover a week for counts.` : view === 'chart' ? ` ${monthly ? 'Fiscal YTD shows monthly columns; the faintly striped one is the month in progress.' : `${M.mode === '1w' ? 'Last week shows the same columns as Last 4 weeks; the table on the right is last week only. ' : ''}Faintly striped bar = week in progress. The chart runs to the current week; a week with no bars has no sign up data yet (the signups export ends ${monDay(DATA_END)}).`}` : ' Activated → paid comes from stripe-dash.'}`}</>}
       >
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 12 }}>
@@ -3710,7 +3722,7 @@ function SignupsByHubspotSourceCard() {
       <Card from={HS_FIRST_DAY}
         accent={C.purple}
         title="Sign ups by traffic source"
-        question={`How they got to our site, tracked by HubSpot · ${view === 'chart' ? M.grainAdj : `${M.label}`}`}
+        question={attributionTitleTip(false, view === 'chart' ? M.grainAdj : M.label)}
         footnote={<HsSourceFootnote />}
       >
         <ListUsersButton n={P.total} label="by traffic source" onClick={() => open('Sign ups by traffic source', P.list)} />
