@@ -1459,6 +1459,10 @@ function UsersModal({ data, onClose }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [data, onClose]);
+  // Optional category filter (HubSpot source card, Nick Dec 1): data.filterBy =
+  // { of: (u) => category, order: [categories] } adds chips above the list.
+  const [filterVal, setFilterVal] = useState(null);
+  useEffect(() => { setFilterVal(null); }, [data]);
   if (!data) return null;
   // Defaults describe activated users; other lists (e.g. onboarding) override.
   const dateOf = data.dateOf || actDate;
@@ -1473,7 +1477,14 @@ function UsersModal({ data, onClose }) {
   // next step yet draw faded and sort after those who have.
   const fadedOf = data.fadedOf || null;
   const sortKey = (u) => dateOf(u) || u.d || '';
-  const rows = [...data.users].sort((a, b) => {
+  const fb = data.filterBy || null;
+  const filterCounts = fb ? data.users.reduce((m, u) => { const k = fb.of(u); m.set(k, (m.get(k) || 0) + 1); return m; }, new Map()) : null;
+  const filterKeys = fb ? [...filterCounts.keys()].sort((x, y) => {
+    const ix = (fb.order || []).indexOf(x); const iy = (fb.order || []).indexOf(y);
+    return filterCounts.get(y) - filterCounts.get(x) || ix - iy;
+  }) : [];
+  const shownUsers = fb && filterVal ? data.users.filter((u) => fb.of(u) === filterVal) : data.users;
+  const rows = [...shownUsers].sort((a, b) => {
     if (fadedOf) { const fa = fadedOf(a) ? 1 : 0; const fb = fadedOf(b) ? 1 : 0; if (fa !== fb) return fa - fb; }
     return sortKey(a) < sortKey(b) ? -1 : sortKey(a) > sortKey(b) ? 1 : 0;
   });
@@ -1487,6 +1498,21 @@ function UsersModal({ data, onClose }) {
             <div style={{ fontFamily: FONT_BODY, fontSize: 16, fontWeight: 700 }}>{data.title}</div>
             <div style={{ fontFamily: FONT_BODY, fontSize: 13, color: C.muted, marginTop: 3 }}>{rows.length.toLocaleString()} {rows.length === 1 ? noun : nounPlural}{data.subtitle ? ` · ${data.subtitle}` : ''}</div>
             {data.note && <div style={{ fontFamily: FONT_BODY, fontSize: 12.5, color: C.black, marginTop: 6 }}>{data.note}</div>}
+            {fb && filterKeys.length > 1 && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12 }}>
+                {[[null, `All (${data.users.length})`], ...filterKeys.map((k) => [k, `${k} (${filterCounts.get(k)})`])].map(([k, label]) => {
+                  const on = filterVal === k;
+                  const color = k && fb.colorOf ? fb.colorOf(k) : null;
+                  return (
+                    <button key={k || 'all'} type="button" aria-pressed={on} onClick={() => setFilterVal(k)}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 6, border: `1px solid ${C.black}`, borderRadius: 999, cursor: 'pointer', fontFamily: FONT_BODY, fontSize: 12, fontWeight: 600, padding: '3px 10px', background: on ? C.black : C.white, color: on ? C.white : C.black }}>
+                      {color && <span style={{ width: 9, height: 9, borderRadius: 2, background: color, border: `1px solid ${on ? C.white : C.black}` }} />}
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
             {/* The card's headline breakdown (Nick, Oct 8): moved off the card into Details. */}
             {data.summary && (
               <div style={{ marginTop: 14, display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '4px 14px' }}>
@@ -1503,7 +1529,7 @@ function UsersModal({ data, onClose }) {
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
                 <tr>
-                  <th style={th}>User (admin profile)</th>
+                  <th style={th}>{data.userColLabel || 'User (admin profile)'}</th>
                   {data.stageCols ? data.stageCols.map((c) => <th key={c.label} style={th}>{c.label}</th>) : (
                     <>
                       <th style={th}>Signed up</th>
@@ -3319,6 +3345,20 @@ function ChannelGrowthTable({ M, th, td }) {
   );
 }
 
+// Shared top of the info tooltip on the two attribution cards (Nick, Dec 1):
+// why they came (self-reported) vs how they got to the site (traffic source).
+function AttributionStory({ self }) {
+  return (
+    <div style={{ marginBottom: 8 }}>
+      <div style={{ fontStyle: 'normal', fontWeight: 700, marginBottom: 3 }}>{self ? 'Why they came, in their own words.' : 'How they got to our site, as tracked by HubSpot.'}</div>
+      {self
+        ? 'Their answer to “How did you hear about us?”. Catches word of mouth, podcasts, influencers, events and AI chats that tracking can’t see. '
+        : 'The first visit HubSpot recorded: search, ads, referrals, direct. It shows the route in, not what made them interested. '}
+      Example: someone hears Mutiny on a podcast, then Googles us. Self-reported channel = Influencer/Community; traffic source = Organic search. Both are right. These are two separate ways of attributing sign ups (see “Sign ups by {self ? 'traffic source' : 'self-reported channel'}”), so read them side by side; don’t add them up or expect them to match.
+    </div>
+  );
+}
+
 function SignupsByChannelCard() {
   const M = useModel();
   const { END, SELF_REPORTED, SELF_REPORTED_WEEKLY, SELF_REPORTED_MONTHLY, START, WINDOW } = M;
@@ -3365,9 +3405,9 @@ function SignupsByChannelCard() {
     <div className="full">
       <Card from={SIGNUP_COUNT_START}
         accent={C.purple}
-        title="Sign ups and conversion by channel"
-        question={`Self-reported “How did you hear about us?” · ${view === 'chart' ? M.grainAdj : view === 'growth' ? `share of sign ups, ${M.grainAdj}` : `${M.label} · ${rangeLabel(START, END)}`}`}
-        footnote={`${SR.perSignup ? `Every signup in the period (Metabase) is looked up in Amplitude by user id and put in exactly one row: its own “How did you hear about us?” answer (referral_source, bucketed with the same rules as the live dashboard's “User signups by Channel”); otherwise, for signups that joined a company that already had a signup, how they joined (PostHog “Organization Joined” join type, tracked from ${PH_JOINS_FROM ? monDay(PH_JOINS_FROM) : 'Aug 28'}, ${PH_JOINS_FROM ? PH_JOINS_FROM.slice(0, 4) : '2026'}): Joined via invite (accepted an invite; also Amplitude “User Invitation Completed” when PostHog has no join type) or Joined via domain match (found their team's company through their email domain, no invite); joiners with neither are Joined (method unknown), mostly before PostHog tracked it; otherwise Other (created a company but no answer in Amplitude). Only company setup asks the question, so joiners are never asked. Rows add up to Overall. Internal (@mutinyhq.com, @gomomentic.com test account) signups and ${SPAM_NOTE} are left out, like the rest of this page.` : `Channel = the signup's self-reported answer (Amplitude referral_source daily totals), bucketed with the same rules as the live dashboard's “User signups by Channel”. Only company setup asks the question. Joined via invite = Amplitude “User Invitation Completed” (daily unique users). Joined (method unknown) = signups on a company that already had an earlier signup (Metabase), minus those invites; the domain-match split needs per-signup data. Other = what's left. Answers are daily totals here, not per person, so the split is approximate — run npm run pull-amp-events for exact per-signup rows.`} Overall = all sign ups in the window, matching the rest of this page. Since Nov 7, 2026 a sign up is the first person on a new company (org creator), so people who joined an existing company aren't sign ups and the joiner rows are empty; they're counted in Total users. Never-completed signups (no workspace, or one never named) are left out of every sign up number on this page; use “View never-completed sign ups” under the card to see them.${view === 'table' ? ` Sign up → activated = share of the row's signups in the period that have activated (${ACT_DEF_TEXT}) so far, same as the funnel. ${SR.perSignup ? `Every row is exact: it's the share of that row's signups that have activated (hover a cell for the count).` : `It's filled in only where we know each signup's group: the two joiner rows share one rate (${fmtPct(SR.actJoined.rate, 1)}, ${fmtInt(SR.actJoined.k)} of ${fmtInt(SR.actJoined.n)}) because the joiner split is only an Amplitude total; channel rows need each person's answer (run npm run pull-amp-events) — together, company creators (the people who were asked) activated at ${fmtPct(SR.actCreators.rate, 1)} (${fmtInt(SR.actCreators.k)} of ${fmtInt(SR.actCreators.n)}).`}` : ''}${view === 'growth' ? ` Growth: each channel's share of that week's sign ups, for the weeks in the reporting period; the last point is the week in progress. Hover a week for counts.` : view === 'chart' ? ` ${monthly ? 'Fiscal YTD shows monthly columns; the faintly striped one is the month in progress.' : `${M.mode === '1w' ? 'Last week shows the same columns as Last 4 weeks; the table on the right is last week only. ' : ''}Faintly striped bar = week in progress. The chart runs to the current week; a week with no bars has no sign up data yet (the signups export ends ${monDay(DATA_END)}).`}` : ' Activated → paid comes from stripe-dash.'}`}
+        title="Sign ups by self-reported channel"
+        question={`Why they came, in their own words: “How did you hear about us?” · ${view === 'chart' ? M.grainAdj : view === 'growth' ? `share of sign ups, ${M.grainAdj}` : `${M.label} · ${rangeLabel(START, END)}`}`}
+        footnote={<><AttributionStory self />{`Details: ${SR.perSignup ? `Every signup in the period (Metabase) is looked up in Amplitude by user id and put in exactly one row: its own “How did you hear about us?” answer (referral_source, bucketed with the same rules as the live dashboard's “User signups by Channel”); otherwise, for signups that joined a company that already had a signup, how they joined (PostHog “Organization Joined” join type, tracked from ${PH_JOINS_FROM ? monDay(PH_JOINS_FROM) : 'Aug 28'}, ${PH_JOINS_FROM ? PH_JOINS_FROM.slice(0, 4) : '2026'}): Joined via invite (accepted an invite; also Amplitude “User Invitation Completed” when PostHog has no join type) or Joined via domain match (found their team's company through their email domain, no invite); joiners with neither are Joined (method unknown), mostly before PostHog tracked it; otherwise Other (created a company but no answer in Amplitude). Only company setup asks the question, so joiners are never asked. Rows add up to Overall. Internal (@mutinyhq.com, @gomomentic.com test account) signups and ${SPAM_NOTE} are left out, like the rest of this page.` : `Channel = the signup's self-reported answer (Amplitude referral_source daily totals), bucketed with the same rules as the live dashboard's “User signups by Channel”. Only company setup asks the question. Joined via invite = Amplitude “User Invitation Completed” (daily unique users). Joined (method unknown) = signups on a company that already had an earlier signup (Metabase), minus those invites; the domain-match split needs per-signup data. Other = what's left. Answers are daily totals here, not per person, so the split is approximate — run npm run pull-amp-events for exact per-signup rows.`} Overall = all sign ups in the window, matching the rest of this page. Since Nov 7, 2026 a sign up is the first person on a new company (org creator), so people who joined an existing company aren't sign ups and the joiner rows are empty; they're counted in Total users. Never-completed signups (no workspace, or one never named) are left out of every sign up number on this page; use “View never-completed sign ups” under the card to see them.${view === 'table' ? ` Sign up → activated = share of the row's signups in the period that have activated (${ACT_DEF_TEXT}) so far, same as the funnel. ${SR.perSignup ? `Every row is exact: it's the share of that row's signups that have activated (hover a cell for the count).` : `It's filled in only where we know each signup's group: the two joiner rows share one rate (${fmtPct(SR.actJoined.rate, 1)}, ${fmtInt(SR.actJoined.k)} of ${fmtInt(SR.actJoined.n)}) because the joiner split is only an Amplitude total; channel rows need each person's answer (run npm run pull-amp-events) — together, company creators (the people who were asked) activated at ${fmtPct(SR.actCreators.rate, 1)} (${fmtInt(SR.actCreators.k)} of ${fmtInt(SR.actCreators.n)}).`}` : ''}${view === 'growth' ? ` Growth: each channel's share of that week's sign ups, for the weeks in the reporting period; the last point is the week in progress. Hover a week for counts.` : view === 'chart' ? ` ${monthly ? 'Fiscal YTD shows monthly columns; the faintly striped one is the month in progress.' : `${M.mode === '1w' ? 'Last week shows the same columns as Last 4 weeks; the table on the right is last week only. ' : ''}Faintly striped bar = week in progress. The chart runs to the current week; a week with no bars has no sign up data yet (the signups export ends ${monDay(DATA_END)}).`}` : ' Activated → paid comes from stripe-dash.'}`}</>}
       >
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 12 }}>
           <ViewToggle value={view} onChange={setView} options={[{ value: 'chart', label: `${M.grainLabel} chart` }, { value: 'table', label: 'Table' }, { value: 'growth', label: 'Growth' }]} />
@@ -3508,7 +3548,6 @@ function SignupsByChannelCard() {
 // keyed by user id. Only sign ups after the fix are shown.
 const HS_FIRST_DAY = betaHsSources?.firstDay || '2026-11-17';
 const HS_BY_UID = new Map((betaHsSources?.signups || []).map((r) => [r.uid, r]));
-const HS_LAST_DAY = (betaHsSources?.signups || []).reduce((m, r) => (r.d > m ? r.d : m), HS_FIRST_DAY);
 // HubSpot's Original Traffic Source values, with HubSpot's own labels. Bottom → top of the stack.
 const HS_SOURCES = [
   { key: 'ORGANIC_SEARCH', name: 'Organic search', color: C.green },
@@ -3526,10 +3565,14 @@ const HS_SOURCES = [
 ];
 const HS_SOURCE_BY_KEY = Object.fromEntries(HS_SOURCES.map((b) => [b.key, b]));
 const hsRecOf = (s) => HS_BY_UID.get(s.uid) || null;
-// Sign ups in scope: everyone looked up (company created after the fix), plus
-// sign ups newer than the last lookup ("Not looked up yet"). Sign ups on the
-// first day but before the fix went live aren't in the file and are left out.
-const hsInScope = (s) => Boolean(s.uid && (HS_BY_UID.has(s.uid) || s.d > HS_LAST_DAY));
+// Sign ups in scope = the Sign ups metric (signupsIn) from the first day, minus
+// only the sign ups that day whose company was created before the fix went live
+// (PostHog Organization Created time < trackingFromUtc). Nothing else is dropped:
+// a sign up missing from the HubSpot file shows as "Not looked up yet", so the
+// card's total always equals the Sign ups card for the same dates (Nick, Dec 1).
+const HS_FROM_UTC = betaHsSources?.trackingFromUtc || '2026-11-17T19:00:00Z';
+const HS_PRE_FIX = new Set((betaPosthog?.creators || []).filter((c) => c.orgUtc && c.orgUtc < HS_FROM_UTC).map((c) => c.uid));
+const hsInScope = (s) => s.d >= HS_FIRST_DAY && !(s.d === HS_FIRST_DAY && HS_PRE_FIX.has(s.uid));
 const hsKeyOf = (s) => {
   const h = hsRecOf(s);
   if (!h) return 'PENDING';
@@ -3562,6 +3605,13 @@ function hsSourcesIn(a, b) {
 }
 const HS_MODAL = {
   noun: 'sign up', nounPlural: 'sign ups', dateOf: (s) => s.d,
+  userColLabel: 'User (HubSpot contact)',
+  // Category chips above the list (Nick, Dec 1).
+  filterBy: {
+    of: (u) => HS_SOURCE_BY_KEY[hsKeyOf(u)].name,
+    order: HS_SOURCES.map((x) => x.name),
+    colorOf: (name) => HS_SOURCES.find((x) => x.name === name)?.color,
+  },
   // Email opens the HubSpot contact here (Nick, Dec 1); admin profile if there's no contact.
   userUrlOf: (u) => (hsRecOf(u)?.hs ? `https://app.hubspot.com/contacts/6371341/record/0-1/${hsRecOf(u).hs}` : null),
   stageCols: [
@@ -3573,6 +3623,39 @@ const HS_MODAL = {
     } },
   ],
 };
+
+// Info tooltip for the HubSpot source card (Nick, Dec 1): what each category means, concisely.
+const HS_DEFS = [
+  ['Organic search', 'Clicked an unpaid search result (Google, Bing). Detail = engine.'],
+  ['Paid search', 'Clicked a search ad.'],
+  ['AI referrals', 'Clicked a link in ChatGPT, Perplexity, Gemini, etc.'],
+  ['Referrals', 'Clicked a link on another website. Detail = that site.'],
+  ['Direct traffic', 'No referring site or UTM tags: typed URL, bookmark, or a link from an app that hides the click (Slack, email, LinkedIn app). Detail = first page seen.'],
+  ['Organic social', 'Unpaid click from LinkedIn, X, etc.'],
+  ['Paid social', 'Clicked a paid social ad. Detail = network · campaign.'],
+  ['Email marketing', 'Clicked a HubSpot marketing email.'],
+  ['Other campaigns', 'UTM-tagged link that fits no standard group (e.g. utm_source=li). Detail = campaign · source.'],
+  ['Offline sources', 'Contact not created by website tracking: it existed before the sign up, Segment created it (sign up not tracked), or another tool (Sequel.io, Clay) did.'],
+  ['No HubSpot contact', 'No contact with that email.'],
+  ['Not looked up yet', 'Signed up after the last HubSpot lookup; filled in on the next refresh.'],
+];
+function HsSourceFootnote() {
+  return (
+    <>
+      <AttributionStory />
+      <div style={{ marginBottom: 6 }}>Each sign up (exactly the people in the Sign ups card) is counted under its HubSpot contact's Original Traffic Source: the first visit HubSpot saw (first touch), which can be before the visit they signed up on.</div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'max-content 1fr', columnGap: 10, rowGap: 3, marginBottom: 6 }}>
+        {HS_DEFS.map(([k, v]) => (
+          <React.Fragment key={k}>
+            <span style={{ fontStyle: 'normal', fontWeight: 700 }}>{k}</span>
+            <span>{v}</span>
+          </React.Fragment>
+        ))}
+      </div>
+      <div>Starts {monDay(HS_FIRST_DAY)}, {HS_FIRST_DAY.slice(0, 4)} at 2 PM ET, when sign up began identifying visitors to HubSpot; that day's earlier sign ups are left out. Looked up {betaHsSources?.pulledAt ? monDay(betaHsSources.pulledAt.slice(0, 10)) : '—'} (npm run pull-hubspot-sources, inside pull-data). Click a bar or row to list sign ups; each email opens the HubSpot contact.</div>
+    </>
+  );
+}
 
 function SignupsByHubspotSourceCard() {
   const M = useModel();
@@ -3624,11 +3707,11 @@ function SignupsByHubspotSourceCard() {
     <div className="full">
       <Card from={HS_FIRST_DAY}
         accent={C.purple}
-        title="Sign ups by original source (HubSpot)"
-        question={`HubSpot “Original Traffic Source” of each sign up's contact · ${view === 'chart' ? M.grainAdj : `${M.label}`}`}
-        footnote={`Every sign up (same people as the Sign ups card) is looked up in HubSpot by email, and counted under its contact's Original Traffic Source (hs_analytics_source), with HubSpot's drill-downs in the table: search engine for search, first page seen for direct traffic, referring site for referrals, network / campaign for social and campaigns. Starts ${monDay(HS_FIRST_DAY)}, ${HS_FIRST_DAY.slice(0, 4)}, when /register began identifying visitors to HubSpot before the sign up (first tracked sign up 2:05 PM ET; earlier sign ups that day are left out). Before that, every new contact was created by Segment and showed Offline sources. Offline sources now means: the contact already existed before the sign up (its original source is from that older first visit), or the sign up still wasn't tracked and Segment created the contact (e.g. no website visit HubSpot could see), or another tool (Sequel.io, Clay) created it first. A contact that existed before the sign up keeps its older original source whatever it is (marked "existing contact" in the list). Not looked up yet = sign ups newer than the last HubSpot lookup (${monDay(HS_LAST_DAY)}). Data: src/beta-hs-sources.json, npm run pull-hubspot-sources (runs inside pull-data), looked up ${betaHsSources?.pulledAt ? monDay(betaHsSources.pulledAt.slice(0, 10)) : '—'}. Click a bar or a table row to list the sign ups; each email opens that person's HubSpot contact.`}
+        title="Sign ups by traffic source"
+        question={`How they got to our site, tracked by HubSpot · ${view === 'chart' ? M.grainAdj : `${M.label}`}`}
+        footnote={<HsSourceFootnote />}
       >
-        <ListUsersButton n={P.total} label="by original source" onClick={() => open('Sign ups by original source', P.list)} />
+        <ListUsersButton n={P.total} label="by traffic source" onClick={() => open('Sign ups by traffic source', P.list)} />
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 12 }}>
           <ViewToggle value={view} onChange={setView} options={[{ value: 'chart', label: `${M.grainLabel} chart` }, { value: 'table', label: 'Table' }]} />
         </div>
@@ -3638,7 +3721,7 @@ function SignupsByHubspotSourceCard() {
           <SideLegend legend={legend}>
             <ZoomContainer height={360}>
               <BarChart data={cols} margin={chartMargin} barCategoryGap="22%" style={{ cursor: 'pointer' }}
-                onClick={onWeekClick(openUsers, (row) => ({ ...HS_MODAL, title: `Sign ups · ${periodTitle(row)}`, subtitle: 'by HubSpot original source', users: row._list || [] }))}>
+                onClick={onWeekClick(openUsers, (row) => ({ ...HS_MODAL, title: `Sign ups · ${periodTitle(row)}`, subtitle: 'by traffic source (HubSpot)', users: row._list || [] }))}>
                 {hatchDefs(shownStack.map((x) => x.color))}
                 {grid}
                 <XAxis {...xAxis} />
