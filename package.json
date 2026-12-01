@@ -15,6 +15,7 @@
     "pull-amp-events": "node scripts/pull-amp-events.mjs",
     "ingest-framer": "node scripts/ingest-framer.mjs",
     "pull-posthog": "node scripts/pull-posthog.mjs",
+    "pull-hubspot-sources": "node scripts/pull-hubspot-sources.mjs",
     "compare-orgs": "node scripts/compare-org-creators.mjs",
     "flag-unusual": "node scripts/flag-unusual-activity.mjs",
     "build-ph-signups": "node scripts/build-posthog-signups.mjs",

@@ -36,6 +36,7 @@ import framerJson from './src/framer.json';
 import betaPosthog from './src/beta-posthog.json';
 import betaOrgCreators from './src/beta-org-creators.json';
 import multiOrgConsolidate from './src/multi-org-consolidate.json';
+import betaHsSources from './src/beta-hs-sources.json'; // HubSpot original source per sign up (Dec 1 2026)
 // AEO section (Nick, Oct 27): behind ?aeo for now. Tabs under the header switch
 // between the PLG funnel and AEO; #aeo in the URL opens AEO directly.
 import AeoSection from './aeo_section.jsx';
@@ -3496,6 +3497,230 @@ function SignupsByChannelCard() {
   );
 }
 
+// --- Sign ups by HubSpot original source (Nick, Dec 1 2026) -----------------
+// The programmatic counterpart to the self-reported channel card. Since Nov 17
+// 2026 the app's /register page identifies the visitor to HubSpot before the
+// sign up request, so a new sign up's HubSpot contact carries a real Original
+// Traffic Source instead of Offline sources → Twilio Segment. Each sign up
+// (same people as the Sign ups card) is looked up in HubSpot by email:
+// src/beta-hs-sources.json (npm run pull-hubspot-sources, part of pull-data),
+// keyed by user id. Only sign ups after the fix are shown.
+const HS_FIRST_DAY = betaHsSources?.firstDay || '2026-11-17';
+const HS_BY_UID = new Map((betaHsSources?.signups || []).map((r) => [r.uid, r]));
+const HS_LAST_DAY = (betaHsSources?.signups || []).reduce((m, r) => (r.d > m ? r.d : m), HS_FIRST_DAY);
+// HubSpot's Original Traffic Source values, with HubSpot's own labels. Bottom → top of the stack.
+const HS_SOURCES = [
+  { key: 'ORGANIC_SEARCH', name: 'Organic search', color: C.green },
+  { key: 'PAID_SEARCH', name: 'Paid search', color: C.lightGreen },
+  { key: 'AI_REFERRALS', name: 'AI referrals', color: '#2BB5D9' },
+  { key: 'REFERRALS', name: 'Referrals', color: C.blue },
+  { key: 'DIRECT_TRAFFIC', name: 'Direct traffic', color: C.purple },
+  { key: 'SOCIAL_MEDIA', name: 'Organic social', color: C.lightPurple },
+  { key: 'PAID_SOCIAL', name: 'Paid social', color: C.red },
+  { key: 'EMAIL_MARKETING', name: 'Email marketing', color: C.lightRed },
+  { key: 'OTHER_CAMPAIGNS', name: 'Other campaigns', color: '#F2C94C' },
+  { key: 'OFFLINE', name: 'Offline sources', color: '#CBC3B3' },
+  { key: 'NONE', name: 'No HubSpot contact', color: C.lightGrey },
+  { key: 'PENDING', name: 'Not looked up yet', color: C.white },
+];
+const HS_SOURCE_BY_KEY = Object.fromEntries(HS_SOURCES.map((b) => [b.key, b]));
+const hsRecOf = (s) => HS_BY_UID.get(s.uid) || null;
+// Sign ups in scope: everyone looked up (company created after the fix), plus
+// sign ups newer than the last lookup ("Not looked up yet"). Sign ups on the
+// first day but before the fix went live aren't in the file and are left out.
+const hsInScope = (s) => Boolean(s.uid && (HS_BY_UID.has(s.uid) || s.d > HS_LAST_DAY));
+const hsKeyOf = (s) => {
+  const h = hsRecOf(s);
+  if (!h) return 'PENDING';
+  if (!h.src) return 'NONE';
+  return HS_SOURCE_BY_KEY[h.src] ? h.src : 'OTHER_CAMPAIGNS';
+};
+const titleCase = (x) => (x ? x.charAt(0) + x.slice(1).toLowerCase() : x);
+const stripSite = (u) => (u || '').replace(/^https?:\/\//, '').replace(/^www\.mutinyhq\.com/, '').replace(/\/$/, '') || '/';
+// HubSpot's drill-downs, in words (table sub-rows + users list).
+const hsDetailOf = (s) => {
+  const h = hsRecOf(s);
+  if (!h || !h.src) return '';
+  const { src, d1 = '', d2 = '' } = h;
+  if (src === 'OFFLINE') {
+    if (h.pre) return 'Contact existed before sign up';
+    if (/segment/i.test(h.rec || '')) return 'Not tracked (created by Segment)';
+    return h.rec ? `Created by ${h.rec}` : (d1 ? titleCase(d1) : 'Offline');
+  }
+  if (src === 'ORGANIC_SEARCH' || src === 'PAID_SEARCH') return titleCase(d2) || d1 || 'Unknown engine';
+  if (src === 'DIRECT_TRAFFIC') return d1 ? `First page: ${d1.startsWith('app.') ? d1 : stripSite(d1)}` : 'First page unknown';
+  if (src === 'REFERRALS') return d1 || d2 || 'Unknown site';
+  if (src === 'SOCIAL_MEDIA' || src === 'PAID_SOCIAL') return [d1, d2].filter(Boolean).join(' · ') || 'Unknown network';
+  return [d1, d2].filter(Boolean).join(' · ') || '—';
+};
+function hsSourcesIn(a, b) {
+  const list = signupsIn(maxISO(a, HS_FIRST_DAY), b).filter(hsInScope);
+  const counts = Object.fromEntries(HS_SOURCES.map((x) => [x.name, 0]));
+  for (const s of list) counts[HS_SOURCE_BY_KEY[hsKeyOf(s)].name] += 1;
+  return { list, counts, total: list.length };
+}
+const HS_MODAL = {
+  noun: 'sign up', nounPlural: 'sign ups', dateOf: (s) => s.d,
+  stageCols: [
+    { label: 'Signed up', render: (u) => `${monDay(u.d)} ${u.d.slice(0, 4)}` },
+    { label: 'Original source', render: (u) => HS_SOURCE_BY_KEY[hsKeyOf(u)].name },
+    { label: 'Detail', render: (u) => {
+      const h = hsRecOf(u);
+      const txt = hsDetailOf(u) || '—';
+      return h?.hs
+        ? <a href={`https://app.hubspot.com/contacts/6371341/record/0-1/${h.hs}`} target="_blank" rel="noopener noreferrer" title="Open the HubSpot contact" style={{ color: C.black, textDecoration: 'underline', textDecorationColor: C.lightGrey, textUnderlineOffset: 2 }}>{txt}{h.pre && h.src !== 'OFFLINE' ? ' (existing contact)' : ''}</a>
+        : txt;
+    } },
+  ],
+};
+
+function SignupsByHubspotSourceCard() {
+  const M = useModel();
+  const { START, END } = M;
+  const openUsers = useUsersModal();
+  const H = useHiddenSet();
+  const [view, setViewState] = useState(() => {
+    try { return window.localStorage.getItem('beta-hs-source-view') === 'table' ? 'table' : 'chart'; } catch (e) { return 'chart'; }
+  });
+  const setView = (v) => { setViewState(v); try { window.localStorage.setItem('beta-hs-source-view', v); } catch (e) { /* ignore */ } };
+  const { a, b, empty } = cardSpan(M, HS_FIRST_DAY);
+  const P = empty ? { list: [], counts: {}, total: 0 } : hsSourcesIn(a, b);
+  const cols = withCurrentWeek(fromRows(M.WEEKS, HS_FIRST_DAY).map((w) => {
+    const r = hsSourcesIn(w.start, w.end);
+    return { ...w, ...r.counts, total: r.total, _list: r.list };
+  }));
+  // Only sources that actually occur (in the period or on the chart).
+  const used = HS_SOURCES.filter((x) => P.counts[x.name] > 0 || cols.some((w) => w[x.name] > 0));
+  const shownStack = used.filter((x) => !H.hidden.has(x.name));
+  const shownTotal = (row) => shownStack.reduce((t, x) => t + (row[x.name] || 0), 0);
+  // Table: one row per source, biggest first, with HubSpot's drill-down as sub-rows.
+  const groups = used.map((x) => {
+    const list = P.list.filter((s) => hsKeyOf(s) === x.key);
+    const sub = new Map();
+    for (const s of list) { const k = hsDetailOf(s) || '—'; (sub.get(k) || sub.set(k, []).get(k)).push(s); }
+    return { ...x, list, subs: [...sub.entries()].map(([k, l]) => ({ k, list: l })).sort((p, q) => q.list.length - p.list.length || (p.k < q.k ? -1 : 1)) };
+  }).filter((g) => g.list.length).sort((p, q) => {
+    const tail = (g) => (g.key === 'OFFLINE' ? 1 : g.key === 'NONE' ? 2 : g.key === 'PENDING' ? 3 : 0);
+    return tail(p) - tail(q) || q.list.length - p.list.length;
+  });
+  const maxN = Math.max(...groups.map((g) => g.list.length), 1);
+  const tracked = P.list.filter((s) => { const k = hsKeyOf(s); return k !== 'OFFLINE' && k !== 'NONE' && k !== 'PENDING'; }).length;
+  const open = (title, list) => openUsers({ ...HS_MODAL, title, subtitle: `signed up ${rangeLabel(a, b)}`, users: list });
+  const th = { ...eyebrow, fontSize: 10, padding: '10px 14px', textAlign: 'right', whiteSpace: 'nowrap', borderBottom: `1px solid ${C.black}`, background: C.paper };
+  const td = { ...tabular, fontFamily: FONT_BODY, fontSize: 13.5, padding: '10px 14px', textAlign: 'right', borderBottom: `1px solid ${C.lightGrey}`, whiteSpace: 'nowrap' };
+  const legend = (
+    <LegendTable
+      title={`${M.label} · ${empty ? '—' : rangeLabel(a, b)}`}
+      unit="sign ups"
+      total={P.total}
+      items={used.map((x) => ({ label: x.name, color: x.color, n: P.counts[x.name] || 0 })).filter((x) => x.n > 0).sort((p, q) => q.n - p.n)}
+      hidden={H.hidden}
+      onToggle={H.toggle}
+      onShowAll={H.showAll}
+      note={P.total ? `${fmtInt(tracked)} of ${fmtInt(P.total)} (${fmtPct(pct(tracked, P.total), 0)}) have a tracked web source.` : null}
+    />
+  );
+  return (
+    <div className="full">
+      <Card from={HS_FIRST_DAY}
+        accent={C.purple}
+        title="Sign ups by original source (HubSpot)"
+        question={`HubSpot “Original Traffic Source” of each sign up's contact · ${view === 'chart' ? M.grainAdj : `${M.label}`}`}
+        footnote={`Every sign up (same people as the Sign ups card) is looked up in HubSpot by email, and counted under its contact's Original Traffic Source (hs_analytics_source), with HubSpot's drill-downs in the table: search engine for search, first page seen for direct traffic, referring site for referrals, network / campaign for social and campaigns. Starts ${monDay(HS_FIRST_DAY)}, ${HS_FIRST_DAY.slice(0, 4)}, when /register began identifying visitors to HubSpot before the sign up (first tracked sign up 2:05 PM ET; earlier sign ups that day are left out). Before that, every new contact was created by Segment and showed Offline sources. Offline sources now means: the contact already existed before the sign up (its original source is from that older first visit), or the sign up still wasn't tracked and Segment created the contact (e.g. no website visit HubSpot could see), or another tool (Sequel.io, Clay) created it first. A contact that existed before the sign up keeps its older original source whatever it is (marked "existing contact" in the list). Not looked up yet = sign ups newer than the last HubSpot lookup (${monDay(HS_LAST_DAY)}). Data: src/beta-hs-sources.json, npm run pull-hubspot-sources (runs inside pull-data), looked up ${betaHsSources?.pulledAt ? monDay(betaHsSources.pulledAt.slice(0, 10)) : '—'}. Click a bar or a table row to list the sign ups, with a link to each HubSpot contact.`}
+      >
+        <ListUsersButton n={P.total} label="by original source" onClick={() => open('Sign ups by original source', P.list)} />
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 12 }}>
+          <ViewToggle value={view} onChange={setView} options={[{ value: 'chart', label: `${M.grainLabel} chart` }, { value: 'table', label: 'Table' }]} />
+        </div>
+        {empty ? (
+          <div style={{ padding: '40px 0', textAlign: 'center', fontFamily: FONT_BODY, fontSize: 13, color: C.muted }}>No sign ups with a HubSpot source in this period — tracking starts {monDay(HS_FIRST_DAY)}, {HS_FIRST_DAY.slice(0, 4)}.</div>
+        ) : view === 'chart' ? (
+          <SideLegend legend={legend}>
+            <ZoomContainer height={360}>
+              <BarChart data={cols} margin={chartMargin} barCategoryGap="22%" style={{ cursor: 'pointer' }}
+                onClick={onWeekClick(openUsers, (row) => ({ ...HS_MODAL, title: `Sign ups · ${periodTitle(row)}`, subtitle: 'by HubSpot original source', users: row._list || [] }))}>
+                {hatchDefs(shownStack.map((x) => x.color))}
+                {grid}
+                <XAxis {...xAxis} />
+                <YAxis {...yAxis} allowDecimals={false} />
+                <Tooltip cursor={cursor} content={({ active, payload }) => active && payload?.length ? (payload[0].payload.noData ? (
+                  <TooltipBox title={periodTitle(payload[0].payload)} rows={[]} note="No sign up data yet" />
+                ) : (
+                  <TooltipBox
+                    title={periodTitle(payload[0].payload)}
+                    rows={[...shownStack].reverse().filter((x) => payload[0].payload[x.name]).map((x) => ({
+                      label: x.name, color: x.color,
+                      value: `${fmtInt(payload[0].payload[x.name])} · ${fmtPct(pct(payload[0].payload[x.name], payload[0].payload.total), 0)}`,
+                    }))}
+                    note={H.hidden.size ? `${fmtInt(shownTotal(payload[0].payload))} of ${fmtInt(payload[0].payload.total)} sign ups shown · click to list` : `${fmtInt(payload[0].payload.total)} sign ups · click to list`}
+                  />
+                )) : null} />
+                {shownStack.map((x) => (
+                  <Bar key={x.key} dataKey={x.name} stackId="hs" stroke={C.black} strokeWidth={0.5} isAnimationActive={false}>
+                    {cols.map((w) => <Cell key={w.start} fill={w.partial ? `url(#${hatchId(x.color)})` : x.color} />)}
+                  </Bar>
+                ))}
+              </BarChart>
+            </ZoomContainer>
+          </SideLegend>
+        ) : (
+          <div style={{ overflowX: 'auto', margin: '20px -30px 0' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 640 }}>
+              <thead>
+                <tr>
+                  <th style={{ ...th, textAlign: 'left', paddingLeft: 30 }}>Original source (HubSpot)</th>
+                  <th style={{ ...th, textAlign: 'left', width: '38%' }}>Sign ups</th>
+                  <th style={{ ...th, paddingRight: 30 }}>% of sign ups</th>
+                </tr>
+              </thead>
+              <tbody>
+                {groups.map((g) => (
+                  <React.Fragment key={g.key}>
+                    <tr onClick={() => open(g.name, g.list)} title="Click to list these sign ups" style={{ cursor: 'pointer' }}>
+                      <td style={{ ...td, textAlign: 'left', paddingLeft: 22, fontWeight: 600 }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                          <span style={{ width: 10, height: 10, borderRadius: 2, background: g.color, border: `1px solid ${C.black}` }} />
+                          <span style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>{g.name}</span>
+                        </span>
+                      </td>
+                      <td style={{ ...td, textAlign: 'left' }}>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <span style={{ height: 12, width: `${Math.max((g.list.length / maxN) * 75, 1)}%`, background: g.color, border: `1px solid ${C.black}`, borderRadius: 2 }} />
+                          <span>{fmtInt(g.list.length)}</span>
+                        </span>
+                      </td>
+                      <td style={{ ...td, paddingRight: 30 }}>{fmtPct(pct(g.list.length, P.total), 1)}</td>
+                    </tr>
+                    {g.key !== 'PENDING' && g.key !== 'NONE' && g.subs.map((sRow) => (
+                      <tr key={`${g.key}-${sRow.k}`} onClick={() => open(`${g.name} · ${sRow.k}`, sRow.list)} title="Click to list these sign ups" style={{ cursor: 'pointer', background: C.paper }}>
+                        <td style={{ ...td, textAlign: 'left', paddingLeft: 44, fontWeight: 500, fontSize: 13, whiteSpace: 'normal' }}>
+                          <span style={{ color: C.muted, marginRight: 8 }}>↳</span>{sRow.k}
+                        </td>
+                        <td style={{ ...td, textAlign: 'left', fontSize: 13 }}>
+                          <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                            <span style={{ height: 9, width: `${Math.max((sRow.list.length / maxN) * 75, 1)}%`, background: g.color, border: `1px solid ${C.black}`, borderRadius: 2, opacity: 0.7 }} />
+                            <span>{fmtInt(sRow.list.length)}</span>
+                          </span>
+                        </td>
+                        <td style={{ ...td, paddingRight: 30, fontSize: 13, color: C.muted }}>{fmtPct(pct(sRow.list.length, P.total), 1)}</td>
+                      </tr>
+                    ))}
+                  </React.Fragment>
+                ))}
+                <tr style={{ background: C.paper }}>
+                  <td style={{ ...td, textAlign: 'left', paddingLeft: 30, fontWeight: 700, borderBottom: 'none' }}>Overall</td>
+                  <td style={{ ...td, textAlign: 'left', fontWeight: 700, borderBottom: 'none' }}>{fmtInt(P.total)}</td>
+                  <td style={{ ...td, paddingRight: 30, fontWeight: 700, borderBottom: 'none' }}>100%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Card>
+    </div>
+  );
+}
+
 function CumulativeSignupsCard() {
   const M = useModel();
   const { WEEKLY, WEEKS } = M;
@@ -6306,6 +6531,7 @@ function SectionsFor({ view }) {
           <SignupsWithDetail />
           <div className="full"><EnterpriseMeetingsCard /></div>
           <SignupsByChannelCard />
+          <SignupsByHubspotSourceCard />
         </Grid>
       </>
     );

@@ -1325,6 +1325,9 @@ if (logosOnly) {
       // Oct 21 2026: PostHog new-onboarding outcomes (src/beta-posthog.json) + org joins
       // by join type (data/posthog/org_joins.json). Before ingest-signups, which reads the joins.
       ['PostHog new onboarding + org joins', 'scripts/pull-posthog.mjs'],
+      // Dec 1 2026 (Nick): HubSpot original source per sign up since the Nov 17
+      // tracking fix → src/beta-hs-sources.json. Needs pull-posthog's creators.
+      ['HubSpot original source per sign up', 'scripts/pull-hubspot-sources.mjs'],
       ['Signups + credits (Metabase CSVs in data/data-queries/)', 'scripts/ingest-signups.mjs'],
       // Oct 23 2026: daily PostHog-vs-signups org creator check → reports/org-creators-compare.html.
       ['Org creators check: PostHog vs signups', 'scripts/compare-org-creators.mjs'],
