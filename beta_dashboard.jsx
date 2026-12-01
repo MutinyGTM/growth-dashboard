@@ -3549,18 +3549,20 @@ function SignupsByChannelCard() {
 const HS_FIRST_DAY = betaHsSources?.firstDay || '2026-11-17';
 const HS_BY_UID = new Map((betaHsSources?.signups || []).map((r) => [r.uid, r]));
 // HubSpot's Original Traffic Source values, with HubSpot's own labels. Bottom → top of the stack.
+// Palette (Nick, Dec 1): brand neon was "too wild", one purple ramp "too similar".
+// Distinct but muted hues; the big three (search, direct, offline) contrast most.
 const HS_SOURCES = [
-  { key: 'ORGANIC_SEARCH', name: 'Organic search', color: C.green },
-  { key: 'PAID_SEARCH', name: 'Paid search', color: C.lightGreen },
-  { key: 'AI_REFERRALS', name: 'AI referrals', color: '#2BB5D9' },
-  { key: 'REFERRALS', name: 'Referrals', color: C.blue },
-  { key: 'DIRECT_TRAFFIC', name: 'Direct traffic', color: C.purple },
-  { key: 'SOCIAL_MEDIA', name: 'Organic social', color: C.lightPurple },
-  { key: 'PAID_SOCIAL', name: 'Paid social', color: C.red },
-  { key: 'EMAIL_MARKETING', name: 'Email marketing', color: C.lightRed },
-  { key: 'OTHER_CAMPAIGNS', name: 'Other campaigns', color: '#F2C94C' },
-  { key: 'OFFLINE', name: 'Offline sources', color: '#CBC3B3' },
-  { key: 'NONE', name: 'No HubSpot contact', color: C.lightGrey },
+  { key: 'ORGANIC_SEARCH', name: 'Organic search', color: C.purple },
+  { key: 'AI_REFERRALS', name: 'AI referrals', color: '#C9A0F0' },
+  { key: 'DIRECT_TRAFFIC', name: 'Direct traffic', color: '#4C78A8' },
+  { key: 'REFERRALS', name: 'Referrals', color: '#72B7B2' },
+  { key: 'SOCIAL_MEDIA', name: 'Organic social', color: '#A9CF8E' },
+  { key: 'PAID_SEARCH', name: 'Paid search', color: '#5E9E4F' },
+  { key: 'PAID_SOCIAL', name: 'Paid social', color: '#E07A5F' },
+  { key: 'EMAIL_MARKETING', name: 'Email marketing', color: '#E9C46A' },
+  { key: 'OTHER_CAMPAIGNS', name: 'Other campaigns', color: '#8C8C8C' },
+  { key: 'OFFLINE', name: 'Offline sources', color: '#DCD4C6' },
+  { key: 'NONE', name: 'No HubSpot contact', color: '#F1EEE8' },
   { key: 'PENDING', name: 'Not looked up yet', color: C.white },
 ];
 const HS_SOURCE_BY_KEY = Object.fromEntries(HS_SOURCES.map((b) => [b.key, b]));
