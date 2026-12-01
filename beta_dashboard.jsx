@@ -446,7 +446,11 @@ const isCreator = (s) => !s.jx && !s.nc;
 // count, rate and cohort on the page, so they all follow.
 const byD = (x, y) => (x.d < y.d ? -1 : x.d > y.d ? 1 : 0);
 const ALL_USERS_SORTED = SIGNUPS.filter((s) => s.d >= SIGNUP_COUNT_START).sort(byD);
-const allUsersIn = (a, b) => sliceByDate(ALL_USERS_SORTED, (s) => s.d, a, b);
+// Total users = sign ups + joiners only (Nick, Nov 30): "other org creators"
+// (new company, no PostHog Organization Created — usually an existing user's
+// 2nd company) are hidden; few of them and they confused viewers.
+// TOTAL_USERS_SORTED is built below, once sign ups are tagged (su).
+const allUsersIn = (a, b) => sliceByDate(TOTAL_USERS_SORTED, (s) => s.d, a, b);
 // SIGN UPS = POSTHOG ORGANIZATION CREATED (Nick, Nov 7 2026 — "I don't want any
 // questions about discrepancies between PostHog and the dashboard"). From the
 // cutover (new onboarding launch, Oct 21 2026 00:00 ET) a sign up is a person
@@ -502,8 +506,10 @@ const msDay = (s) => s.d;
 const userTypeOf = (s) => (s.jx ? 'Joiner' : isSignup(s) ? 'Sign up' : 'Org creator (prior account)');
 const userTypeTitle = (s) => (s.jx ? 'Joined an existing company' : isSignup(s) ? 'Sign up: fired Organization Created in PostHog (before Oct 21: first person at a new company)' : 'First person at a new company, but PostHog has no Organization Created for them (usually an existing Mutiny account creating another company), so not counted as a sign up');
 const COUNTED_SORTED = [...PRE_CUT_SIGNUPS, ...PH_SIGNUP_ROWS].sort(byD);
+const TOTAL_USERS_SORTED = ALL_USERS_SORTED.filter((s) => s.jx || isSignup(s));
 // Total users broken into its parts (Nick, Nov 22 2026: "so we know where that
-// number is coming from"). signups + joiners + otherCreators = total.
+// number is coming from"). signups + joiners = total (otherCreators is always 0
+// since Nov 30, when they were hidden from Total users).
 // signups = export rows matched to a sign up (PostHog Organization Created from
 // the cutover); otherCreators = first person on a new company with no Organization
 // Created (existing users' 2nd company, tracking gaps). consolidated = extra
@@ -520,7 +526,7 @@ const allUsersBreakdown = (a, b) => {
 const signupsIn = (a, b) => sliceByDate(COUNTED_SORTED, (s) => s.d, a, b);
 const neverCompletedIn = (a, b) => NEVER_COMPLETED.filter((s) => s.d >= SIGNUP_COUNT_START && inRange(s.d, a, b));
 const COUNTED_SIGNUPS = COUNTED_SORTED.length;
-const COUNTED_ALL_USERS = ALL_USERS_SORTED.length;
+const COUNTED_ALL_USERS = TOTAL_USERS_SORTED.length;
 const pctChange = (curr, prev) => (prev ? ((curr - prev) / prev) * 100 : null);
 const pct = (n, d) => (d ? (n / d) * 100 : null);
 const ptsDiff = (a, b) => (a != null && b != null ? a - b : null);
@@ -3676,27 +3682,23 @@ function AllUsersWeeklyCard() {
       question={(
         // Definitions only, no numbers (Nick, Nov 22).
         <span style={{ display: 'block' }}>
-          <span style={{ display: 'block', marginBottom: 6 }}>Everyone who signed up in the period (Eastern days). Total users = Sign ups + Joiners + Other org creators:</span>
+          <span style={{ display: 'block', marginBottom: 6 }}>Everyone who signed up in the period (Eastern days). Total users = Sign ups + Joiners:</span>
           <span style={{ display: 'block' }}><b style={{ color: C.black }}>Sign ups</b>: started a new company and fired Organization Created in PostHog.</span>
           <span style={{ display: 'block' }}><b style={{ color: C.black }}>Joiners</b>: joined an existing company (invite, domain match or unknown method).</span>
-          <span style={{ display: 'block' }}><b style={{ color: C.black }}>Other org creators</b>: started a new company, but PostHog has no Organization Created for them (usually an existing user's second company, or a tracking gap).</span>
           <span style={{ display: 'block', marginTop: 6 }}>People on {CONSOLIDATE_MULTI_ORG_DOMAINS.map((d) => `@${d}`).join(', ')} who made several companies count once. Internal and never-completed sign ups are left out.</span>
         </span>
       )}
-      footnote={`Everyone in the sign up export (Metabase) in each ${M.grainEach}, on Eastern days: org creators (first person on a new company) plus joiners (joined an existing company by invite, domain match or unknown method). This is wider than Sign ups: from ${monDay(PH_SIGNUP_CUTOVER)} Sign ups only count people PostHog saw fire Organization Created, so org creators it missed (e.g. existing users creating another company) are here but not there. Repeat sign ups by the same person count (two companies = twice), except people on ${CONSOLIDATE_MULTI_ORG_DOMAINS.map((d) => `@${d}`).join(', ')}, counted once (Nov 22 2026). Internal (@mutinyhq.com, @gomomentic.com), ${SPAM_NOTE} and never-completed sign ups are left out. ${lineWeekNote(M)}${M.SHOWS_CUR ? ' (dotted)' : ''}`}
+      footnote={`Everyone in each ${M.grainEach}, on Eastern days: sign ups (same people as the Sign ups chart) plus joiners (joined an existing company by invite, domain match or unknown method, from the Metabase sign up export). New companies with no PostHog Organization Created (usually an existing user's second company) are left out. Repeat sign ups by the same person count (two companies = twice), except people on ${CONSOLIDATE_MULTI_ORG_DOMAINS.map((d) => `@${d}`).join(', ')}, counted once (Nov 22 2026). Internal (@mutinyhq.com, @gomomentic.com), ${SPAM_NOTE} and never-completed sign ups are left out. ${lineWeekNote(M)}${M.SHOWS_CUR ? ' (dotted)' : ''}`}
     >
       <StatRow delta={<Delta value={pctChange(WINDOW.allUsers, WINDOW.allUsersPrev)} />}>
         {/* Nick (Nov 30): Joiners stat removed; the breakdown lives in the hover on Actual. */}
         <Stat label={`Actual · ${range}`} value={fmtInt(P.total)} explain={(
           <span style={{ display: 'block' }}>
             <span style={{ display: 'block', marginBottom: 6 }}>{fmtInt(P.total)} users from {range}:</span>
-            {[['Sign ups', P.signups], ['Joiners', P.joiners], ['Other org creators', P.otherCreators, 'Started a new company with no PostHog Organization Created, usually an existing user’s second company.']].map(([k, v, note]) => (
-              <React.Fragment key={k}>
-                <span style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
-                  <span>{k}</span><span style={tabular}>{fmtInt(v)} <span style={{ color: C.muted }}>({fmtPct(pct(v, P.total), 0)})</span></span>
-                </span>
-                {note && <span style={{ display: 'block', fontSize: 11.5, lineHeight: 1.35, color: C.muted, marginBottom: 2 }}>{note}</span>}
-              </React.Fragment>
+            {[['Sign ups', P.signups], ['Joiners', P.joiners]].map(([k, v]) => (
+              <span key={k} style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
+                <span>{k}</span><span style={tabular}>{fmtInt(v)} <span style={{ color: C.muted }}>({fmtPct(pct(v, P.total), 0)})</span></span>
+              </span>
             ))}
             <span style={{ display: 'flex', justifyContent: 'space-between', gap: 12, borderTop: `1px solid ${C.grid}`, marginTop: 4, paddingTop: 4, fontWeight: 600 }}>
               <span>Total users</span><span style={tabular}>{fmtInt(P.total)}</span>
@@ -3718,7 +3720,6 @@ function AllUsersWeeklyCard() {
               { label: 'Total users', value: fmtInt(payload[0].payload.allUsers), color: C.black },
               { label: 'Sign ups', value: fmtInt(payload[0].payload.allParts.signups) },
               { label: 'Joiners', value: fmtInt(payload[0].payload.allParts.joiners) },
-              { label: 'Other org creators', value: fmtInt(payload[0].payload.allParts.otherCreators) },
               ...(payload[0].payload.allParts.consolidated ? [{ label: 'Same-person extras (not counted)', value: fmtInt(payload[0].payload.allParts.consolidated) }] : []),
             ]} />
           ) : null} />
@@ -3795,7 +3796,7 @@ function RecentSignupsCard() {
     <Card from={SIGNUP_COUNT_START} to={DATA_END}
       title="Recently added users"
       question="Who joined most recently?"
-      footnote={`Newest first — toggle Sign ups, Total users or Joiners. The table is 10 rows tall; “See next 10” loads 10 more into it (scroll to see them). Sign ups = the Sign ups chart's people (from ${monDay(PH_SIGNUP_CUTOVER)}: fired Organization Created in PostHog). Total users / Joiners come from the Metabase sign up export. All dates are Eastern: joiner = joined an existing company (invite, domain match or unknown); “Org creator (prior account)” = first person on a new company with no Organization Created event in PostHog (usually someone with an existing Mutiny account creating another company), so not a sign up. Internal and never-completed sign ups are left out. Channel is the same grouping as Sign ups by channel. The summary line counts the latest ${RECENT_SIGNUP_DAYS} days (${rangeLabel(from, DATA_END)}). Older sign ups may show “unknown” where the export didn't keep an email. Click a column to sort, or a user to open their admin profile.`}
+      footnote={`Newest first — toggle Sign ups, Total users or Joiners. The table is 10 rows tall; “See next 10” loads 10 more into it (scroll to see them). Sign ups = the Sign ups chart's people (from ${monDay(PH_SIGNUP_CUTOVER)}: fired Organization Created in PostHog). Total users / Joiners come from the Metabase sign up export. All dates are Eastern: joiner = joined an existing company (invite, domain match or unknown). New companies with no Organization Created in PostHog (usually an existing user's second company) are left out. Internal and never-completed sign ups are left out. Channel is the same grouping as Sign ups by channel. The summary line counts the latest ${RECENT_SIGNUP_DAYS} days (${rangeLabel(from, DATA_END)}). Older sign ups may show “unknown” where the export didn't keep an email. Click a column to sort, or a user to open their admin profile.`}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginTop: 6 }}>
         <div style={{ fontFamily: FONT_BODY, fontSize: 13.5, color: C.muted }}>
