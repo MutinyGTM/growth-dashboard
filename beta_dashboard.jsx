@@ -3778,12 +3778,14 @@ function RecentSignupsCard() {
   const week = all.filter((s) => s.d >= from);
   const creators = signupsIn(from, DATA_END).length;
   const joinersWk = week.filter((s) => s.jx).length;
-  const roleLabel = (s) => ROLES.find((r) => r.key === roleKey(s))?.label || (s.role ? s.role : '—');
+  // Role column hidden (Nick, Nov 30) until there's a fix for "No answer".
+  // To bring it back, re-add:
+  //   { key: 'role', label: 'Role', sortVal: roleLabel, render: roleLabel },
+  // with roleLabel = (s) => ROLES.find((r) => r.key === roleKey(s))?.label || (s.role ? s.role : '—');
   const columns = [
     { key: 'user', label: 'User', sortVal: (s) => (s.email || s.uid || '').toLowerCase(), render: outUserCell },
     { key: 'type', label: 'Type', sortVal: userTypeOf, render: userTypeOf, cellTitle: userTypeTitle },
     { key: 'channel', label: 'Channel', sortVal: srGroup, render: srGroup },
-    { key: 'role', label: 'Role', sortVal: roleLabel, render: roleLabel },
     { key: 'd', label: 'Signed up', tabular: true, firstDir: -1, sortVal: (s) => s.d, render: (s) => monDay(s.d) },
   ];
   return (
