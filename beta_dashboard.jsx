@@ -3690,10 +3690,13 @@ function AllUsersWeeklyCard() {
         <Stat label={`Actual · ${range}`} value={fmtInt(P.total)} explain={(
           <span style={{ display: 'block' }}>
             <span style={{ display: 'block', marginBottom: 6 }}>{fmtInt(P.total)} users from {range}:</span>
-            {[['Sign ups', P.signups], ['Joiners', P.joiners], ['Other org creators', P.otherCreators]].map(([k, v]) => (
-              <span key={k} style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
-                <span>{k}</span><span style={tabular}>{fmtInt(v)} <span style={{ color: C.muted }}>({fmtPct(pct(v, P.total), 0)})</span></span>
-              </span>
+            {[['Sign ups', P.signups], ['Joiners', P.joiners], ['Other org creators', P.otherCreators, 'Started a new company with no PostHog Organization Created, usually an existing user’s second company.']].map(([k, v, note]) => (
+              <React.Fragment key={k}>
+                <span style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
+                  <span>{k}</span><span style={tabular}>{fmtInt(v)} <span style={{ color: C.muted }}>({fmtPct(pct(v, P.total), 0)})</span></span>
+                </span>
+                {note && <span style={{ display: 'block', fontSize: 11.5, lineHeight: 1.35, color: C.muted, marginBottom: 2 }}>{note}</span>}
+              </React.Fragment>
             ))}
             <span style={{ display: 'flex', justifyContent: 'space-between', gap: 12, borderTop: `1px solid ${C.grid}`, marginTop: 4, paddingTop: 4, fontWeight: 600 }}>
               <span>Total users</span><span style={tabular}>{fmtInt(P.total)}</span>
