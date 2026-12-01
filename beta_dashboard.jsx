@@ -538,7 +538,9 @@ const ptsDiff = (a, b) => (a != null && b != null ? a - b : null);
 // then GA4's channel group as fallback. Keep the two in sync.
 const CHANNEL_RULES = [
   { match: /^chatgpt\.com$|^claude\.com$|^claude\.ai$|^perplexity\.ai$|^gemini\.google\.com$|^bard\.google\.com$|^copilot\.microsoft\.com$|^poe\.com$|chatgpt|^claude$|perplexity/i, bucket: 'Search + AEO' },
-  { match: /linkedin/i, bucket: 'LinkedIn' },
+  // Dec 1 (Nick): + lnkd.in (LinkedIn's link shortener) and utm_source=li, so
+  // the channel card's LinkedIn ties to the referring-source card's LinkedIn.
+  { match: /linkedin|^lnkd\.in$|^li$/i, bucket: 'LinkedIn' },
   { match: /twitter|^x\.com$|^t\.co$|reddit|facebook|^fb\.|instagram|^ig$/i, bucket: 'Social' },
   { match: /^google$|^bing$|^duckduckgo$|^yahoo$|^brave$|^ecosia$|^qwant$|^baidu$|^yandex$/i, bucket: 'Search + AEO' },
   { match: /^email$|newsletter|mailchimp|^hs_email$/i, bucket: 'Email' },
@@ -3056,6 +3058,197 @@ function FramerVisitorsByChannelCard() {
           </BarChart>
         </ZoomContainer>
         </SideLegend>
+      </Card>
+    </div>
+  );
+}
+
+// --- Website visitors by referring source (Nick, Dec 1 2026) ------------------
+// Like Framer's own "Sources → Referrer" list: the site / tool each visitor came
+// from (first pageview's utm_source, else search engine, else referrer host),
+// from the same src/framer.json channel rows as the channel card. Variants of
+// one source are merged (linkedin.com, lnkd.in, the LinkedIn app, utm_source=li
+// → LinkedIn); the table shows the raw source / medium underneath. Direct (no
+// referrer) is left out of the chart, as in Framer, and noted in the legend.
+const REF_NAMES = [
+  [/^google$/, 'Google'], [/^bing$/, 'Bing'], [/^duckduckgo$/, 'DuckDuckGo'], [/^yahoo$/, 'Yahoo'], [/^baidu$/, 'Baidu'], [/^yandex$/, 'Yandex'], [/^ecosia$/, 'Ecosia'], [/^brave$/, 'Brave Search'],
+  [/^(linkedin(\.com)?|li|lnkd\.in|com\.linkedin\.android)$/, 'LinkedIn'],
+  [/^(chatgpt\.com|chat\.openai\.com|chatgpt)$/, 'ChatGPT'], [/^gemini\.google\.com$/, 'Gemini'], [/^perplexity(\.ai)?$/, 'Perplexity'], [/^claude\.(ai|com)$/, 'Claude'], [/^copilot\.microsoft\.com$/, 'Copilot'],
+  [/^(mail\.google\.com|com\.google\.android\.gm)$/, 'Gmail'], [/^hs_email$/, 'HubSpot email'],
+  [/^(t\.co|x\.com|twitter(\.com)?)$/, 'X (Twitter)'], [/^(news\.)?ycombinator\.com$/, 'Hacker News'], [/^(facebook\.com|fb)$/, 'Facebook'], [/^(youtube\.com|youtu\.be)$/, 'YouTube'], [/^reddit\.com$/, 'Reddit'],
+  [/^teams\..*microsoft$/, 'Microsoft Teams'], [/^com\.slack$/, 'Slack'], [/^luma$/, 'Luma'], [/^framer\.com$/, 'framer.com'],
+];
+const refSourceOf = (sourceMedium) => {
+  const src = String(sourceMedium || '').split(' / ')[0].trim().toLowerCase().replace(/^www\./, '');
+  if (!src || src === '(direct)') return null;
+  const hit = REF_NAMES.find(([re]) => re.test(src));
+  return hit ? hit[1] : src;
+};
+const FRAMER_REF = framerJson.channels.map((r) => ({ d: r.d, src: refSourceOf(r.sourceMedium), sm: r.sourceMedium, n: r.visitors || 0 }));
+const framerRefIn = (a, b) => FRAMER_REF.filter((r) => r.d >= a && r.d <= b);
+// Muted, distinct (Nick's palette, Dec 1); rank 1 → first colour. Rest = grey.
+const REF_COLORS = [C.purple, '#4C78A8', '#72B7B2', '#E07A5F', '#E9C46A', '#A9CF8E', '#C9A0F0', '#9DB4C0'];
+const REF_TOP = REF_COLORS.length;
+const REF_OTHER = { name: 'All other sources', color: '#D9D9D9' };
+
+function FramerVisitorsBySourceCard() {
+  const M = useModel();
+  const F = M.FRAMER;
+  const H = useHiddenSet();
+  const [view, setViewState] = useState(() => {
+    try { return window.localStorage.getItem('beta-ref-source-view') === 'table' ? 'table' : 'chart'; } catch (e) { return 'chart'; }
+  });
+  const setView = (v) => { setViewState(v); try { window.localStorage.setItem('beta-ref-source-view', v); } catch (e) { /* ignore */ } };
+  const a = F.winStart, b = F.winEnd;
+  const rows = framerRefIn(a, b);
+  const direct = rows.filter((r) => !r.src).reduce((t, r) => t + r.n, 0);
+  const bySrc = new Map();
+  for (const r of rows) if (r.src) bySrc.set(r.src, (bySrc.get(r.src) || 0) + r.n);
+  const ranked = [...bySrc.entries()].sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1));
+  const top = ranked.slice(0, REF_TOP).map(([name, n], i) => ({ name, n, color: REF_COLORS[i] }));
+  const topSet = new Set(top.map((t) => t.name));
+  const otherN = ranked.slice(REF_TOP).reduce((t, [, n]) => t + n, 0);
+  const series = [...top, ...(otherN ? [{ ...REF_OTHER, n: otherN }] : [])];
+  const total = series.reduce((t, x) => t + x.n, 0);
+  const shown = series.filter((x) => !H.hidden.has(x.name)); // biggest at the bottom of the stack
+  const keyOf = (src) => (topSet.has(src) ? src : REF_OTHER.name);
+  const lastDay = FRAMER_END < DATA_END ? FRAMER_END : DATA_END;
+  const cols = fromRows(M.WEEKS, FRAMER_START).map((w) => {
+    const out = { ...w, partial: w.partial || w.end > lastDay, total: 0 };
+    for (const x of series) out[x.name] = 0;
+    for (const r of framerRefIn(w.start < FRAMER_START ? FRAMER_START : w.start, w.end > lastDay ? lastDay : w.end)) {
+      if (!r.src) continue;
+      out[keyOf(r.src)] += r.n; out.total += r.n;
+    }
+    return out;
+  });
+  const shownTotal = (row) => shown.reduce((t, x) => t + (row[x.name] || 0), 0);
+  // Table: every source, with its raw source / medium rows underneath.
+  const tableRows = ranked.map(([name, n]) => {
+    const sub = new Map();
+    for (const r of rows) if (r.src === name) sub.set(r.sm, (sub.get(r.sm) || 0) + r.n);
+    return { name, n, color: topSet.has(name) ? top.find((t) => t.name === name).color : REF_OTHER.color, subs: [...sub.entries()].sort((x, y) => y[1] - x[1]) };
+  });
+  const [showAllRows, setShowAllRows] = useState(false);
+  const TABLE_MAX = 15;
+  const visibleRows = showAllRows ? tableRows : tableRows.slice(0, TABLE_MAX);
+  const maxN = Math.max(...tableRows.map((r) => r.n), 1);
+  const th = { ...eyebrow, fontSize: 10, padding: '10px 14px', textAlign: 'right', whiteSpace: 'nowrap', borderBottom: `1px solid ${C.black}`, background: C.paper };
+  const td = { ...tabular, fontFamily: FONT_BODY, fontSize: 13.5, padding: '9px 14px', textAlign: 'right', borderBottom: `1px solid ${C.lightGrey}`, whiteSpace: 'nowrap' };
+  const tip = (
+    <span style={{ display: 'block' }}>
+      <b style={{ color: C.black }}>Which sites and tools send us visitors.</b> Framer's referring source for each visitor (like Framer's Sources → Referrer list), grouped so variants count once (linkedin.com, lnkd.in and the LinkedIn app = LinkedIn). Direct visitors (no referrer) aren't shown.
+      <span style={{ display: 'block', marginTop: 5 }}>Showing: {view === 'chart' ? M.grainAdj : M.label}</span>
+    </span>
+  );
+  return (
+    <div className="full">
+      <Card from={FRAMER_START}
+        accent={C.blue}
+        title="Website visitors by referring source"
+        question={tip}
+        footnote={`Framer Analytics unique visitors (same visitors as Website visitors by channel), by where each came from on its first pageview that day: utm_source if the link had one, otherwise the search engine, otherwise the referring site. Variants of the same source are merged (LinkedIn = linkedin.com, lnkd.in, the LinkedIn Android app, utm_source=linkedin / li; Gmail = mail.google.com + the Gmail app; X = t.co / x.com); the table lists every source with its raw source / medium underneath. The chart shows the top ${REF_TOP} sources in the period; the rest are grouped as All other sources. Direct visitors (no referrer: typed URLs, bookmarks, Slack / Teams desktop and other dark social) are left out, as in Framer's own list — ${fmtInt(direct)} in this period. Framer counts a visitor once per day, so numbers can differ a little from Framer's own dashboard for multi-day ranges. ${'Faintly striped bar = period in progress.'}`}
+      >
+        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 12 }}>
+          <ViewToggle value={view} onChange={setView} options={[{ value: 'chart', label: `${M.grainLabel} chart` }, { value: 'table', label: 'Table' }]} />
+        </div>
+        {view === 'chart' ? (
+          <SideLegend legend={(
+            <LegendTable
+              title={`${M.label} · ${framerWinLabel(F)}`}
+              unit="referred visitors"
+              total={total}
+              items={series.map((x) => ({ label: x.name, color: x.color, n: x.n }))}
+              hidden={H.hidden}
+              onToggle={H.toggle}
+              onShowAll={H.showAll}
+              note={`Plus ${fmtInt(direct)} direct visitors (no referrer), not shown.`}
+            />
+          )}>
+            <ZoomContainer height={400}>
+              <BarChart data={cols} margin={chartMargin} barCategoryGap="22%">
+                {hatchDefs(series.map((x) => x.color))}
+                {grid}
+                <XAxis {...xAxis} />
+                <YAxis {...yAxis} tickFormatter={fmtK} allowDecimals={false} />
+                <Tooltip cursor={cursor} content={({ active, payload }) => active && payload?.length ? (
+                  <TooltipBox
+                    title={weekTitle(payload[0].payload)}
+                    rows={shown.filter((x) => payload[0].payload[x.name]).map((x) => ({
+                      label: x.name, color: x.color,
+                      value: `${fmtInt(payload[0].payload[x.name])} · ${fmtPct(pct(payload[0].payload[x.name], payload[0].payload.total), 0)}`,
+                    }))}
+                    note={H.hidden.size ? `${fmtInt(shownTotal(payload[0].payload))} of ${fmtInt(payload[0].payload.total)} referred visitors shown` : `${fmtInt(payload[0].payload.total)} referred visitors (direct not shown)`}
+                  />
+                ) : null} />
+                {shown.map((x) => (
+                  <Bar key={x.name} dataKey={x.name} stackId="ref" stroke={C.black} strokeWidth={0.5} isAnimationActive={false}>
+                    {cols.map((w) => <Cell key={w.start} fill={w.partial ? `url(#${hatchId(x.color)})` : x.color} />)}
+                  </Bar>
+                ))}
+              </BarChart>
+            </ZoomContainer>
+          </SideLegend>
+        ) : (
+          <div style={{ overflowX: 'auto', margin: '20px -30px 0' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 620 }}>
+              <thead>
+                <tr>
+                  <th style={{ ...th, textAlign: 'left', paddingLeft: 30 }}>Referring source</th>
+                  <th style={{ ...th, textAlign: 'left', width: '40%' }}>Visitors</th>
+                  <th style={{ ...th, paddingRight: 30 }}>% of referred</th>
+                </tr>
+              </thead>
+              <tbody>
+                {visibleRows.map((r) => (
+                  <React.Fragment key={r.name}>
+                    <tr>
+                      <td style={{ ...td, textAlign: 'left', paddingLeft: 22, fontWeight: 600 }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                          <span style={{ width: 10, height: 10, borderRadius: 2, background: r.color, border: `1px solid ${C.black}` }} />
+                          {r.name}
+                        </span>
+                      </td>
+                      <td style={{ ...td, textAlign: 'left' }}>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <span style={{ height: 12, width: `${Math.max((r.n / maxN) * 75, 1)}%`, background: r.color, border: `1px solid ${C.black}`, borderRadius: 2 }} />
+                          <span>{fmtInt(r.n)}</span>
+                        </span>
+                      </td>
+                      <td style={{ ...td, paddingRight: 30 }}>{fmtPct(pct(r.n, total), 1)}</td>
+                    </tr>
+                    {r.subs.length > 1 && r.subs.map(([sm, n]) => (
+                      <tr key={`${r.name}-${sm}`} style={{ background: C.paper }}>
+                        <td style={{ ...td, textAlign: 'left', paddingLeft: 44, fontWeight: 500, fontSize: 12.5, color: C.muted }}><span style={{ marginRight: 8 }}>↳</span>{sm}</td>
+                        <td style={{ ...td, textAlign: 'left', fontSize: 12.5 }}>{fmtInt(n)}</td>
+                        <td style={{ ...td, paddingRight: 30, fontSize: 12.5, color: C.muted }}>{fmtPct(pct(n, total), 1)}</td>
+                      </tr>
+                    ))}
+                  </React.Fragment>
+                ))}
+                {tableRows.length > TABLE_MAX && (
+                  <tr>
+                    <td colSpan={3} style={{ ...td, textAlign: 'left', paddingLeft: 30 }}>
+                      <button type="button" onClick={() => setShowAllRows((v) => !v)} style={{ border: 'none', background: 'none', padding: 0, cursor: 'pointer', fontFamily: FONT_BODY, fontSize: 12.5, fontWeight: 700, color: C.purple, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+                        {showAllRows ? 'Show top 15 only' : `Show all ${tableRows.length} sources`}
+                      </button>
+                    </td>
+                  </tr>
+                )}
+                <tr style={{ background: C.paper }}>
+                  <td style={{ ...td, textAlign: 'left', paddingLeft: 30, fontWeight: 700 }}>Total referred</td>
+                  <td style={{ ...td, textAlign: 'left', fontWeight: 700 }}>{fmtInt(total)}</td>
+                  <td style={{ ...td, paddingRight: 30, fontWeight: 700 }}>100%</td>
+                </tr>
+                <tr>
+                  <td style={{ ...td, textAlign: 'left', paddingLeft: 30, color: C.muted, borderBottom: 'none' }}>Direct (no referrer, not in chart)</td>
+                  <td style={{ ...td, textAlign: 'left', color: C.muted, borderBottom: 'none' }}>{fmtInt(direct)}</td>
+                  <td style={{ ...td, paddingRight: 30, borderBottom: 'none' }} />
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        )}
       </Card>
     </div>
   );
@@ -6615,6 +6808,7 @@ function SectionsFor({ view }) {
           {/* Hidden Oct 15 (Nick): <VisitorsByChannelCard />. GA4 version hidden Oct 16:
               {GA4_AU.has && <VisitorsActiveUsersByChannelCard />} */}
           <FramerVisitorsByChannelCard />
+          <FramerVisitorsBySourceCard />
         </Grid>
       </>
     );
