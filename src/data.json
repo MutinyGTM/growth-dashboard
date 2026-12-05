@@ -327384,7 +327384,7 @@
       "source": "revenue-repo",
       "repo": "MutinyGTM/revenue-dashboard-official",
       "path": "stripe_data.json",
-      "pulledAt": "2026-12-04T21:43:25.957Z",
+      "pulledAt": "2026-12-05T03:11:28.029Z",
       "weekly": [
         {
           "week_ending": "2026-03-22",
@@ -327572,7 +327572,7 @@
           "partial": false
         },
         {
-          "week_ending": "2026-12-04",
+          "week_ending": "2026-12-05",
           "count": 105,
           "partial": true
         }
