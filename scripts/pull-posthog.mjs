@@ -20,7 +20,7 @@
 //     perms  [Recorder] Permissions Granted   (all 3 recorder permissions)
 //     a1     [Activation] A1 Reached  = created 3 threads
 //     a2     [Activation] A2 Reached  = recorded 3 meetings (also the
-//            dashboard-wide Activated definition, see A2_QUERY)
+//            dashboard-wide Activated definition, see a2Query)
 //            (Nick, Oct 30): PostHog dashboard 2240501 switched to these on
 //            Oct 29 01:50 UTC (edited by Jason). A1 Reached first fired Oct 29
 //            7:47 AM PT, A2 Reached 11:47 AM PT. New events ONLY, no OR with the
@@ -28,9 +28,10 @@
 //            A2 Activated, so nothing counts before Oct 29.
 //
 // Also pulls org joins by join type (invite vs domain match) → data/posthog/org_joins.json
-// for ingest-signups.mjs (see JOINS_QUERY below).
+// for ingest-signups.mjs (see joinsQuery below).
 //
 //   npm run pull-posthog                     query PostHog (needs POSTHOG_PERSONAL_API_KEY)
+//   npm run pull-posthog -- --full           rebuild every event file from its start date (in slices)
 //   node scripts/pull-posthog.mjs --from-file rows.json        rebuild the onboarding card from saved rows
 //   node scripts/pull-posthog.mjs --joins-from-file rows.csv   rebuild org joins from saved rows
 //
@@ -82,6 +83,90 @@ const EVENTS = [
   '[Activation] A1 Reached',
   '[Activation] A2 Reached',
 ];
+
+// --- Incremental event pulls (Nick, Dec 7 2026) ------------------------------
+// The event queries (org joins, sign up events, A1, A2, onboarding steps) used
+// to re-pull everything since a fixed start date on every run. By Dec 7 the
+// sign up + onboarding queries hit PostHog's max execution time (504
+// query_timeout) and kept the Dec 2 files. Now each run pulls only events since
+// OVERLAP_DAYS before the previous pull (catches late-arriving events) and
+// merges them into the file, keeping the earliest time per key — the same
+// result a full pull gives, because every row is "first time per key".
+// A full rebuild (drops the old file, re-pulls from the start date) runs when:
+// --full is passed, the file is missing, its start date changed, or the last
+// full rebuild is over FULL_EVERY_DAYS old (picks up PostHog person merges,
+// cohort changes and anything else that rewrites history). Full rebuilds of
+// the heavy queries run in sliceDays-sized slices so no single query is big.
+// The two person-level queries (org creators per day, creator outcomes) stay
+// full pulls: they need each person's first-ever event, and they only read a
+// few rare event types.
+const OVERLAP_DAYS = 3;
+const FULL_EVERY_DAYS = 7;
+const FORCE_FULL = process.argv.includes('--full');
+const DAY_MS = 86400000;
+const hogTs = (d) => new Date(d).toISOString().slice(0, 19).replace('T', ' ');
+const tsRange = (from, to) => `timestamp >= toDateTime('${from}')
+  AND timestamp < ${to ? `toDateTime('${to}')` : 'now()'}`;
+const readPrev = (path) => { try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return null; } };
+function planWindow(path, fromUtc) {
+  const prev = readPrev(path);
+  const fromIso = `${fromUtc.replace(' ', 'T')}Z`;
+  const now = Date.now();
+  let reason = null;
+  if (FORCE_FULL) reason = '--full';
+  else if (!prev || !prev.pulledAt) reason = 'no previous file';
+  else if (prev.fromUtc && prev.fromUtc !== fromIso) reason = `start date changed (${prev.fromUtc} → ${fromIso})`;
+  else if (!prev.fullPulledAt) reason = 'no full rebuild on record yet';
+  else if (now - Date.parse(prev.fullPulledAt) > FULL_EVERY_DAYS * DAY_MS) reason = `weekly full rebuild (last ${prev.fullPulledAt.slice(0, 10)})`;
+  if (reason) return { full: true, reason, prev: null, since: Date.parse(fromIso), fullPulledAt: new Date(now).toISOString() };
+  const day = new Date(Date.parse(prev.pulledAt) - OVERLAP_DAYS * DAY_MS);
+  day.setUTCHours(0, 0, 0, 0);
+  return { full: false, prev, since: Math.max(Date.parse(fromIso), day.getTime()), fullPulledAt: prev.fullPulledAt };
+}
+// Runs makeQuery(from, to) over [since, now) in sliceDays slices (one query if
+// sliceDays is unset or the window is shorter) and concatenates the rows.
+async function hogqlWindow(makeQuery, name, since, sliceDays) {
+  const end = Date.now();
+  const step = sliceDays ? sliceDays * DAY_MS : Infinity;
+  const n = Math.max(1, Math.ceil((end - since) / step));
+  const rows = [];
+  for (let i = 0, a = since; i < n; i++, a += step) {
+    const to = i === n - 1 ? null : hogTs(a + step);
+    const res = await hogql(makeQuery(hogTs(a), to), n > 1 ? `${name} (${i + 1}/${n})` : name);
+    rows.push(...(res.results || []));
+  }
+  return { rows, slices: n };
+}
+// Keep the earliest row per key (and an email if either copy has one).
+const earliestBy = (keyFn) => (rows) => {
+  const m = new Map();
+  for (const r of rows) {
+    const k = keyFn(r);
+    const c = m.get(k);
+    if (!c) { m.set(k, r); continue; }
+    const [win, lose] = r.t < c.t ? [r, c] : [c, r];
+    m.set(k, win.em || !lose.em ? win : { ...win, em: lose.em });
+  }
+  return [...m.values()].sort((a, b) => (a.t < b.t ? -1 : a.t > b.t ? 1 : 0));
+};
+const uidCoKey = (r) => `${r.uid}|${r.co ?? ''}`;
+async function pullIncremental({ label, path, fromUtc, makeQuery, build, merge, write, sliceDays }) {
+  const plan = planWindow(path, fromUtc);
+  console.log(plan.full
+    ? `pull-posthog: ${label} — full rebuild from ${hogTs(plan.since)} UTC (${plan.reason})`
+    : `pull-posthog: ${label} — new data since ${hogTs(plan.since)} UTC (previous pull ${plan.prev.pulledAt}, ${OVERLAP_DAYS}-day overlap)`);
+  const { rows, slices } = await hogqlWindow(makeQuery, `growth-dashboard: ${label}`, plan.since, plan.full ? sliceDays : null);
+  const fresh = build(rows);
+  // Always merge: dedupes keys that span two slices of a full rebuild too.
+  const out = merge(plan.prev || build([]), fresh);
+  write({
+    ...out,
+    pulledAt: new Date().toISOString(),
+    fromUtc: `${fromUtc.replace(' ', 'T')}Z`,
+    fullPulledAt: plan.fullPulledAt,
+    lastPull: { mode: plan.full ? 'full' : 'incremental', sinceUtc: new Date(plan.since).toISOString(), slices, rowsPulled: rows.length },
+  });
+}
 
 // Org creators PostHog misses (Nick, Oct 26): sign up export rows that are the
 // first person on a company since the rollout but never fired [Activation]
@@ -195,14 +280,13 @@ const JOINS_OUT = `${JOINS_OUT_DIR}/org_joins.json`;
 // Organization Joined first fired 2026-08-28. A time bound is required: without
 // it PostHog scans every event ever and the API times out (504, Oct 21).
 const JOINS_FROM_UTC = '2026-08-28 00:00:00';
-export const JOINS_QUERY = `SELECT
+export const joinsQuery = (from, to) => `SELECT
   distinct_id AS uid,
   toString(properties.company_id) AS co,
   toString(properties.join_type) AS join_type,
   toString(min(timestamp)) AS t
 FROM events
-WHERE timestamp >= toDateTime('${JOINS_FROM_UTC}')
-  AND timestamp < now()
+WHERE ${tsRange(from, to)}
   AND event = '[Activation] Organization Joined'
   AND NOT (toString(properties.email) ILIKE '%mutiny%')
   AND NOT (toString(properties.email) ILIKE '%@gomomentic.com')
@@ -220,7 +304,8 @@ export function buildJoins(rows, pulledAt = new Date().toISOString()) {
     if (!jt) continue;
     const k = `${uid}|${co}`;
     const cur = byKey.get(k);
-    if (!cur || String(t) < cur.t) byKey.set(k, { uid, co, jt, t: String(t).replace(' ', 'T').slice(0, 19) });
+    const tt = String(t).replace(' ', 'T').slice(0, 19); // compare normalized (old file rows have 'T', fresh rows a space)
+    if (!cur || tt < cur.t) byKey.set(k, { uid, co, jt, t: tt });
   }
   const joins = [...byKey.values()].sort((a, b) => (a.t < b.t ? -1 : 1));
   return { source: `PostHog project ${PROJECT}, [Activation] Organization Joined`, pulledAt, firstDay: joins[0]?.t.slice(0, 10) || null, lastDay: joins[joins.length - 1]?.t.slice(0, 10) || null, joins };
@@ -257,7 +342,7 @@ const SIGNUP_EVENT_CODES = [
   ['a1', '[Activation] A1 Reached'], // A1 = created 3 threads (Nick, Oct 30)
 ];
 const UID_EXPR = "coalesce(nullIf(toString(properties.user_id), ''), distinct_id)";
-export const SIGNUP_EVENTS_QUERY = `SELECT
+export const signupEventsQuery = (from, to) => `SELECT
   multiIf(${SIGNUP_EVENT_CODES.map(([k, e]) => `event = '${e}', '${k}'`).join(', ')}, '?') AS k,
   ${UID_EXPR} AS uid,
   toString(properties.company_id) AS co,
@@ -265,8 +350,7 @@ export const SIGNUP_EVENTS_QUERY = `SELECT
   toString(min(timestamp)) AS t,
   if(k IN ('u', 'oc', 'oj'), any(toString(properties.email)), '') AS em
 FROM events
-WHERE timestamp >= toDateTime('${SIGNUPS_FROM_UTC}')
-  AND timestamp < now()
+WHERE ${tsRange(from, to)}
   AND event IN (${[...new Set(SIGNUP_EVENT_CODES.map(([, e]) => e))].map((e) => `'${e}'`).join(', ')})
   AND person_id NOT IN COHORT 257060
   AND NOT (coalesce(toString(person.properties.email), '') ILIKE '%mutiny%')
@@ -332,14 +416,13 @@ async function hogql(query, name) {
 export const A2_EVENT = '[Activation] A2 Reached';
 const A2_OUT = `${JOINS_OUT_DIR}/a2_events.json`;
 const A2_FROM_UTC = '2026-10-21 04:00:00'; // new onboarding rollout (Oct 21 00:00 ET); A2 doesn't exist before it
-export const A2_QUERY = `SELECT
+export const a2Query = (from, to) => `SELECT
   ${UID_EXPR} AS uid,
   toString(properties.company_id) AS co,
   toString(min(timestamp)) AS t,
   any(toString(person.properties.email)) AS em
 FROM events
-WHERE timestamp >= toDateTime('${A2_FROM_UTC}')
-  AND timestamp < now()
+WHERE ${tsRange(from, to)}
   AND event = '${A2_EVENT}'
   AND person_id NOT IN COHORT 257060
   AND NOT (coalesce(toString(person.properties.email), '') ILIKE '%mutiny%')
@@ -373,15 +456,14 @@ function writeA2(out) {
 // phEm / phCal / phRec (Pacific days). → data/posthog/onb_events.json (gitignored).
 const ONB_OUT = `${JOINS_OUT_DIR}/onb_events.json`;
 const ONB_FROM_UTC = '2026-08-31 00:00:00'; // first Integration Connected
-export const ONB_QUERY = `SELECT
+export const onbQuery = (from, to) => `SELECT
   multiIf(event = '[Recorder] Signed In', 'rec', event = '[Recorder] Permissions Granted', 'perms', toString(properties.toolkit) = 'gmail', 'em', 'cal') AS k,
   ${UID_EXPR} AS uid,
   toString(properties.company_id) AS co,
   toString(min(timestamp)) AS t,
   any(toString(person.properties.email)) AS em
 FROM events
-WHERE timestamp >= toDateTime('${ONB_FROM_UTC}')
-  AND timestamp < now()
+WHERE ${tsRange(from, to)}
   AND (event IN ('[Recorder] Signed In', '[Recorder] Permissions Granted')
     OR (event = '[Activation] Integration Connected' AND toString(properties.toolkit) IN ('gmail', 'google_calendar')))
   AND person_id NOT IN COHORT 257060
@@ -396,8 +478,11 @@ export function buildOnb(rows, pulledAt = new Date().toISOString()) {
   const steps = rows
     .filter((r) => ['em', 'cal', 'rec', 'perms'].includes(r[0]) && r[1] && !INTERNAL_EMAIL_RX.test(r[4] || '') && !/mutiny/i.test(r[4] || ''))
     .map(([k, uid, co, t]) => ({ k, uid, co: co && !/^(null|\(null\))$/.test(co) ? co : null, t: iso(t) }));
+  return { source: `PostHog project ${PROJECT}, onboarding steps`, pulledAt, fromUtc: `${ONB_FROM_UTC.replace(' ', 'T')}Z`, first: onbFirst(steps), steps };
+}
+function onbFirst(steps) {
   const firstOfK = (k) => steps.filter((x) => x.k === k).map((x) => x.t).sort()[0] || null;
-  return { source: `PostHog project ${PROJECT}, onboarding steps`, pulledAt, fromUtc: `${ONB_FROM_UTC.replace(' ', 'T')}Z`, first: { em: firstOfK('em'), cal: firstOfK('cal'), rec: firstOfK('rec'), perms: firstOfK('perms') }, steps };
+  return { em: firstOfK('em'), cal: firstOfK('cal'), rec: firstOfK('rec'), perms: firstOfK('perms') };
 }
 function writeOnb(out) {
   mkdirSync(JOINS_OUT_DIR, { recursive: true });
@@ -414,14 +499,13 @@ function writeOnb(out) {
 // it on the matching signup row as s.a1 (Pacific day). → data/posthog/a1_events.json.
 const A1_EVENTS = ['[Activation] A1 Reached'];
 const A1_OUT = `${JOINS_OUT_DIR}/a1_events.json`;
-export const A1_QUERY = `SELECT
+export const a1Query = (from, to) => `SELECT
   ${UID_EXPR} AS uid,
   toString(properties.company_id) AS co,
   toString(min(timestamp)) AS t,
   any(toString(person.properties.email)) AS em
 FROM events
-WHERE timestamp >= toDateTime('${A2_FROM_UTC}')
-  AND timestamp < now()
+WHERE ${tsRange(from, to)}
   AND event IN (${A1_EVENTS.map((e) => `'${e}'`).join(', ')})
   AND person_id NOT IN COHORT 257060
   AND NOT (coalesce(toString(person.properties.email), '') ILIKE '%mutiny%')
@@ -486,6 +570,27 @@ function writeJoins(out) {
   console.log(`pull-posthog: ${out.joins.length} org joins ${out.firstDay} → ${out.lastDay} (invite ${n.i || 0}, domain match ${n.d || 0}) → ${JOINS_OUT}`);
 }
 
+// Sign up events are one row per kind + user + workspace + value + Pacific day.
+const pacDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' });
+function mergeSignupEvents(prev, fresh) {
+  const merged = earliestBy((e) => `${e.k}|${e.uid}|${e.co ?? ''}|${e.v ?? ''}|${pacDay.format(new Date(e.t))}`)([...prev.events, ...fresh.events]);
+  // Re-apply the internal / spam rule to everyone (the list can grow).
+  const internal = new Set(merged.filter((e) => /mutiny/i.test(e.em || '') || INTERNAL_EMAIL_RX.test(e.em || '')).map((e) => e.uid));
+  return { ...fresh, internalExcluded: Math.max(prev.internalExcluded || 0, fresh.internalExcluded || 0) + internal.size, events: merged.filter((e) => !internal.has(e.uid)) };
+}
+const INCREMENTAL = [
+  { label: 'org joins by join type', path: JOINS_OUT, fromUtc: JOINS_FROM_UTC, makeQuery: joinsQuery, build: (rows) => buildJoins(rows), write: writeJoins,
+    merge: (prev, fresh) => buildJoins([...prev.joins, ...fresh.joins].map((j) => [j.uid, j.co, j.jt, j.t])) },
+  { label: 'signups from PostHog', path: SIGNUPS_OUT, fromUtc: SIGNUPS_FROM_UTC, makeQuery: signupEventsQuery, build: (rows) => buildSignupEvents(rows), write: writeSignupEvents,
+    merge: mergeSignupEvents, sliceDays: 7 },
+  { label: 'A1 activation', path: A1_OUT, fromUtc: A2_FROM_UTC, makeQuery: a1Query, build: (rows) => buildA1(rows), write: writeA1,
+    merge: (prev, fresh) => ({ ...fresh, a1: earliestBy(uidCoKey)([...prev.a1, ...fresh.a1]) }) },
+  { label: 'activated (A2)', path: A2_OUT, fromUtc: A2_FROM_UTC, makeQuery: a2Query, build: (rows) => buildA2(rows), write: writeA2,
+    merge: (prev, fresh) => ({ ...fresh, a2: earliestBy(uidCoKey)([...prev.a2, ...fresh.a2]) }) },
+  { label: 'completed onboarding steps', path: ONB_OUT, fromUtc: ONB_FROM_UTC, makeQuery: onbQuery, build: (rows) => buildOnb(rows), write: writeOnb, sliceDays: 14,
+    merge: (prev, fresh) => { const steps = earliestBy((x) => `${x.k}|${x.uid}|${x.co ?? ''}`)([...prev.steps, ...fresh.steps]); return { ...fresh, first: onbFirst(steps), steps }; } },
+];
+
 async function main() {
   // Seed / offline: --joins-from-file rows.csv (uid,co,i|d,timestamp per line)
   const joinsArg = process.argv.indexOf('--joins-from-file');
@@ -521,46 +626,19 @@ async function main() {
     }
     let failed = false;
     try {
-      const j = await hogql(JOINS_QUERY, 'growth-dashboard: org joins by join type');
-      writeJoins(buildJoins(j.results));
-    } catch (e) {
-      console.error(`pull-posthog: org joins — ${e.message} (keeping the previous ${JOINS_OUT})`);
-      failed = true;
-    }
-    try {
       const oc = await hogql(OC_QUERY, 'growth-dashboard: created users (org creators) per day');
       writeOrgCreators(buildOrgCreators(oc.results));
     } catch (e) {
       console.error(`pull-posthog: created users — ${e.message} (keeping the previous ${OC_OUT})`);
       failed = true;
     }
-    try {
-      const s = await hogql(SIGNUP_EVENTS_QUERY, 'growth-dashboard: signups from PostHog');
-      writeSignupEvents(buildSignupEvents(s.results));
-    } catch (e) {
-      console.error(`pull-posthog: signup events — ${e.message} (keeping the previous ${SIGNUPS_OUT})`);
-      failed = true;
-    }
-    try {
-      const a1 = await hogql(A1_QUERY, 'growth-dashboard: A1 activation');
-      writeA1(buildA1(a1.results));
-    } catch (e) {
-      console.error(`pull-posthog: A1 — ${e.message} (keeping the previous ${A1_OUT})`);
-      failed = true;
-    }
-    try {
-      const a = await hogql(A2_QUERY, 'growth-dashboard: activated (A2)');
-      writeA2(buildA2(a.results));
-    } catch (e) {
-      console.error(`pull-posthog: A2 activated — ${e.message} (keeping the previous ${A2_OUT})`);
-      failed = true;
-    }
-    try {
-      const o = await hogql(ONB_QUERY, 'growth-dashboard: completed onboarding steps');
-      writeOnb(buildOnb(o.results));
-    } catch (e) {
-      console.error(`pull-posthog: onboarding steps — ${e.message} (keeping the previous ${ONB_OUT})`);
-      failed = true;
+    for (const spec of INCREMENTAL) {
+      try {
+        await pullIncremental(spec);
+      } catch (e) {
+        console.error(`pull-posthog: ${spec.label} — ${e.message} (keeping the previous ${spec.path})`);
+        failed = true;
+      }
     }
     try {
       const json = await hogql(QUERY, 'growth-dashboard: new onboarding creator outcomes');

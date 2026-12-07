@@ -1,9 +1,9 @@
 {
   "source": "HubSpot contacts (Original Traffic Source), looked up by sign up email",
-  "pulledAt": "2026-12-02T15:38:06.943Z",
+  "pulledAt": "2026-12-07T16:41:19.894Z",
   "trackingFromUtc": "2026-11-17T19:00:00Z",
   "firstDay": "2026-11-17",
-  "lastOrgUtc": "2026-12-02T14:37:51.154Z",
+  "lastOrgUtc": "2026-12-07T16:17:32.681Z",
   "signups": [
     {
       "uid": "97fc572b-444a-4021-982a-108081992f7e",
@@ -687,6 +687,163 @@
       "d2": "1127026",
       "rec": "Twilio Segment",
       "cr": "2026-08-12T16:29:29.736Z",
+      "pre": 1
+    },
+    {
+      "uid": "012bd13a-e3ce-4905-b796-547f8a7195d1",
+      "d": "2026-12-02",
+      "orgUtc": "2026-12-02T15:48:50.775Z",
+      "hs": "266857366544",
+      "src": "DIRECT_TRAFFIC",
+      "d1": "www.mutinyhq.com/",
+      "d2": "",
+      "rec": "Tracking code interaction",
+      "cr": "2026-12-02T15:48:24.888Z"
+    },
+    {
+      "uid": "a9ba265d-a890-42b5-8107-96fc7dbe48e4",
+      "d": "2026-12-02",
+      "orgUtc": "2026-12-02T17:35:32.801Z",
+      "hs": "262314078035",
+      "src": "OFFLINE",
+      "d1": "INTEGRATION",
+      "d2": "823265",
+      "rec": "Sequel.io",
+      "cr": "2026-11-12T17:51:59.391Z",
+      "pre": 1
+    },
+    {
+      "uid": "b395f6b5-63fd-43e8-babf-f3ae52852052",
+      "d": "2026-12-02",
+      "orgUtc": "2026-12-02T22:13:41.424Z",
+      "hs": "267003914659",
+      "src": "ORGANIC_SEARCH",
+      "d1": "Unknown keywords (SSL)",
+      "d2": "GOOGLE",
+      "rec": "Tracking code interaction",
+      "cr": "2026-12-02T22:13:43.907Z"
+    },
+    {
+      "uid": "78fd4a89-d5ea-44dd-8587-823fcd3b65f5",
+      "d": "2026-12-03",
+      "orgUtc": "2026-12-03T09:05:28.403Z",
+      "hs": "267055174411",
+      "src": "OFFLINE",
+      "d1": "INTEGRATION",
+      "d2": "1127026",
+      "rec": "Twilio Segment",
+      "cr": "2026-12-03T09:05:31.477Z"
+    },
+    {
+      "uid": "d32a803b-e68d-4e71-8340-64dec0b342eb",
+      "d": "2026-12-03",
+      "orgUtc": "2026-12-03T16:23:28.789Z",
+      "hs": "267159447334",
+      "src": "ORGANIC_SEARCH",
+      "d1": "Unknown keywords (SSL)",
+      "d2": "GOOGLE",
+      "rec": "Tracking code interaction",
+      "cr": "2026-12-03T16:23:09.738Z"
+    },
+    {
+      "uid": "c4c2ac78-3114-4b76-a8f2-5c8ec304b9a5",
+      "d": "2026-12-03",
+      "orgUtc": "2026-12-03T17:41:28.780Z",
+      "hs": "267176115484",
+      "src": "REFERRALS",
+      "d1": "accounts.google.com",
+      "d2": "accounts.google.com/",
+      "rec": "Tracking code interaction",
+      "cr": "2026-12-03T17:40:44.410Z"
+    },
+    {
+      "uid": "1472c696-8ceb-4730-b116-c353036a365a",
+      "d": "2026-12-03",
+      "orgUtc": "2026-12-04T00:26:50.106Z",
+      "hs": "267251412249",
+      "src": "ORGANIC_SEARCH",
+      "d1": "Unknown keywords (SSL)",
+      "d2": "GOOGLE",
+      "rec": "Tracking code interaction",
+      "cr": "2026-12-04T00:26:21.482Z"
+    },
+    {
+      "uid": "d7d0e803-1824-4905-8f86-11d64bab5c12",
+      "d": "2026-12-03",
+      "orgUtc": "2026-12-04T00:28:03.661Z",
+      "hs": "267255914326",
+      "src": "ORGANIC_SEARCH",
+      "d1": "Unknown keywords (SSL)",
+      "d2": "GOOGLE",
+      "rec": "Tracking code interaction",
+      "cr": "2026-12-04T00:28:05.931Z"
+    },
+    {
+      "uid": "7095a675-2437-47e9-a587-9f928670fe7e",
+      "d": "2026-12-04",
+      "orgUtc": "2026-12-04T06:41:51.919Z",
+      "hs": "267300753843",
+      "src": "OFFLINE",
+      "d1": "INTEGRATION",
+      "d2": "1127026",
+      "rec": "Twilio Segment",
+      "cr": "2026-12-04T06:41:51.097Z"
+    },
+    {
+      "uid": "da645cfb-05ad-4afd-8633-240c64d17121",
+      "d": "2026-12-04",
+      "orgUtc": "2026-12-04T15:57:24.902Z",
+      "hs": "235654181199",
+      "src": "OFFLINE",
+      "d1": "INTEGRATION",
+      "d2": "1127026",
+      "rec": "Twilio Segment",
+      "cr": "2026-07-16T14:39:32.783Z",
+      "pre": 1
+    },
+    {
+      "uid": "92d09282-4d00-4b95-ada7-d000de0b6d63",
+      "d": "2026-12-04",
+      "orgUtc": "2026-12-04T20:39:03.062Z",
+      "hs": "267487223342",
+      "src": "REFERRALS",
+      "d1": "accounts.google.com",
+      "d2": "accounts.google.com/",
+      "rec": "Twilio Segment",
+      "cr": "2026-12-04T20:39:06.416Z"
+    },
+    {
+      "uid": "923decaf-97da-4119-a572-56b5bb901e97",
+      "d": "2026-12-05",
+      "orgUtc": "2026-12-05T10:34:12.349Z",
+      "hs": "267671829868",
+      "src": "ORGANIC_SEARCH",
+      "d1": "Unknown keywords (SSL)",
+      "d2": "GOOGLE",
+      "rec": "Twilio Segment",
+      "cr": "2026-12-05T10:34:14.584Z"
+    },
+    {
+      "uid": "dd1e8041-0bc9-4742-b403-2d68af587365",
+      "d": "2026-12-07",
+      "orgUtc": "2026-12-07T12:19:43.879Z",
+      "hs": "267822496695",
+      "src": "ORGANIC_SEARCH",
+      "d1": "Unknown keywords (SSL)",
+      "d2": "GOOGLE",
+      "rec": "Tracking code interaction",
+      "cr": "2026-12-07T12:19:32.243Z"
+    },
+    {
+      "uid": "a5db77bd-f817-4bf8-9d97-62a81015f62a",
+      "d": "2026-12-07",
+      "orgUtc": "2026-12-07T16:17:32.681Z",
+      "hs": "61702025294",
+      "src": "DIRECT_TRAFFIC",
+      "d1": "www.mutinyhq.com/product-tour",
+      "d2": "",
+      "rec": "[DEMAND GEN] iFrame Product Tour | With form",
+      "cr": "2024-09-25T09:04:41.549Z",
       "pre": 1
     }
   ]
