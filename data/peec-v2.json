@@ -1,58 +1,58 @@
 {
- "pulledAt": "2026-12-07T16:14:18.000Z",
+ "pulledAt": "2026-12-09T15:51:20.000Z",
  "windowStart": "2026-10-28",
- "windowEnd": "2026-12-06",
- "visibility": 0.0156,
- "mentionCount": 570,
+ "windowEnd": "2026-12-08",
+ "visibility": 0.0165,
+ "mentionCount": 616,
  "avgPosition": 3.8,
  "competitorRank": 24,
  "competitorTotal": 29,
  "topCompetitor": {
   "name": "Highspot",
-  "visibility": 0.2336
+  "visibility": 0.2343
  },
  "topics": [
   {
    "topicId": "to_35555ef7-147a-45d7-91d2-04fd57304ecb",
    "name": "Sales Enablement",
-   "visibility": 0.027,
-   "mentions": 347,
-   "responses": 5028
+   "visibility": 0.0273,
+   "mentions": 360,
+   "responses": 5268
   },
   {
    "topicId": "to_74dd09af-5f9e-4d6b-9207-f2699b9971e5",
    "name": "Sales Presentations and Proposals",
-   "visibility": 0.0251,
-   "mentions": 134,
-   "responses": 2870
+   "visibility": 0.0266,
+   "mentions": 148,
+   "responses": 3008
   },
   {
    "topicId": "to_4bbe43bd-ce10-4ba7-a6eb-1238d9ee77b8",
    "name": "Digital Sales Rooms",
-   "visibility": 0.0065,
-   "mentions": 24,
-   "responses": 3241
+   "visibility": 0.0085,
+   "mentions": 34,
+   "responses": 3397
   },
   {
    "topicId": "to_8b8f709a-2231-4169-8603-b0459a614309",
    "name": "AI GTM Stack",
-   "visibility": 0.011,
-   "mentions": 41,
-   "responses": 3011
+   "visibility": 0.012,
+   "mentions": 48,
+   "responses": 3155
   },
   {
    "topicId": "to_afdd3822-78c4-4781-a9ba-4c12d52bfffa",
    "name": "Sales Call Notes and Recording",
-   "visibility": 0.0079,
+   "visibility": 0.0076,
    "mentions": 11,
-   "responses": 1384
+   "responses": 1450
   },
   {
    "topicId": "to_dd7866a1-5c51-4ac0-8df6-e1d3e9c53f7d",
    "name": "AI Sales Assistants",
-   "visibility": 0.0038,
-   "mentions": 13,
-   "responses": 2626
+   "visibility": 0.0044,
+   "mentions": 15,
+   "responses": 2752
   }
  ],
  "daily": [
@@ -455,6 +455,26 @@
    "AI GTM Stack": 0.0139,
    "Sales Call Notes and Recording": 0.0303,
    "AI Sales Assistants": 0.0161
+  },
+  {
+   "date": "2026-12-07",
+   "visibility": 0.0368,
+   "Sales Enablement": 0.0417,
+   "Sales Presentations and Proposals": 0.0435,
+   "Digital Sales Rooms": 0.0513,
+   "AI GTM Stack": 0.0417,
+   "Sales Call Notes and Recording": 0,
+   "AI Sales Assistants": 0.0159
+  },
+  {
+   "date": "2026-12-08",
+   "visibility": 0.0345,
+   "Sales Enablement": 0.025,
+   "Sales Presentations and Proposals": 0.0725,
+   "Digital Sales Rooms": 0.0513,
+   "AI GTM Stack": 0.0278,
+   "Sales Call Notes and Recording": 0,
+   "AI Sales Assistants": 0.0159
   }
  ],
  "sources": {
@@ -859,14 +879,34 @@
      "Digital Sales Rooms": 8,
      "AI Sales Assistants": 5,
      "Sales Call Notes and Recording": 1
+    },
+    {
+     "date": "2026-12-07",
+     "Total": 46,
+     "Sales Enablement": 12,
+     "AI GTM Stack": 16,
+     "Digital Sales Rooms": 8,
+     "Sales Presentations and Proposals": 6,
+     "AI Sales Assistants": 3,
+     "Sales Call Notes and Recording": 1
+    },
+    {
+     "date": "2026-12-08",
+     "Total": 39,
+     "AI GTM Stack": 12,
+     "Sales Enablement": 7,
+     "Sales Presentations and Proposals": 8,
+     "Digital Sales Rooms": 7,
+     "AI Sales Assistants": 4,
+     "Sales Call Notes and Recording": 1
     }
    ],
    "metric": {
-    "retrievedPct": 0.0764,
-    "retrievalRate": 0.0988,
-    "citationRate": 0.5973,
-    "retrievalCount": 1794,
-    "citationCount": 829
+    "retrievedPct": 0.0774,
+    "retrievalRate": 0.1007,
+    "citationRate": 0.6076,
+    "retrievalCount": 1916,
+    "citationCount": 895
    },
    "dailyStats": [
     {
@@ -1188,6 +1228,22 @@
      "citationRate": 0.675,
      "retrievalCount": 60,
      "citationCount": 27
+    },
+    {
+     "date": "2026-12-07",
+     "retrievedPct": 0.1057,
+     "retrievalRate": 0.1425,
+     "citationRate": 0.7174,
+     "retrievalCount": 62,
+     "citationCount": 33
+    },
+    {
+     "date": "2026-12-08",
+     "retrievedPct": 0.0897,
+     "retrievalRate": 0.1379,
+     "citationRate": 0.8462,
+     "retrievalCount": 60,
+     "citationCount": 33
     }
    ]
   }
@@ -1432,6 +1488,18 @@
    "visCount": 13,
    "visTotal": 431,
    "mentions": 19
+  },
+  {
+   "date": "2026-12-07",
+   "visCount": 16,
+   "visTotal": 435,
+   "mentions": 24
+  },
+  {
+   "date": "2026-12-08",
+   "visCount": 15,
+   "visTotal": 435,
+   "mentions": 22
   }
  ]
 }

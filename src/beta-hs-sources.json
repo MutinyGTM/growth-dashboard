@@ -1,9 +1,9 @@
 {
   "source": "HubSpot contacts (Original Traffic Source), looked up by sign up email",
-  "pulledAt": "2026-12-07T16:41:19.894Z",
+  "pulledAt": "2026-12-09T15:53:47.673Z",
   "trackingFromUtc": "2026-11-17T19:00:00Z",
   "firstDay": "2026-11-17",
-  "lastOrgUtc": "2026-12-07T16:17:32.681Z",
+  "lastOrgUtc": "2026-12-09T07:21:12.414Z",
   "signups": [
     {
       "uid": "97fc572b-444a-4021-982a-108081992f7e",
@@ -845,6 +845,74 @@
       "rec": "[DEMAND GEN] iFrame Product Tour | With form",
       "cr": "2024-09-25T09:04:41.549Z",
       "pre": 1
+    },
+    {
+      "uid": "5d5655cc-1a41-4211-ad66-bab9d05d83b3",
+      "d": "2026-12-07",
+      "orgUtc": "2026-12-07T18:52:50.798Z",
+      "hs": "267986887736",
+      "src": "REFERRALS",
+      "d1": "accounts.google.com",
+      "d2": "accounts.google.com/",
+      "rec": "Twilio Segment",
+      "cr": "2026-12-07T18:52:54.223Z"
+    },
+    {
+      "uid": "03b4ea51-0524-46ac-8173-49f5fdb10a07",
+      "d": "2026-12-08",
+      "orgUtc": "2026-12-08T07:40:47.779Z",
+      "hs": "256719027333",
+      "src": "OFFLINE",
+      "d1": "INTEGRATION",
+      "d2": "1127026",
+      "rec": "Twilio Segment",
+      "cr": "2026-10-21T07:41:42.391Z",
+      "pre": 1
+    },
+    {
+      "uid": "7d02d205-65ca-4ed5-81b1-5fb0929032f0",
+      "d": "2026-12-08",
+      "orgUtc": "2026-12-08T16:46:13.353Z",
+      "hs": "268241219679",
+      "src": "DIRECT_TRAFFIC",
+      "d1": "app.mutinyhq.com/login",
+      "d2": "",
+      "rec": "Tracking code interaction",
+      "cr": "2026-12-08T16:46:01.028Z"
+    },
+    {
+      "uid": "896834f5-29fe-4e0b-8c3a-eb247bd4e1a7",
+      "d": "2026-12-08",
+      "orgUtc": "2026-12-08T18:54:06.941Z",
+      "hs": "268270056283",
+      "src": "ORGANIC_SEARCH",
+      "d1": "Unknown keywords (SSL)",
+      "d2": "GOOGLE",
+      "rec": "Tracking code interaction",
+      "cr": "2026-12-08T18:54:09.366Z"
+    },
+    {
+      "uid": "80bce2f3-9dad-414b-a5cb-59be83d2c32e",
+      "d": "2026-12-08",
+      "orgUtc": "2026-12-08T20:39:55.051Z",
+      "hs": "186033093922",
+      "src": "OFFLINE",
+      "d1": "INTEGRATION",
+      "d2": "1127026",
+      "rec": "Twilio Segment",
+      "cr": "2025-12-19T09:19:11.735Z",
+      "pre": 1
+    },
+    {
+      "uid": "444876dd-a134-4cb1-a6bb-757931a5006f",
+      "d": "2026-12-09",
+      "orgUtc": "2026-12-09T07:21:12.414Z",
+      "hs": "268186015861",
+      "src": "ORGANIC_SEARCH",
+      "d1": "Unknown keywords (SSL)",
+      "d2": "GOOGLE",
+      "rec": "Tracking code interaction",
+      "cr": "2026-12-09T07:20:52.453Z"
     }
   ]
 }
