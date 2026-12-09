@@ -1776,5 +1776,54 @@
       }
     ],
     "notes": "Only 13 Mutiny-mention chats on Dec 6, so window extended to Dec 5 and the 7 most recent Dec 5 chats added (15 Dec 5 chats exist; 8 older ones not sampled). Dec 6 alone: 0 of 13 flagged, first fully clean day at 10+ sample size. Only flag: ChatGPT 'Best AI tools for revenue teams' (Dec 5), same prompt that has carried website-personalization framing almost every day since Nov 3. Borderline, not flagged per minor-bullet rule: Google AIO 'AI-native sales enablement platform' Dec 6 ('Mutiny (deal rooms, business cases, ABM assets)') and Dec 5 ('personalized deal rooms/ABM'); ChatGPT 'AI agent that creates sales content' Dec 5 lists 'landing pages' among assets. ChatGPT 'AI-native Highspot alternative' Dec 6 says 'Best agent-first alternative' / 'Agent-driven sales execution', not flagged d (not 'GTM agent'), and still retrieves the Framer preview URL energized-premise-816902--add-responsive-breakpoints-si1zi1zoo.framer.app plus mutinyhq.com/llm-info. Perplexity answers consistently use new framing (call notes, follow-ups, CRM updates, deal assets) citing mutinyhq.com/faqs pages. No pricing in any chat; price flag still untested. Run fired 2026-12-06; Peec connector timeouts delayed completion."
+  },
+  {
+    "date": "2026-12-07",
+    "window_days": 2,
+    "window": "2026-12-06 to 2026-12-07",
+    "sampled": 20,
+    "flagged": 1,
+    "by_flag": {
+      "cro": 1,
+      "abm": 1,
+      "price": 0,
+      "gtm_agent": 0
+    },
+    "by_day": {
+      "2026-12-06": {
+        "sampled": 4,
+        "flagged": 0
+      },
+      "2026-12-07": {
+        "sampled": 16,
+        "flagged": 1
+      }
+    },
+    "examples": [
+      {
+        "engine": "chatgpt",
+        "chat_date": "2026-12-07",
+        "prompt": "Best AI tools for revenue teams",
+        "flags": [
+          "cro",
+          "abm"
+        ],
+        "quote": "Mutiny Best for: Website personalization. Creates targeted landing pages. Supports account-based marketing. Helps improve conversion rates.",
+        "sources": [
+          "retrieved only, none cited: zapier.com/blog/revenue-intelligence-platform",
+          "ainotely.com/blog/best-ai-platforms-for-revenue-operations",
+          "attention.com/blog-posts/13-best-ai-sales-tools-in-2026",
+          "claap.io/blog/ai-powered-sales-tools",
+          "lucreya.com/articles/best-revenue-intelligence-platforms",
+          "blog.hubspot.com/sales/ai-sales-tools",
+          "toolradar.com/guides/best-ai-sales-tools",
+          "mindtickle.com/blog/best-ai-sales-tools-for-revenue-teams",
+          "mutinyhq.com/blog/the-best-ai-sales-tools-in-2026-a-buyer-s-guide-for-b2b-gtm-teams",
+          "rox.com/articles/revenue-intelligence-tools",
+          "(answer hyperlinks Mutiny to mutinyhq.com)"
+        ]
+      }
+    ],
+    "notes": "Only 16 Mutiny-mention chats on Dec 7, so window extended to Dec 6 and the 4 most recent Dec 6 chats added (13 Dec 6 chats exist). Dec 7 alone: 1 of 16 flagged. Only flag is again ChatGPT 'Best AI tools for revenue teams' (flagged nearly every run since Nov 3); today it adds explicit landing-page/ABM/conversion bullets, so flagged cro+abm. Borderline, not flagged: ChatGPT 'Best AI sales tools 2026' table row 'Mutiny | Personalization | Personalized sales experiences and content' (category label, no website/CRO wording); ChatGPT 'Best AI digital sales room' calls Mutiny 'Personalized account experiences' and says 'Pricing varies by plan' (not a wrong price). ChatGPT 'AI-native Highspot alternative' still retrieves Framer preview URL energized-premise-816902--add-responsive-breakpoints-si1zi1zoo.framer.app (not cited). Perplexity and Google AIO answers all use the new sales-assistant framing, citing mutinyhq.com/faqs pages. No pricing figures in any chat; price flag still untested. Final verdict run (after 2026-12-06): avg of last 7 records (Nov 30 to Dec 7) = 21 flagged / 102 sampled, about 4 of 20; target 0 of 20 not met."
   }
 ]
