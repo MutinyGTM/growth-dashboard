@@ -1825,5 +1825,69 @@
       }
     ],
     "notes": "Only 16 Mutiny-mention chats on Dec 7, so window extended to Dec 6 and the 4 most recent Dec 6 chats added (13 Dec 6 chats exist). Dec 7 alone: 1 of 16 flagged. Only flag is again ChatGPT 'Best AI tools for revenue teams' (flagged nearly every run since Nov 3); today it adds explicit landing-page/ABM/conversion bullets, so flagged cro+abm. Borderline, not flagged: ChatGPT 'Best AI sales tools 2026' table row 'Mutiny | Personalization | Personalized sales experiences and content' (category label, no website/CRO wording); ChatGPT 'Best AI digital sales room' calls Mutiny 'Personalized account experiences' and says 'Pricing varies by plan' (not a wrong price). ChatGPT 'AI-native Highspot alternative' still retrieves Framer preview URL energized-premise-816902--add-responsive-breakpoints-si1zi1zoo.framer.app (not cited). Perplexity and Google AIO answers all use the new sales-assistant framing, citing mutinyhq.com/faqs pages. No pricing figures in any chat; price flag still untested. Final verdict run (after 2026-12-06): avg of last 7 records (Nov 30 to Dec 7) = 21 flagged / 102 sampled, about 4 of 20; target 0 of 20 not met."
+  },
+  {
+    "date": "2026-12-09",
+    "window_days": 2,
+    "window": "2026-12-08 to 2026-12-09",
+    "sampled": 20,
+    "flagged": 2,
+    "by_flag": {
+      "cro": 2,
+      "abm": 2,
+      "price": 0,
+      "gtm_agent": 0
+    },
+    "by_day": {
+      "2026-12-08": {
+        "sampled": 9,
+        "flagged": 1
+      },
+      "2026-12-09": {
+        "sampled": 11,
+        "flagged": 1
+      }
+    },
+    "examples": [
+      {
+        "engine": "google-ai-overview",
+        "chat_date": "2026-12-09",
+        "prompt": "Best tool for personalized sales content",
+        "flags": [
+          "cro",
+          "abm"
+        ],
+        "quote": "Best for personalized web pages & ABM: Mutiny uses AI and a no-code editor to tailor website copy",
+        "sources": [
+          "retrieved only, none cited except coldiq (1x): coldiq.com/category/ai-personalization (cited 1x)",
+          "instantly.ai/blog/ai-tools-for-sales-and-marketing (named in answer)",
+          "quickmail.com/personalization-tools",
+          "conversionwax.com/content-personalization-tools",
+          "bardeen.ai/best/sales-content-management-software",
+          "calendly.com/blog/best-sales-tools",
+          "coldiq.com/category/content-personalization",
+          "mutinyhq.com"
+        ]
+      },
+      {
+        "engine": "google-ai-overview",
+        "chat_date": "2026-12-08",
+        "prompt": "Best tool for personalized sales content",
+        "flags": [
+          "cro",
+          "abm"
+        ],
+        "quote": "Built for B2B account-based marketing (ABM), letting you customize web experiences for named target accounts.",
+        "sources": [
+          "retrieved only, none cited: quickmail.com/personalization-tools",
+          "conversionwax.com/content-personalization-tools",
+          "patrickfrank.com/post/top-tools-for-data-driven-personalization",
+          "instantly.ai/blog/sales-and-marketing-tools",
+          "bardeen.ai/best/sales-content-management-software",
+          "calendly.com/blog/best-sales-tools"
+        ]
+      }
+    ],
+    "notes": "Only 11 Mutiny-mention chats on Dec 9, so window extended to Dec 8 and the 9 most recent Dec 8 chats added (15 Dec 8 chats exist). No run recorded for 2026-12-08. Both flags are Google AIO on 'Best tool for personalized sales content' (website personalization + ABM framing), fed by personalization-listicle pages. ChatGPT on the same prompt Dec 8 is clean ('personalized proposals, follow-ups, and sales materials'). ChatGPT 'Best AI tools for revenue teams' (the most persistent offender since Nov 3) did not mention Mutiny on Dec 8-9. Borderline, not flagged per minor-bullet rule: ChatGPT 'AI-native Highspot alternative' table row 'account-specific experiences | Account-based selling' (primary framing 'Best for agentic sales enablement', business cases). All 10 Perplexity answers use the new sales-assistant framing (call notes, follow-ups, MAPs, deal assets). No pricing figures in any chat; price flag still untested. Final verdict (after 2026-12-06): avg of last 7 records (Dec 1 to Dec 9) = 22 flagged / 111 sampled, about 4 of 20; target 0 of 20 not met."
   }
 ]
