@@ -335148,11 +335148,11 @@
       }
     ],
     "logos": {
-      "total": 105,
+      "total": 104,
       "source": "revenue-repo",
       "repo": "MutinyGTM/revenue-dashboard-official",
       "path": "stripe_data.json",
-      "pulledAt": "2026-12-11T06:51:17.077Z",
+      "pulledAt": "2026-12-12T06:49:16.614Z",
       "weekly": [
         {
           "week_ending": "2026-03-22",
@@ -335345,8 +335345,8 @@
           "partial": false
         },
         {
-          "week_ending": "2026-12-11",
-          "count": 105,
+          "week_ending": "2026-12-12",
+          "count": 104,
           "partial": true
         }
       ]
