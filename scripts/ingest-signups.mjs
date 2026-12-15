@@ -475,11 +475,22 @@ if (src.endsWith('.csv')) {
     console.log('  no data/posthog/onb_events.json — nobody has completed onboarding (run npm run pull-posthog)');
   }
 
+  // Per-person "How did you hear about us?" answer + accepted invites.
+  // Dec 15 2026 (Nick): Amplitude's Export API kept failing ("fetch failed"),
+  // so from Oct 21 2026 (PostHog's signup pull start) these come from PostHog
+  // (data/posthog/signup_events.json, k 'csc' with v = referral_source, k 'inv'),
+  // same events, same user ids. Before Oct 21 the frozen Amplitude cache
+  // (data/amplitude/signup_events.json) is still used — that history doesn't change.
+  // Oct 21–Dec 9 check: 234 vs 229 creators with an answer, 80 vs 86 invites.
   const ampFile = path.join(root, 'data/amplitude/signup_events.json');
+  const phEvFile = path.join(root, 'data/posthog/signup_events.json');
+  const PH_REF_FROM_UTC = '2026-10-21T07:00:00Z';
   const AMP_MATCH_DAYS = 3;
   const evByRow = new Map(); // row -> { ref, csc, inv }
-  if (fs.existsSync(ampFile)) {
-    const amp = JSON.parse(fs.readFileSync(ampFile, 'utf8'));
+  if (fs.existsSync(ampFile) || fs.existsSync(phEvFile)) {
+    const amp = fs.existsSync(ampFile) ? JSON.parse(fs.readFileSync(ampFile, 'utf8')) : { days: {} };
+    const phEv = fs.existsSync(phEvFile) ? JSON.parse(fs.readFileSync(phEvFile, 'utf8')) : null;
+    const cut = Date.parse(PH_REF_FROM_UTC);
     const rowsByUid = new Map();
     for (const r of base) (rowsByUid.get(r.user_id) || rowsByUid.set(r.user_id, []).get(r.user_id)).push(r);
     const ms = (v) => Date.parse(String(v).replace(' ', 'T') + (/[zZ]|[+-]\d\d:?\d\d$/.test(v) ? '' : 'Z'));
@@ -511,21 +522,32 @@ if (src.endsWith('.csv')) {
       fn(evByRow.get(best) || evByRow.set(best, {}).get(best));
       return true;
     };
-    let cscN = 0, cscHit = 0, invN = 0, invHit = 0;
+    const cleanRef = (v) => { const t = v == null ? '' : String(v).trim(); return t && t !== '(none)' && t !== 'null' ? t : null; };
+    const evs = []; // { k: 'csc' | 'inv', uid, t, ref }
     const days = Object.keys(amp.days || {}).sort();
     for (const d of days) {
-      for (const e of amp.days[d].csc || []) {
-        cscN += 1;
-        const ref = e.ref && e.ref !== '(none)' ? String(e.ref).trim() : null;
-        if (attach(e.uid, e.t, 'csc', (o) => { o.csc = 1; if (ref) o.ref = ref; })) cscHit += 1;
-      }
-      for (const e of amp.days[d].inv || []) {
-        invN += 1;
-        if (attach(e.uid, e.t, 'inv', (o) => { o.inv = 1; })) invHit += 1;
-      }
+      for (const e of amp.days[d].csc || []) if (!phEv || ms(e.t) < cut) evs.push({ k: 'csc', uid: e.uid, t: e.t, ref: cleanRef(e.ref), src: 'amp' });
+      for (const e of amp.days[d].inv || []) if (!phEv || ms(e.t) < cut) evs.push({ k: 'inv', uid: e.uid, t: e.t, src: 'amp' });
     }
-    AMP_EVENTS = { firstDay: days[0] || null, lastDay: days[days.length - 1] || null, pulledAt: amp.pulledAt || null };
-    console.log(`  Amplitude per-person events ${days[0]} → ${days[days.length - 1]}: matched ${cscHit}/${cscN} company setups, ${invHit}/${invN} accepted invites to signups`);
+    let phLast = null;
+    if (phEv) {
+      for (const e of phEv.events || []) {
+        if ((e.k !== 'csc' && e.k !== 'inv') || !e.uid || ms(e.t) < cut) continue;
+        evs.push({ k: e.k, uid: e.uid, t: e.t, ref: e.k === 'csc' ? cleanRef(e.v) : null, src: 'ph' });
+      }
+      // Full days only: covered through the Eastern day before the pull ran.
+      if (phEv.pulledAt) { const d = new Date(`${etDayOf(phEv.pulledAt)}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - 1); phLast = d.toISOString().slice(0, 10); }
+    }
+    const n = { amp: { csc: 0, cscHit: 0, inv: 0, invHit: 0 }, ph: { csc: 0, cscHit: 0, inv: 0, invHit: 0 } };
+    for (const e of evs) {
+      const c = n[e.src];
+      if (e.k === 'csc') { c.csc += 1; if (attach(e.uid, e.t, 'csc', (o) => { o.csc = 1; if (e.ref) o.ref = e.ref; })) c.cscHit += 1; }
+      else { c.inv += 1; if (attach(e.uid, e.t, 'inv', (o) => { o.inv = 1; })) c.invHit += 1; }
+    }
+    const firstDay = days[0] || (phEv ? '2026-10-21' : null);
+    const lastDay = phLast || days[days.length - 1] || null;
+    AMP_EVENTS = { firstDay, lastDay, pulledAt: phEv?.pulledAt || amp.pulledAt || null, source: phEv ? 'amplitude <2026-10-21, posthog from 2026-10-21' : 'amplitude' };
+    console.log(`  Per-person answers/invites ${firstDay} → ${lastDay}: Amplitude (before Oct 21) matched ${n.amp.cscHit}/${n.amp.csc} company setups, ${n.amp.invHit}/${n.amp.inv} invites; PostHog (from Oct 21) matched ${n.ph.cscHit}/${n.ph.csc} company setups, ${n.ph.invHit}/${n.ph.inv} invites`);
   }
 
   signups = base.map((r) => {

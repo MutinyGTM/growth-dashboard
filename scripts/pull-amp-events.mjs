@@ -118,13 +118,18 @@ async function main() {
   console.log(`Amplitude export: ${todo.length} day(s) to pull (${todo[0] || '—'} → ${todo[todo.length - 1] || '—'}); ${Object.keys(cache.days).length} cached.`);
   let failed = 0;
   for (const d of todo) {
+    const t0 = Date.now();
     try {
       const rows = await fetchDay(d);
       cache.days[d] = rows;
       console.log(`  ${d}: ${rows.csc.length} company setups (${rows.csc.filter((r) => r.ref).length} with an answer), ${rows.inv.length} accepted invites`);
     } catch (err) {
       failed += 1;
-      console.log(`  ${d}: FAILED — ${err.message}`);
+      // Node's fetch hides the real network error in err.cause (code like
+      // UND_ERR_HEADERS_TIMEOUT, ECONNRESET, ENOTFOUND, CERT_*) — print it.
+      const c = err.cause;
+      const why = c ? ` (cause: ${[c.code, c.message].filter(Boolean).join(' — ')})` : '';
+      console.log(`  ${d}: FAILED — ${err.message}${why} after ${((Date.now() - t0) / 1000).toFixed(0)}s`);
     }
     // Save as we go so a long backfill can resume.
     cache.pulledAt = new Date().toISOString();

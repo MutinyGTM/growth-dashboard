@@ -1314,14 +1314,16 @@ if (logosOnly) {
   payload = JSON.parse(readFileSync(inputPath, 'utf8'));
 } else {
   // ?beta sources (Oct 15 2026, Nick): part of the daily pull so nothing is
-  // skipped. Order matters — ingest-signups reads pull-amp-events' and pull-posthog's output.
+  // skipped. Order matters — ingest-signups reads pull-posthog's output.
   // Each runs as its own script; a failure warns and the refresh carries on
   // (that source just keeps its previous data). --skip-beta turns this off.
   if (!process.argv.includes('--skip-beta')) {
     const { spawnSync } = await import('node:child_process');
     const steps = [
       ['Stripe paying companies', 'scripts/pull-stripe.mjs'],
-      ['Amplitude answers/invites', 'scripts/pull-amp-events.mjs'],
+      // Dec 15 2026 (Nick): Amplitude answers/invites (pull-amp-events.mjs) dropped —
+      // its Export API kept failing. ingest-signups now takes them from PostHog
+      // from Oct 21 (pull-posthog below) + the frozen Amplitude cache before that.
       // Oct 21 2026: PostHog new-onboarding outcomes (src/beta-posthog.json) + org joins
       // by join type (data/posthog/org_joins.json). Before ingest-signups, which reads the joins.
       ['PostHog new onboarding + org joins', 'scripts/pull-posthog.mjs'],
