@@ -1,119 +1,96 @@
 # Mutiny Growth Dashboard — Guide
 
-A plain-English guide to what this dashboard shows, how to refresh it, and the quirks worth knowing before you trust a number. Paste this straight into Notion (it imports Markdown natively).
+A plain-English guide to what this dashboard shows, how to refresh it, and the quirks worth knowing before you trust a number. Paste this straight into Notion (it imports Markdown natively). Rewritten Dec 15 2026.
 
 ---
 
 ## What it is
 
-A single-page dashboard tracking Mutiny's marketing/growth funnel — website visitors → signups → sales meetings, plus channel attribution and AI-engine visibility (Peec).
+One page tracking Mutiny's self-serve (PLG) funnel, plus AI-engine visibility.
 
 - **Lives at:** `github.com/MutinyGTM/growth-dashboard`, deployed to GitHub Pages.
-- **All numbers come from** one committed file, `src/data.json`, which is regenerated from GA4, Amplitude, HubSpot, and Peec.
-- **Data sources:** GA4 (sessions/traffic, manual CSV export), Amplitude (signups), HubSpot (sales meetings / Talk to Sales), Peec AI (AI-engine visibility).
+- **Tabs** (along the funnel bar at the top):
+  1. **Website visitors** — people who reach mutinyhq.com, by channel and high-intent pages
+  2. **Visitor → sign up** — sign ups, the channel table, enterprise meetings
+  3. **Sign up → activated** — onboarding, A1 and A2 activation, returning users
+  4. **Paid** — self-serve companies paying in Stripe, and the users in them
+  5. **Retained** — do paying companies keep paying (monthly cohorts), credits used
+  6. **Expanding** — not built yet
+- **AEO tab:** add `?aeo` to the URL. Shows Mutiny's visibility in AI answers (Peec), what AI reads, a backlog and outreach list.
+- **Filter by** (top of page): **Granularity** (Daily / Weekly / Monthly) and **Date range** (presets like last 30 days, this quarter, or a custom range). Default: Daily, from Oct 21 2026 to the latest data. Quarters and years are **fiscal** (the year starts Feb 1).
+
+### Where the numbers come from
+
+| Source | Feeds |
+|---|---|
+| **Framer Analytics** (CSV export) | Website visitors |
+| **Metabase** (CSV exports) | Sign up rows, onboarding steps, credits |
+| **PostHog** | Sign ups from Oct 21 2026, org joins, activation (A1/A2), onboarding, each sign up's "How did you hear about us?" answer |
+| **Stripe** | Paid and retained companies |
+| **HubSpot** | Enterprise meetings (deals entering Stage 0/1), original source per sign up |
+| **Amplitude** | Channel answer totals and accepted invites, as a backup only |
+| **GA4** (workbook download) | Still pulled; its cards are hidden |
+| **Peec AI** | AEO tab |
 
 ---
 
 ## How to refresh the data (daily)
 
-Do these in order. Steps marked **Cowork** are things you ask Cowork to do; the rest are terminal or GA4.
+Do these in order. Steps marked **Cowork** are things you ask Claude to do; the rest are terminal or downloads.
 
-> **Changed Jul 17 2026:** signups switched to **raw USC event totals** — the dashboard no longer dedupes. The old "regenerate dedup + role windows" step is **gone** (the dashboard ignores `amplitude.dedup` and `amplitude.roles.windows` now). One fewer step.
-
-1. **Sync first, while your tree is clean** (avoids merge conflicts):
+1. **Sync first, while your tree is clean:**
    ```sh
    git pull --rebase
    ```
-
-2. **Export the 3 GA4 CSVs and drop them in `data/`:**
-   - GA4 Dashboard Feed → Extensions → Apps Script → switch function to `refreshGA4()` → **Run**
-   - Download each of the 3 tabs as CSV individually
-   - Drop all 3 CSVs into the project's `data/` folder
-   - ⚠️ Use the **"Session Mutiny - With AI Referrals"** channel group when exporting — not the default one (only the custom group breaks out the AI Referrals bucket).
-
-3. **Refresh Peec** — tell Cowork: *"refresh data/peec.json"* **(Cowork)**
-   *Cowork refreshes only up to the last **full** day (today's partial day is excluded, since Peec's prompts run through the day and a partial day misstates visibility).*
-
-4. **Pull the data** (rolls the reporting window, ingests GA4 + Peec, refreshes role periods + MTD via REST):
+2. **Download the inputs:**
+   - **GA4:** GA4 Dashboard Feed → Extensions → Apps Script → run `refreshGA4()` → download the whole workbook as `data/master-feed.xlsx`.
+   - **Metabase:** put the latest CSVs (including `all_users.csv`) in `data/data-queries/`. A scheduled job downloads them each morning to `~/Metabase Exports/growth-dashboard`.
+   - **Framer:** export a small Framer Analytics CSV (yesterday → today) into `data/framer/`. Keep the older files there.
+3. **Refresh Peec** — tell Cowork: *"refresh data/peec.json"* **(Cowork)**. This appends the last **full** day to `data/peec-v2.json` (today's partial day is skipped because it would misstate visibility).
+4. **Pull the data:**
    ```sh
    npm run pull-data
    ```
-
-4b. **Refresh AEO (`?aeo` page)** — tell Cowork: *"refresh AEO"* **(Cowork)**
-   Follows `data/aeo/REFRESH.md`: Peec MCP pulls → `data/aeo/raw/` → `npm run build-aeo` → rewrite `data/aeo/narrative.json` → `npm run build-aeo` again. Must run **after** `pull-data` (the Jaleh card reads `src/beta-signups.json` + `src/framer.json`) and **before** `build:nodata`. Backlog picks / page snapshots / CRO watch are weekly only. (Step 3 only updates the Peec charts at the bottom of `?aeo`; everything above them comes from `src/aeo.json`, which only this step updates.)
-
-5. **Build WITHOUT re-pulling** (a second `pull-data` would re-roll the window; just build what's there):
+   This pulls Stripe, PostHog and HubSpot, ingests the Metabase / Framer / GA4 files, and writes the reports. **If it prints a Stripe STOP** (a self-serve customer on an annual plan), decide how to handle that customer, then run `node scripts/pull-stripe.mjs` on its own.
+5. **Review the reports** — Cowork summarizes `reports/unusual-activity.md` (multi-company sign ups, domain bursts, spikes) and `reports/org-creators-compare.html` (PostHog vs dashboard org creators). Nothing is excluded without your OK.
+6. **Refresh AEO** — tell Cowork: *"refresh AEO"* **(Cowork)**. Follows `data/aeo/REFRESH.md`. Must run after `pull-data` and before the build.
+7. **Build WITHOUT re-pulling:**
    ```sh
    npm run build:nodata
    ```
-   This first masks every email in `src/*.json` (`j•••••@acme.com`; Nov 22 2026, the repo and site are public) and keeps the real ones in `data/unmasked/` (gitignored, local only). CI masks again before deploying, so the live site never shows a full address. Local scripts that need real emails read them via `scripts/lib/read-src.mjs`.
-
-6. **Commit & push** to deploy (GitHub Pages rebuilds in ~60–90s):
+   This first masks every email in the dashboard's data files (`j•••••@acme.com`) because the repo and site are public. Real emails stay in `data/unmasked/` on your Mac only.
+8. **Commit & push** (GitHub Pages rebuilds in ~60–90s):
    ```sh
    git add . && git commit -m "data refresh" && git push
    ```
-   ⚠️ **If the push is rejected** with *"Updates were rejected… fetch first"*, an automated **logos bot** pushed to `main` while you were working (it edits `src/data.json` too). Your data is newer, so keep your version:
-   ```sh
-   cp src/data.json /tmp/data.mine.json
-   git pull --rebase origin main
-   # if it stops on a conflict in src/data.json:
-   cp /tmp/data.mine.json src/data.json && git add -A && git rebase --continue
-   git push
-   ```
-   To avoid the race, run `git pull --rebase` again *right before* `git push` (not just at the start) — shrinks the collision window to seconds.
 
 ---
 
-## What counts as a "Signup"
+## What the main numbers mean
 
-A signup = a **completed** signup: a unique user who fired the Amplitude event **`[Onboarding] User Setup Complete`** (internal `mutiny` emails excluded). This is the step where both onboarding paths — creating an org and being invited — converge and the person actually makes it into the app.
-
-Two things to know:
-
-- **The event only started firing ~Feb 16, 2026.** So January and early February read **zero** signups. That's an instrumentation start date, not a real drop.
-- **Signups are deduped.** A user is counted once per window, even if they appear on multiple days.
-
-There's also an older definition still shown for comparison — **Company signups (previous method)** — which counts `[Onboarding] Company Setup Complete` (org creators only), summed daily without dedup. It's kept only so historical trends line up; the headline metric is **User Signups**.
-
----
-
-## How the charts are configured
-
-- **Window toggle (top of page):** `Last 30 days` / `MTD` / `YTD`. KPI tiles and pies use a strict window; weekly bar charts expand to full Mon–Sun weeks, so their date range can be up to ~12 days wider than the KPI window.
-- **Hatched (striped) bars** = the current in-progress week or a period clipped by the window. Treat them as partial.
-- **Signups by Channel:** driven by the `referral_source` property. Sources with no value split at the **May 7, 2026 cutoff** (when the field became required): before → "Not Specified", on/after → "Invited / Referred".
-- **Signups by Team:** driven by the `user_work_role` property stamped at signup completion (Sales / Marketing / Other / No role).
-- **AEO section (Peec):** AI-engine visibility vs. competitors; deltas shown as percentage-points for visibility/retrieved.
+- **Sign up** = a person who **created a company** (an org creator).
+  - From **Oct 21 2026**: PostHog `[Activation] Organization Created`, counted once per person, on the Eastern day it happened. This matches PostHog.
+  - Before that: the first sign up on each company in the Metabase export.
+  - Counting starts **Feb 16 2026**.
+- **Total users** = everyone who signed up, including people who joined a teammate's company.
+- **Left out of every metric:** internal accounts (`@mutinyhq.com`, the `@gomomentic.com` test account), blocked spam domains, and **never-completed** sign ups (no named company — viewable via the button under the channel card).
+- **Activated** = **A2: recorded 3 meetings** (PostHog `[Activation] A2 Reached`), tracked from Oct 29 2026. **A1** = created 3 threads.
+- **Completed onboarding** = connected Gmail + connected Calendar + signed in to the Recorder.
+- **Channel** (Sign ups by channel table): each sign up's own "How did you hear about us?" answer; otherwise *Joined via invite*, *Joined via domain match*, *Joined (method unknown)*, or *Other (no answer)*. Rows add up to the total.
+- **Website visitor** = one Framer visitor id. Framer resets ids daily, so a visitor ≈ one person on one day; a weekly number adds up the days.
+- **Paying company** = a self-serve company with Stripe recurring revenue above $0 (enterprise customers excluded).
 
 ---
 
 ## Gotchas — read before trusting a number
 
-**Signups are raw USC event totals — not deduped (since Jul 17 2026).** A user who re-onboards (fires `User Setup Complete` on more than one day) is counted each time, so window totals run ~14–20% above the true deduped unique count. This is intentional: it makes the KPI, weekly bars, cumulative line, and Team split all tie out on one raw basis with no scaling. The `amplitude.dedup` and `amplitude.roles.windows` blocks are still written into `data.json` by `pull-data` but are **deliberately not read** — don't waste time regenerating them. (If dedup is ever revived, define a signup as "first USC per user" so summing days equals the unique count.)
-
-**Don't run `pull-data` twice.** Running it again re-rolls the reporting window. After the single pull, build with `build:nodata`.
-
-**GA4 data before May 13, 2026 is unreliable** (attribution instrumentation started then). **`referral_source` capture started May 8, 2026** — earlier signups have no channel and aren't a real "unknown."
-
-**Per-role counts sum slightly above the deduped total.** A user who completes setup more than once with different role answers is counted in each role. The team chart scales the mix so segments still add up to the true total; the raw stored numbers won't.
-
----
-
-## Why some numbers don't line up (and shouldn't)
-
-**KPI tile "Visitor → User Signup" vs. the "Weekly visitor conversion rate" chart.** These are *supposed* to differ:
-
-- The **KPI tile** is one aggregate ratio over the whole selected window (e.g. last 30 days) — **deduped** signups ÷ total sessions — and it runs through **today**, including the partial current week.
-- The **weekly chart** is a per-week trend: each point is *that single week's* signups ÷ that week's sessions. It uses a **fixed trailing 12 weeks** independent of the toggle, and it stops at the **last complete week** (drops the in-progress one).
-
-They diverge for three compounding reasons: different spans (a 30-day aggregate vs. a single week), different end dates (through today vs. last complete week), and a blended ratio-of-sums will never equal any one week's ratio.
-
-**Other places totals differ by design:**
-
-- **Deduped (KPI/tiles) vs. summed-daily (some trend lines)** — summing days double-counts repeat users.
-- **KPI window vs. weekly bar charts** — weekly charts expand to whole Mon–Sun weeks, so their range is wider.
-- **User Signups vs. Company signups** — two different events (User Setup Complete vs. Company Setup Complete) and dedup vs. summed.
-- **Per-role sums vs. the signup total** — repeat completions inflate per-role counts.
+- **Don't run `pull-data` twice.** It re-rolls the reporting window. After the one pull, only `build:nodata`.
+- **Every date is Eastern time.** Metabase stores Pacific time; the ingest converts it.
+- **Data sources start on different days**, so each card prints its own date range under the title ("earliest available data" when it's clipped). Framer from Feb 4, sign ups Feb 16, Stripe Mar 26, enterprise meetings Apr 3, activation (A2) Oct 29.
+- **Activation data is new.** Sign ups since Oct 21 often haven't had time to reach A2 yet.
+- **The PostHog vs dashboard org-creator check** may show a few dashboard-only people (in the Metabase export but no PostHog event). They count as Total users, not sign ups.
+- **Repeat sign ups are real.** The same email creating several companies counts each time, except for domains flagged as one company (`src/multi-org-consolidate.json`).
+- **GA4 is still required** by `pull-data` even though its cards are hidden. Keep downloading the workbook.
 
 ---
 
@@ -122,9 +99,9 @@ They diverge for three compounding reasons: different spans (a 30-day aggregate 
 | Item | Value |
 |---|---|
 | Repo | `github.com/MutinyGTM/growth-dashboard` |
-| Signup event | `[Onboarding] User Setup Complete` (excl. internal `mutiny` emails) |
-| Signups start firing | ~Feb 16, 2026 |
-| GA4 reliable from | May 13, 2026 |
-| `referral_source` capture from | May 8, 2026 (required May 7) |
-| Refresh command | `npm run pull-data` → `npm run build:nodata` (no dedup step since Jul 17 2026) |
+| Sign up | Org creator; PostHog Organization Created from Oct 21 2026 |
+| Activated | A2 = recorded 3 meetings (from Oct 29 2026) |
+| Fiscal year | Starts Feb 1 |
+| Refresh | inputs → `npm run pull-data` → refresh AEO → `npm run build:nodata` → push |
+| AEO tab | add `?aeo` to the URL |
 | Deploy | `git push` to `main` (Pages rebuilds ~60–90s) |

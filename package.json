@@ -18,7 +18,6 @@
     "pull-hubspot-sources": "node scripts/pull-hubspot-sources.mjs",
     "compare-orgs": "node scripts/compare-org-creators.mjs",
     "flag-unusual": "node scripts/flag-unusual-activity.mjs",
-    "build-ph-signups": "node scripts/build-posthog-signups.mjs",
     "build-aeo": "node scripts/build-aeo.mjs --print",
     "pull-metabase": "node scripts/pull-metabase.mjs",
     "install-metabase-schedule": "node scripts/install-metabase-schedule.mjs",

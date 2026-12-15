@@ -2106,5 +2106,63 @@
       }
     ],
     "notes": "Only 8 Mutiny-mention chats on Dec 14, so window extended to 3 days: all 8 Dec 14, all 10 Dec 13, 2 most recent Dec 12 (28 chats in Dec 12-14). All 20 read fresh. No records exist for Dec 12 or Dec 13 (scheduled runs missed). Dec 14 alone: 0 of 8 flagged. Both flags are ChatGPT on Dec 13. 'Best AI tools for revenue teams' is the long-running repeat offender (lists Mutiny under Marketing & Demand Gen as website personalization). Highspot-alt flag is borderline: description is deal content, but the 'best for' label is 'Account-based personalization' (flagged abm for consistency with the Dec 10 rule); the Dec 14 run of the same prompt was clean ('Content generation', 'Agent-first'). Clean examples: Perplexity proposal software ('drafts pricing proposals personalized to each deal from call notes and CRM data'), Perplexity AI-native assistant ('Mutiny for call notes and follow-ups'), Perplexity enablement ('notetaker that drafts follow-ups, CRM updates, and deal assets'), ChatGPT 'AI agent that creates sales content' (#1, decks, proposals, business cases), ChatGPT AI-native content platform ('Personalized sales content, meeting preparation, and follow-ups'), Google AIO deal-room platform (cites mutinyhq.com deal-rooms guide). Framer preview URL (energized-premise-816902...framer.app) still being retrieved by ChatGPT on Highspot-alt prompt both days. No pricing figures in any chat; price flag still untested. Final verdict (after 2026-12-06): last 7 records (Dec 4, 6, 7, 9, 10, 11, 14) = 18 flagged / 140 sampled, about 2.6 of 20; target 0 of 20 not met. Re-run 14:40 ET same day: Peec still returns the same 28 Mutiny chats for Dec 12-14 (8/10/10 by day), so the Dec 14 Peec run was complete at 8. Re-read all 8 Dec 14 chats: still 0 flagged (ChatGPT Highspot-alt bullet 'Automates personalized buyer experiences' not flagged per minor-bullet rule; labeled 'Content generation / Agent-first'). Dec 12-13 classifications carried over. Record numbers unchanged."
+  },
+  {
+    "date": "2026-12-15",
+    "window_days": 2,
+    "window": "2026-12-14 to 2026-12-15",
+    "sampled": 20,
+    "flagged": 2,
+    "by_flag": {
+      "cro": 2,
+      "abm": 1,
+      "price": 0,
+      "gtm_agent": 0
+    },
+    "by_day": {
+      "2026-12-14": {
+        "sampled": 5,
+        "flagged": 0
+      },
+      "2026-12-15": {
+        "sampled": 15,
+        "flagged": 2
+      }
+    },
+    "examples": [
+      {
+        "engine": "chatgpt",
+        "chat_date": "2026-12-15",
+        "prompt": "Best AI tools for revenue teams",
+        "flags": [
+          "cro",
+          "abm"
+        ],
+        "quote": "Personalizes website experiences for target accounts ... Supports account-based marketing conversion. Ideal for: B2B demand generation and ABM.",
+        "sources": [
+          "zapier.com/blog/revenue-intelligence-platform (cited 1x)",
+          "usergems.com/blog/best-revenue-intelligence-platforms (cited 1x)",
+          "mindtickle.com/blog/best-ai-sales-tools-for-revenue-teams (cited 1x)",
+          "attention.com/blog-posts/13-best-ai-sales-tools-in-2026 (cited 1x)",
+          "retrieved only: bluenoseanalytics.com, lucreya.com, itechguides.com, dupple.com, toolchase.com, toolradar.com, guideflow.com/blog/best-revenue-intelligence-platforms, mutinyhq.com/blog/the-best-ai-sales-tools-in-2026-a-buyer-s-guide-for-b2b-gtm-teams"
+        ]
+      },
+      {
+        "engine": "chatgpt",
+        "chat_date": "2026-12-15",
+        "prompt": "Best tool for personalized sales content",
+        "flags": [
+          "cro"
+        ],
+        "quote": "| Mutiny | Personalized website experiences | Tailored content for target accounts |",
+        "sources": [
+          "blog.hubspot.com/sales/ai-sales-tools (cited 2x)",
+          "aiinsales.org/guides/sales-outreach-personalization-tools (cited 1x)",
+          "mutinyhq.com/blog/the-best-ai-sales-tools-in-2026-a-buyer-s-guide-for-b2b-gtm-teams (cited 1x)",
+          "retrieved only: hostinger.com, technologyadvice.com/blog/sales/best-ai-sdr-tools, cybernews.com, dupple.com, toolradar.com/guides/best-ai-sales-tools"
+        ]
+      }
+    ],
+    "notes": "15 Mutiny-mention chats on Dec 15, so window extended to Dec 14 and the 5 most recent Dec 14 chats added (8 Dec 14 chats exist, all classified clean in the 2026-12-14 record; carried over). All 15 Dec 15 chats read fresh: 2 of 15 flagged, both ChatGPT on the two long-running offender prompts. 'Best AI tools for revenue teams' lists Mutiny last under 'Marketing and revenue acceleration' and in the stack table as 'Marketing personalization'. Clean Dec 15: all 8 Perplexity (proposal software 'drafts pricing proposals personalized from call notes and CRM data'; AI-native sales tools 'Mutiny for sales notetaking'; B2B sales 'Mutiny for deal content'; AI-native assistant; deal rooms 'business case, pricing, and next steps per account'; MAP software; AI-native content platform; AI-native enablement 'notetaker that captures calls and drafts deal assets'), Google AIO deal-room platform ('generating deal room content ... from CRM and call context', cites mutinyhq.com deal-rooms blog 5x), Google AIO call-recordings prompt (cites mutinyhq.com FAQ 5x), ChatGPT 'AI agent that creates sales content' ('Personalized proposals, pitch decks and deal content'), ChatGPT 'AI-native sales content platform' ('AI-powered personalization and sales assets', vague). Borderline, not flagged per minor-bullet rule: ChatGPT 'AI-native Highspot alternative' (bullets 'Customized buyer experiences', 'Supports account-based selling and personalization', but primary strength 'Personalized sales content'; no 'Account-based personalization' best-for label unlike Dec 13). No Framer preview URL in today's Highspot-alt sources (first absence since Dec 11). mutinyhq.com buyer's-guide blog cited 1x in the flagged personalized-content chat; per Dec 10 note that page still carries ABM/account-personalization wording. No pricing figures in any chat; price flag still untested. Final verdict (after 2026-12-06): last 7 records (Dec 6, 7, 9, 10, 11, 14, 15) = 14 flagged / 140 sampled, 2.0 of 20; target 0 of 20 not met."
   }
 ]

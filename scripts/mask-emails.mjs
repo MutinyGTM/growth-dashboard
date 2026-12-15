@@ -18,7 +18,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { UNMASKED_DIR } from './lib/read-src.mjs';
 
-const FILES = ['src/beta-signups.json', 'src/beta-signups-ph.json', 'src/beta-posthog.json', 'src/data.json'];
+const FILES = ['src/beta-signups.json', 'src/beta-posthog.json', 'src/data.json'];
 const RX = /(?<![A-Za-z0-9._%+-])([A-Za-z0-9._%+-])[A-Za-z0-9._%+-]*@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})/g;
 export const maskEmail = (s) => s.replace(RX, '$1•••••@$2');
 

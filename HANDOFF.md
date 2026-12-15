@@ -1,188 +1,160 @@
 # Cowork thread handoff — Mutiny Growth Dashboard
 
-Read this first when starting a fresh Cowork thread on this project. It captures the **current state** and the **working patterns** that have evolved since `CONTEXT.md` was written (CONTEXT.md is now partially stale on KPI numbers and line counts — treat it as historical methodology reference).
+Read this first when starting a fresh thread on this project. It describes the dashboard **as it is now** (rewritten Dec 15 2026). `CONTEXT.md` is historical — it describes the pre-Oct 2026 dashboard, which has been deleted.
+
+For the plain-English refresh steps and metric definitions, see `DASHBOARD_GUIDE.md`.
 
 ---
 
 ## What this is
 
-A single-file React/Recharts dashboard tracking Mutiny's marketing/growth funnel. Lives at `mutiny_growth_dashboard.jsx` (~5,800 lines now, up from 2,900 in CONTEXT.md). Built with Vite + vite-plugin-singlefile, deploys to GitHub Pages on every push to `main` via `.github/workflows/deploy.yml`. Repo: `github.com/MutinyGTM/growth-dashboard`.
+One React/Recharts dashboard tracking Mutiny's PLG funnel: website visitors → sign ups → activated → paid → retained → expanding, plus an AEO (AI-engine visibility) tab. Repo: `github.com/MutinyGTM/growth-dashboard`. Built with Vite + vite-plugin-singlefile into one self-contained `dist/index.html` (~9 MB, mostly `src/data.json`); deploys to GitHub Pages on every push to `main` via `.github/workflows/deploy.yml`.
 
-The build output is a single self-contained `dist/index.html` (~1.7 MB), no external assets except Google Fonts.
+### Routes
+
+There is **one page and no query-param routes** except `?aeo`:
+
+| URL | Shows |
+|---|---|
+| *(none)* | The dashboard. Tabs are hash links: `#visitors`, `#signup` (default), `#activation`, `#paid`, `#retained`, `#expanding` |
+| `?aeo` | Adds the AEO tab next to the funnel tabs (`#aeo` opens it directly) |
+
+Removed Dec 15 2026: `?original` (the old dashboard, `mutiny_growth_dashboard.jsx`, deleted), `?posthog` (PostHog-built signup rows for comparison, deleted), `?beta` (old links still land on the default page).
 
 ---
 
-## File layout (the only files that matter)
+## File layout
 
 | Path | Role |
 |---|---|
-| `mutiny_growth_dashboard.jsx` | The dashboard component (everything renders from here) |
-| `index.html` | HTML entry, loads `src/main.jsx` |
-| `src/main.jsx` | React root that mounts the dashboard |
-| `src/data.json` | All runtime data. **Generated** by `scripts/pull-data.mjs`. Committed. |
-| `scripts/pull-data.mjs` | Pulls GA4 (CSV), Amplitude, HubSpot, Peec → writes `src/data.json` |
-| `data/peec.json` | Peec AI snapshot, read by `pull-data` (manually refreshed) |
-| `data/GA4 Dashboard Feed - GA4 - File {1,2,3} (1).csv` | GA4 CSV inputs (manual export from GA4 UI) |
-| `vite.config.js` | Build config. Note `emptyOutDir: false` — sandbox can't unlink files in the mount |
-| `.github/workflows/deploy.yml` | CI. Runs `npm run build:nodata`, NOT `npm run build` |
-| `.env.local` | API keys (HubSpot, Amplitude, Peec). Gitignored. |
-| `CONTEXT.md` | Original source-of-truth doc. Methodology still valid; KPI numbers stale. |
-| `KICKOFF_PROMPT.md` | Cowork session-start scaffold |
-| `HANDOFF.md` | This file. |
-
-Everything else is gitignored or cruft.
+| `beta_dashboard.jsx` | The dashboard (~7,200 lines). Name kept from when it lived behind `?beta`. |
+| `aeo_section.jsx`, `aeo_tour.jsx`, `aeo_peec_charts.jsx`, `aeo_action_board.jsx`, `aeo_ask.jsx` | AEO tab |
+| `channel-categorization.js` | Buckets "How did you hear about us?" answers into channels |
+| `src/main.jsx` | React root, mounts `beta_dashboard.jsx` |
+| `src/data.json` | GA4 + Amplitude referral/invite totals + HubSpot Stage 0/1 deals. Written by `pull-data`. |
+| `src/beta-signups.json` | One row per user + company sign up, with milestones. Written by `ingest-signups`. |
+| `src/beta-posthog.json`, `src/beta-org-creators.json` | PostHog org creators + new-onboarding outcomes. Written by `pull-posthog`. |
+| `src/beta-paying.json`, `src/beta-credits.json` | Stripe paying PLG companies; credit allowance/usage. `pull-stripe` / `ingest-signups`. |
+| `src/beta-hs-sources.json` | HubSpot original source per sign up (since Nov 17 2026). `pull-hubspot-sources`. |
+| `src/framer.json` | Framer website visitors. `ingest-framer`. |
+| `src/aeo.json` | AEO tab data. `build-aeo`. |
+| `src/multi-org-consolidate.json` | Domains whose multi-company creators count once |
+| `data/` | Inputs (mostly gitignored, PII): `master-feed.xlsx` (GA4), `data-queries/` (Metabase CSVs), `framer/` (Framer CSVs), `posthog/`, `stripe/`, `amplitude/` (frozen cache), `peec.json` (frozen), `peec-v2.json`, `aeo/` |
+| `config/enterprise_customers.json` | Stripe enterprise corrections + ignored customers |
+| `scripts/` | All pull / ingest / check scripts (below) |
+| `reports/` | `org-creators-compare.html`, `unusual-activity.md` (written every refresh) |
+| `TRACKING_GAPS.md` | Known tracking gaps between sources |
+| `.env.local` | API keys (Amplitude, HubSpot, PostHog, Stripe, Metabase). Gitignored. |
 
 ---
 
 ## Build & deploy
 
 ```sh
-npm run dev         # vite dev server (HMR), localhost:5173
-npm run preview     # serves built dist/, localhost:4173
-npm run build       # pull-data + vite build (needs .env.local)
-npm run build:nodata # vite build only — CI uses this
-npm run pull-data   # refresh src/data.json from APIs + data/ CSVs
+npm run pull-data     # the full daily data refresh (see pipeline below)
+npm run build:nodata  # mask emails, then vite build — use this, always
+npm run dev           # vite dev server, localhost:5173
+npm run preview       # serves built dist/, localhost:4173
 ```
 
-**Deploy:** `git push` to `main`. CI does `npm ci` → `npm run build:nodata` → upload `dist/` → deploy to Pages. ~60–90s end-to-end. Watch at `github.com/MutinyGTM/growth-dashboard/actions`.
-
-**CI uses `build:nodata` (NOT `build`)** because CI has no API keys — running `pull-data` would wipe Amplitude/HubSpot to empty fallbacks. `src/data.json` is committed and CI uses what's there.
-
----
-
-## Data pipeline
-
-`scripts/pull-data.mjs` orchestrates all data ingestion. It runs four fetchers in parallel:
-
-- **GA4** — reads three CSVs from `data/`. File-name sniffing + content sniffing identifies which is which (engaged sessions / signup clicks / channel mix). Use the **"Session Mutiny - With AI Referrals"** custom channel group when exporting (NOT "Session default channel group" — the custom one breaks out the AI Referrals bucket).
-- **Amplitude** — REST API (`amplitude.com/api/2/events/segmentation`). Two queries: daily uniques for the Signups KPI, and a `group_by referral_source` query for the pie. Filter: `email does not contain "mutiny"` (excludes internal accounts).
-- **HubSpot** — Private App API. Queries Talk to Sales form contacts. 4 internal/test accounts hard-excluded by email.
-- **Peec AI** — reads `data/peec.json`. This file is hand-built via the Peec MCP (see refresh flow below).
-
-Each fetcher uses `preserve()` on failure — if one source errors, its previous values are kept rather than wiped. So a partial pull-data run won't destroy data.
+- **Never `npm run build`** for code changes: it runs `pull-data` first. In the sandbox that re-pulls with no API access and marks sources `_staleFromPrevRun`.
+- **Deploy:** `git push` to `main`. CI runs `npm ci` → `npm run build:nodata` → Pages. ~60–90s. CI has no API keys; it builds from the committed `src/*.json`.
+- `build:nodata` runs `scripts/mask-emails.mjs` first: emails in committed `src/*.json` become `j•••••@domain` (the repo and site are public). Real ones live in gitignored `data/unmasked/`; scripts read them via `scripts/lib/read-src.mjs`.
 
 ---
 
-## The Peec refresh workflow (do this often)
+## Data pipeline — `npm run pull-data`
 
-When the user says "refresh peec data":
+Runs these steps in order (each is its own script; a failure warns and that source keeps its previous data; `--skip-beta` skips them):
 
-1. Check today's date (via bash `date` if needed)
-2. Use Peec MCP tools (`mcp__ea390ee6-dd25-4f24-aa39-9c55a308a830__*`):
-   - `get_brand_report` for window-aggregate (Mutiny visibility, mention count, position, competitor ranking)
-   - `get_brand_report` with `dimensions: ["date"]` for the new days only
-   - `get_brand_report` with `dimensions: ["topic_id"]` for per-topic window agg
-   - `get_brand_report` with `dimensions: ["date", "topic_id"]` for new days × topics
-   - `get_domain_report` for mutinyhq.com window agg + per-day + per-(date,topic) breakdowns
-3. **Project ID:** `or_0887d1ed-129a-4dcd-a14c-d5fd9905d06c`
-4. **Mutiny brand ID:** `kw_7af93fc0-d981-4f63-86d5-0fc3348809b3`
-5. Write a small Node script in `/tmp/peecbuild/` that appends new days to `data/peec.json` without losing prior days. **Don't regenerate from scratch** — only append the missing days.
-6. Recompute window aggregates (visibility, mentionCount, avgPosition, competitorRank, topCompetitor, topics[]).
-7. Run `npm run pull-data && npx vite build`. Amplitude/HubSpot will fail in the sandbox — that's expected, their data is preserved.
+1. `pull-stripe.mjs` — Stripe paying PLG companies → `src/beta-paying.json`. **Stops (exit 1) if a non-enterprise customer has an annual subscription** — resolve in `config/enterprise_customers.json` (`stripe_customer_ids` = enterprise, `ignore_stripe_customer_ids` = leave out), then `node scripts/pull-stripe.mjs`.
+2. `pull-posthog.mjs` — org creators, org joins (invite / domain match), signup + onboarding events, A1/A2. Incremental, weekly full rebuild (`-- --full` to force).
+3. `pull-hubspot-sources.mjs` — HubSpot original source per sign up.
+4. `ingest-signups.mjs` — Metabase CSVs in `data/data-queries/` + PostHog + per-person answers/invites → `src/beta-signups.json`, `src/beta-credits.json`.
+5. `compare-org-creators.mjs` — PostHog vs dashboard org creators → `reports/org-creators-compare.html`.
+6. `flag-unusual-activity.mjs` — multi-org, domain bursts, spikes → `reports/unusual-activity.md`.
+7. `ingest-framer.mjs` — every CSV in `data/framer/` → `src/framer.json`.
 
-**Chat count derivation** (for mutinyhq.com daily): `chats_with_domain = retrieved_pct × (retrieval_count / retrieval_rate)`. This matches Peec UI's "retrievals" semantics.
+Then it writes `src/data.json` from three sources in parallel:
 
-The dashboard's AEO section now compares window-to-prior-window with **percentage-point** deltas for Visibility and Retrieved (not relative %), matching Peec UI. Relative % is used for the chat-count delta. See `AEOSection` in JSX.
+- **GA4** — `data/master-feed.xlsx` (the GA4 Dashboard Feed workbook). **Required**: if GA4 fails, pull-data aborts. GA4 cards are hidden (Framer is the visible visitor source) but GA4 still decides where weekly charts end (`CURRENT_DAY`) and appears in the footer — don't remove it without a refactor.
+- **Amplitude** — `referral_source` breakdown + daily accepted invites only. Backup for the channel table when per-person data is missing.
+- **HubSpot** — New Business deals entering Stage 0/1 (Enterprise meetings card).
 
----
+**Per-person channel answers (Dec 15 2026):** each sign up's own "How did you hear about us?" answer + accepted invite come from PostHog (`data/posthog/signup_events.json`, events `[Onboarding] Company Setup Complete` with `referral_source`, `User Invitation Completed`) from Oct 21 2026, and from the frozen Amplitude Export cache (`data/amplitude/signup_events.json`) before that. `pull-amp-events.mjs` is no longer run (Amplitude's Export API kept failing with `fetch failed`).
 
-## Sharp edges & gotchas
+**Removed Dec 15 2026** (only the deleted old dashboard read them): HubSpot Talk to Sales contacts, the active-logos series (revenue repo + `refresh-logos.yml` workflow), Amplitude daily signups / roles / Company Setup / dedup, the Peec copy in `data.json`. The GitHub repo variable `LOGOS_SOURCE` and secret `REVENUE_REPO_TOKEN` are no longer used.
 
-1. **Sandbox can't unlink files in `/Users/.../growth-dashboard/`.** This affects:
-   - `rm` of any file the user actually wants deleted — give them the command, don't try to run it
-   - `vite build` with `emptyOutDir: true` — config has it set to `false` for this reason
-   - `git index.lock` from interrupted git commands — user must `rm -f .git/index.lock` from their terminal
-   - File tools (Read/Write/Edit) work fine — only `rm` is blocked
-
-2. **GitHub Actions push pattern:** When you've made changes, give the user the three commands to commit and push from their terminal. Don't try to run git from the sandbox (the lock issue above).
-
-3. **`vite.config.js.timestamp-*.mjs` files** — Vite leaves these as a runtime cache. They're gitignored but accumulate on disk. Periodically have the user `rm vite.config.js.timestamp-*.mjs`.
-
-4. **Categorization rules** (`CATEGORIZATION_RULES` near line 670) — these were heavily reworked. The philosophy: be charitable. Anything implying a real-world human encounter → Word of Mouth. Reserve Joke/Invalid for actual jokes, blanks, single-char noise. Test with `node -e` against `src/data.json` before changing. Current categorization rate: ~100% across 419 distinct historical responses.
-
-5. **`referral_source` instrumentation gap**: Amplitude wasn't reliably capturing this property until **May 8, 2026**. Signups before that have no entry in `referralSources`. The pie's alert banner reflects this. Don't try to "fix" the gap by adding a Not Specified slice — it's an instrumentation artifact, not user behavior.
-
-6. **Color tokens** (`C` object near line 14): `purple #A73BF5`, `green #B2FF14`, `red #FB5A3D`, `blue #96ECFF`, `linkedinBlue #0A66C2` (LinkedIn brand-specific only — Search uses `blue`), light variants, plus `paper #FAF8F4` for the page background. New components must use these — no ad-hoc colors.
-
-7. **Hatched bars for partial weeks:** `makeHatchedBarShape(color, opts)` helper near the top of the JSX. Apply via Recharts `<Bar shape={...}>`. Reads `payload.partial` or `payload.trailingPartial`. Every weekly column chart in the dashboard uses this for the current (in-progress) week.
-
-8. **Window logic:** Three modes — `Last 30 days` / `MTD` / `YTD` — toggled at the top. The 30-day mode uses a Mon-Sun-expanded variant for weekly charts (so the leftmost bar is a full week). Helper sets: `STRICT_WINDOW_DATES_SET`, `MTD_DATES_SET`, `YTD_DATES_SET`.
-
-9. **Two GA4 alert banners** still in the JSX (Signup Form Clicks section + LinkedIn section). They both say "Reliable programmatic GA4 data begins **Wednesday, May 13, 2026**." Don't change this without checking with the user.
+Metabase CSVs: a launchd job (`npm run install-metabase-schedule`, `scripts/pull-metabase.mjs`) downloads them daily to `~/Metabase Exports/growth-dashboard`; ingest reads `data/data-queries/`.
 
 ---
 
-## Current state snapshot (as of Jun 3, 2026)
+## The Peec refresh (AEO tab)
 
-- **Peec window:** Apr 23 → Jun 3 (42 days)
-- **Mutiny visibility:** 17.98% (rank 2 of 9, 6sense leads at 18.45%)
-- **Topics:** Competitor Comparisons, ABM, Modern GTM tech stack, AI Sales Tools, AI Sales Enablement, Outbound tools (new)
-- **`src/data.json` size:** ~2 MB. Built `dist/index.html`: ~1.7 MB.
-- **GA4 attribution start:** May 13, 2026 (plg_signup_click instrumentation)
-- **Referral source capture start:** May 8, 2026
-- **mutinyhq.com retrieved:** 15% (2,881 retrievals, 1.76 citation rate)
-
-The categorization buckets for the self-reported signup pie:
-Word of Mouth, Search, AEO, Influencer / Community, YC, LinkedIn, Social, Joke / Invalid, Other / Unparseable.
+- `data/peec.json` is **frozen** at Oct 27 2026 (old prompt set). Never append to it.
+- `data/peec-v2.json` is the live series since the Oct 28 2026 Peec reset (145 prompts, 6 topics). "Refresh Peec" = append the last **full** day here. `aeo_peec_charts.jsx` imports both files directly; `pull-data` doesn't touch them.
+- Peec project `or_0887d1ed-129a-4dcd-a14c-d5fd9905d06c`, Mutiny brand `kw_7af93fc0-d981-4f63-86d5-0fc3348809b3`. Filter every brand + domain query to the 6 topic ids (`meta.topicFilter` in peec-v2.json). AI Sales Assistants is `to_dd7866a1-5c51-4ac0-8df6-e1d3e9c53f7d` (`-4ac0-`, not `-4dcb-`).
+- Re-pull the last 3 days of the domain report (date × topic) each time and check every topic is present. Never append today's partial day.
+- The rest of the AEO tab: "refresh AEO" → follow `data/aeo/REFRESH.md` (Peec MCP → `data/aeo/raw/` → `npm run build-aeo` → `data/aeo/narrative.json` → `build-aeo` again). Runs after `pull-data`, before `build:nodata`.
 
 ---
 
-## Recent significant changes (in this thread)
+## Sharp edges
 
-- LinkedIn color changed to `#0A66C2` (brand blue) — applied wherever LinkedIn is referenced, not the generic `lightBlue`
-- Renamed pie bucket `LLM` → `AEO` everywhere for consistency
-- Removed all four eyebrow section dividers ("Signup Form Clicks by Channel", "Website Visitors", etc.) — sections now stand alone
-- Removed the engaged-sessions KPI block from Website Visitors section header
-- Removed the "Sources · [date range] · Engaged sessions by channel" table title
-- LinkedIn and AEO+Search sections renamed to "LinkedIn Signup Attribution" and "AEO + Search Signup Attribution"
-- Removed the per-chart titles "Signup clicks · weekly" and the right-chart titles in those sections
-- Two GA4 alert banners changed to "Reliable programmatic GA4 data begins **Wednesday, May 13, 2026**" with the rest of the explanation text removed
-- Customer signups pie alert: "Reliable data begins after **May 7, 2026** (made required field)"
-- **Major:** rewrote `CATEGORIZATION_RULES` with normalization step (URL host extraction), typo-tolerant patterns, multi-language support, expanded employer mentions, charitable WoM defaults. Now ~100% categorization.
-- AEO section now shows pp / relative-% deltas vs prior window for Visibility, Retrieved, # of retrievals
-- 4 Peec data refreshes (May 26 → Jun 3)
+1. **Don't run `pull-data` twice** in one refresh. After it, only `build:nodata`.
+2. **Days are Eastern** everywhere (since Nov 7 2026). Metabase timestamps are **Pacific wall-clock**; ingest converts.
+3. **Sign ups = org creators** (`signupsIn`); everyone = **Total users** (`allUsersIn`). From Oct 21 2026 sign ups are PostHog `[Activation] Organization Created`, once per person. Use these helpers for any new metric; never dedupe by email (except `multi-org-consolidate.json` domains).
+4. **Excluded everywhere:** `@mutinyhq.com`, `@gomomentic.com`, and blocked spam domains — one list in `scripts/excluded-emails.mjs`.
+5. **Never-completed sign ups** (no named company) are left out of every sign-up metric; listed via the button under the channel card.
+6. **Activated = A2** = `[Activation] A2 Reached` (recorded 3 meetings), tracked from Oct 29 2026. A1 = created 3 threads.
+7. **Fiscal year starts Feb 1** (Q1 Feb–Apr … Q4 Nov–Jan). Quarter/year presets are fiscal.
+8. **Sandbox:** Stripe, Amplitude, HubSpot and PostHog APIs are blocked from the sandbox; those pulls only run on Nick's Mac. Deleting files in the repo needs Nick's permission (`device_request_delete_permission`). Interrupted git commands can leave `.git/index.lock` — Nick removes it on his Mac.
+9. **Every headline number** gets a plain-English hover explainer (`Stat explain=…`). Per-card date ranges print under titles (`from` prop).
 
 ---
 
-## Working preferences (from prior sessions)
+## Working preferences
 
-- **Show the math before changing code.** Per-channel-per-week tables, regex match output, before/after delta. The user wants to verify the numbers, not just trust the diff.
-- **Refactor vs patch:** declare which one before starting.
-- **Don't fabricate data.** If a data source isn't available, say so. Don't make up numbers to fill gaps.
-- **Build to verify.** Always run `npx vite build` after JSX changes — the user will catch syntax errors otherwise.
-- **Keep prose conversational.** This isn't a formal doc. Bullets/headers only where they clarify.
-- **Sources cited inline.** When showing data, cite the file or API source.
+- **Show the math before changing code** — the user wants to verify numbers, not trust a diff.
+- **Confirm before removing anything**; propose, then wait for the go-ahead.
+- **Don't fabricate data.** If a source isn't available, say so.
+- **Build to verify** after JSX changes (`npx vite build`).
+- **Concise, bulleted answers** with only the essential info.
 
 ---
 
-## Quick commands cheat-sheet
+## Cheat sheet
 
 ```sh
-# Refresh peec data flow
-# (no manual command — happens via MCP + node /tmp/peecbuild/*.mjs script)
-
-# Local build & view
+# Daily refresh (full steps in DASHBOARD_GUIDE.md)
+git pull --rebase
+npm run pull-data
 npm run build:nodata
-npm run preview   # open localhost:4173
+git add . && git commit -m "data refresh" && git push
 
-# Commit & deploy
-git add . && git commit -m "..." && git push
+# Single steps
+node scripts/pull-stripe.mjs
+npm run pull-posthog            # -- --full for a rebuild
+npm run ingest-signups
+npm run ingest-framer
+npm run build-aeo
 
-# Clear stale git locks (when sandbox interrupted git)
+# Clear a stale git lock
 rm -f .git/index.lock .git/HEAD.lock
 
-# Clear vite timestamp cruft
-rm vite.config.js.timestamp-*.mjs
-rm -f .DS_Store data/.DS_Store
+# Vite cache cruft (gitignored)
+rm -f vite.config.js.timestamp-*.mjs
 ```
 
 ---
 
-## Where to look next
+## Where to look in `beta_dashboard.jsx`
 
-- `mutiny_growth_dashboard.jsx` lines 14-30 — color tokens
-- `mutiny_growth_dashboard.jsx` lines 670-720 — categorization rules
-- `mutiny_growth_dashboard.jsx` lines ~5000-5300 — AEOSection (Peec rendering)
-- `scripts/pull-data.mjs` lines 279-363 — Amplitude fetch logic
-- `data/peec.json` — top of file has `pulledAt`, `windowStart`, `windowEnd`
-- `CONTEXT.md` — original methodology doc (still valid for "why")
+Search by name (line numbers drift):
+
+- `VIEWS`, `readHashView`, `SHOW_AEO` — tabs and routing
+- `GRAIN_PRESETS`, `RANGES`, `makeWindow`, `getModel`, `buildModel` — period filter and the metrics model
+- `signupsIn`, `allUsersIn`, `PH_SIGNUP_CUTOVER`, `SIGNUP_COUNT_START` — sign up definitions
+- `srGroup`, `selfReportedIn`, `AMP_PER_PERSON` — channel table
+- `M.FRAMER`, `FramerVisitorsCard` — website visitors
+- `PAYING`, `RETENTION`, `CYCLE_CREDITS` — paid, retained, credits

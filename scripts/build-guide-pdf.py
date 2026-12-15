@@ -1,6 +1,6 @@
 # Regenerates public/dashboard-guide.pdf (the "How to read this dashboard" one-pager).
 # Needs the Mutiny brand fonts as TTF in /tmp/fonts (Reckless + Affix converted from the
-# brand OTFs, KMR Waldenburg regular/bold TTF). Run from the repo root: python3 scripts/build-guide-pdf.py
+# brand OTFs, KMR Waldenburg regular/bold TTF; all in the mutiny-brand skill assets/fonts). Run from the repo root: python3 scripts/build-guide-pdf.py
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics
@@ -39,12 +39,12 @@ defn = ParagraphStyle('d', parent=body, fontSize=8.6, leading=11.4)
 y = H - M
 # eyebrow
 c.setFont('WalB', 8); c.setFillColor(MUTED)
-c.drawString(M, y - 8, 'MUTINY  ·  GROWTH  ·  BETA DASHBOARD')
+c.drawString(M, y - 8, 'MUTINY  ·  GROWTH  ·  DASHBOARD')
 # title
 c.setFont('Reck', 34); c.setFillColor(black)
 c.drawString(M, y - 44, 'How to read the growth dashboard')
 c.setFont('Wal', 9.5); c.setFillColor(MUTED)
-c.drawString(M, y - 60, 'mutinygtm.github.io/growth-dashboard/?beta  —  a 2-minute guide. Read it top to bottom: people, then companies.')
+c.drawString(M, y - 60, 'mutinygtm.github.io/growth-dashboard  —  a 2-minute guide. Read it top to bottom: people, then companies.')
 y -= 76
 
 # --- Funnel strip -----------------------------------------------------------
@@ -64,7 +64,7 @@ def arrow(x1, x2, yy):
 
 strip_h = 50; gap = 16
 labw = 64
-row_users = [('Website visitors', ['Engaged sessions', '(GA4)']), ('Sign ups', ['People joining a', 'workspace']),
+row_users = [('Website visitors', ['Unique visitors', '(Framer)']), ('Sign ups', ['People who create', 'a company']),
              ('Activated', ['Recorded 3 meetings', '(PostHog A2 Reached)']), ('Returned', ['Came back within', '7 days of activating'])]
 row_cos = [('Paying', ['Self-serve companies', 'billed in Stripe']), ('Retained', ['Still paying the', 'next month']),
            ('Expanding', ['Grow seats / plan', '(coming soon)'])]
@@ -100,19 +100,19 @@ def section_card(x, ytop, w, flow, fill=white, pad=10, height=None):
 bul = lambda t: Paragraph(f'<font name="WalB" color="#A73BF5">→</font>&nbsp; {t}', body)
 
 # Left column: time frame + reading tips
-left1 = [Paragraph('1. Pick a time frame <font name="Wal" size="8.5" color="#5A5A5A">(top right)</font>', h2)]
+left1 = [Paragraph('1. Pick a time frame <font name="Wal" size="8.5" color="#5A5A5A">(Filter by, top of page)</font>', h2)]
 tf = [
-    ('Last week', 'Weekly check-in: what moved since last week.'),
-    ('Last 4 weeks', '<b>Default.</b> The trend, without weekly noise.'),
-    ('Q3 to date', 'Fiscal quarter so far (Q3 = Aug–Oct; Q1 starts Feb 1).'),
-    ('Fiscal YTD', 'Since Feb 1. No comparison — there is no prior-year data.'),
+    ('Granularity', 'Daily, Weekly or Monthly — how each chart is bucketed.'),
+    ('Date range', 'Presets per granularity (e.g. 30 days, 12 weeks, This quarter, This year) or a Custom range.'),
+    ('Default', 'Daily, from Oct 21, 2026 (new onboarding launch) to the latest day of data.'),
+    ('Fiscal', 'Quarters and years are fiscal: the year starts Feb 1 (Q3 = Aug–Oct).'),
 ]
 t = Table([[Paragraph(a, term), Paragraph(b, defn)] for a, b in tf], colWidths=[0.95 * inch, colw - 20 - 0.95 * inch])
 t.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 0), ('RIGHTPADDING', (0, 0), (-1, -1), 4),
                        ('TOPPADDING', (0, 0), (-1, -1), 2), ('BOTTOMPADDING', (0, 0), (-1, -1), 3),
                        ('LINEBELOW', (0, 0), (-1, -2), 0.4, GREY)]))
-left1 += [t, Spacer(1, 5), Paragraph('Headlines use <b>complete Mon–Sun weeks</b>. The week in progress appears separately as "Week to date". '
-                                     'Green / red arrows compare with the same stretch of time just before.', small)]
+left1 += [t, Spacer(1, 5), Paragraph('Every card prints its own date range under its title. '
+                                     'Green / red arrows compare with the same length of time just before.', small)]
 
 left2 = [Paragraph('3. Reading tips', h2),
          bul('<b>Hover a headline number</b> (dotted underline) for a one-line, plain-English read.'),
@@ -123,12 +123,13 @@ left2 = [Paragraph('3. Reading tips', h2),
 
 # Right column: definitions
 defs = [
-    ('Website visitors', 'GA4 engaged sessions — real visits, not bot-inflated raw traffic.'),
-    ('Sign up', 'A person joining a company workspace. Someone joining two companies counts twice. Mutiny staff excluded.'),
-    ('Activated', 'Completed A2 (recorded 3 meetings): fired [Activation] A2 Reached in PostHog (event live from Oct 29, 2026).'),
-    ('Returned', 'An activated user who comes back within 7 days and does something meaningful.'),
-    ('Channel', 'The signup\'s own answer to "How did you hear about us?" (asked since May 7, 2026). Invited / joining teammates are never asked.'),
-    ('Paying company', 'Self-serve customer billed in Stripe (MRR above $0). Enterprise excluded — same rule as the revenue dashboard.'),
+    ('Website visitors', 'Framer unique visitors (ids reset daily: about one person per day).'),
+    ('Sign up', 'A person who creates a company, counted once (PostHog Organization Created from Oct 21, 2026). Staff, test and spam excluded.'),
+    ('Total users', 'Everyone who signed up, incl. teammates who joined a company.'),
+    ('Activated', 'A2: recorded 3 meetings (PostHog [Activation] A2 Reached, live from Oct 29, 2026).'),
+    ('Returned', 'Activated user who comes back within 7 days and does something.'),
+    ('Channel', 'Own answer to "How did you hear about us?"; joining teammates shown apart.'),
+    ('Paying company', 'Self-serve customer billed in Stripe (MRR above $0); enterprise excluded.'),
     ('Retention', 'Share of companies still paying the month after they started (Month 1), by start month.'),
     ('Credits used', 'Share of a billing cycle\'s credits a paying company actually used.'),
 ]
@@ -139,15 +140,18 @@ dt.setStyle(TableStyle([('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0,
                         ('LINEBELOW', (0, 0), (-1, -2), 0.4, GREY)]))
 right.append(dt)
 
+def natural(flow, w, pad=10):
+    return KeepInFrame(w - 2 * pad, 10 * inch, list(flow), mode='shrink').wrapOn(c, w - 2 * pad, 10 * inch)[1] + 2 * pad
 h_l1 = section_card(M, top, colw, left1, fill=white)
-h_l2 = section_card(M, top - h_l1 - 10, colw, left2, fill=white)
-h_r = section_card(M + colw + colgap, top, colw, right, fill=white, height=h_l1 + 10 + h_l2)
-y = top - (h_l1 + 10 + h_l2) - 12
+total = max(h_l1 + 10 + natural(left2, colw), natural(right, colw))
+h_l2 = section_card(M, top - h_l1 - 10, colw, left2, fill=white, height=total - h_l1 - 10)
+h_r = section_card(M + colw + colgap, top, colw, right, fill=white, height=total)
+y = top - total - 12
 
 # --- Watch-outs band -----------------------------------------------------------
 wo = [Paragraph('4. Read with care', h2),
       Table([[bul('<b>Small numbers.</b> Company-level cards (paying, retention, "does activation predict paid") rest on dozens of companies — read them as direction, not precision.'),
-              bul('<b>Website traffic</b> drops sharply from Aug 2026 — being checked; possibly a GA4 tracking change. Compare visitors within, not across, that line.')],
+              bul('<b>Activation is new.</b> A2 is tracked from Oct 29, 2026, so recent sign ups may not have had time to activate yet.')],
              [bul('<b>Channels before May 7, 2026</b> are mostly blank — the question didn\'t exist yet.'),
               bul('<b>Freshness:</b> "Data as of" in the header shows each source\'s latest day. Data refreshes when the growth team runs the update.')]],
             colWidths=[(W - 2 * M - 20) / 2] * 2,
@@ -157,7 +161,7 @@ section_card(M, y, W - 2 * M, wo, fill=LBLUE)
 
 # footer
 c.setFont('Affix', 7.8); c.setFillColor(MUTED)
-c.drawString(M, M * 0.55, 'Mutiny Growth · beta dashboard guide · Oct 2026')
+c.drawString(M, M * 0.55, 'Mutiny Growth · dashboard guide · Dec 2026')
 c.drawRightString(W - M, M * 0.55, 'Questions: Nick (nick@mutinyhq.com)')
 c.showPage(); c.save()
 print('wrote', OUT)

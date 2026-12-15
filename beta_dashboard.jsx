@@ -29,7 +29,6 @@ import {
 import { ArrowUpRight, ArrowDownRight, MousePointerClick, Info, Clock, ChevronDown, Calendar } from 'lucide-react';
 import dataJson from './src/data.json';
 import betaSignups from './src/beta-signups.json';
-import betaSignupsPh from './src/beta-signups-ph.json';
 import betaPaying from './src/beta-paying.json';
 import betaCredits from './src/beta-credits.json';
 import framerJson from './src/framer.json';
@@ -83,23 +82,7 @@ const rangeLabel = (a, b) => (a === b ? monDay(a) : `${monDay(a)} – ${monDay(b
 const daysBetweenISO = (a, b) => Math.round((toDate(b) - toDate(a)) / 86400000);
 
 // --- Source data --------------------------------------------------------------
-// ?posthog (Nick, Oct 23): signup rows from Oct 21 (new onboarding launch) come
-// from PostHog events (src/beta-signups-ph.json, scripts/build-posthog-signups.mjs)
-// instead of the Metabase user_signups export; rows before Oct 21 stay Metabase.
-// Same row format, so every signup chart works unchanged. Credits, inactive
-// accounts and paying companies are not affected.
-const USE_PH_SIGNUPS = typeof window !== 'undefined'
-  && new URLSearchParams(window.location.search).has('posthog')
-  && Boolean(betaSignupsPh?.signups?.length);
-const PH_SIGNUPS_FROM = betaSignupsPh?.fromDay || '2026-10-21';
-const SIGNUP_SRC = USE_PH_SIGNUPS
-  ? {
-    ...betaSignups,
-    source: `Metabase (${betaSignups.source}) before ${PH_SIGNUPS_FROM}; PostHog events from ${PH_SIGNUPS_FROM} (pulled ${betaSignupsPh.pulledAt?.slice(0, 10)})`,
-    lastDate: betaSignupsPh.lastDate,
-    signups: [...betaSignups.signups.filter((s) => s.d < PH_SIGNUPS_FROM), ...betaSignupsPh.signups],
-  }
-  : betaSignups;
+const SIGNUP_SRC = betaSignups; // ?posthog view removed Dec 15 2026
 // Never-completed signups (ingest `nc`: no workspace, or one never named) are
 // left out of EVERY signup metric on this page (Nick, Oct 15). They never
 // activate, so only signup counts / denominators change. They're kept in
@@ -7193,12 +7176,6 @@ export default function BetaDashboard() {
               </span>
             )}
             <span style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{rangeLabel(START, END)}, {END.slice(0, 4)}</span>
-            {USE_PH_SIGNUPS && (
-              <a href={`${window.location.pathname}${window.location.hash}`} title={`Sign up rows from ${PH_SIGNUPS_FROM} are built from PostHog events, not the Metabase export. Click to switch back.`}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, border: `1px solid ${C.black}`, borderRadius: 999, background: C.white, padding: '3px 10px', fontSize: 12, fontWeight: 700, color: C.black, textDecoration: 'none', whiteSpace: 'nowrap' }}>
-                Sign ups: PostHog from {monDay(PH_SIGNUPS_FROM)} <span style={{ color: C.muted, fontWeight: 600 }}>· switch to Metabase</span>
-              </a>
-            )}
             {M.clampedFrom && (
               <span title={`The Activation tab's data (A2 activation and the onboarding steps, from PostHog) only exists from ${monDay(M.minStart)}, ${M.minStart.slice(0, 4)}, so the selected range starts there instead of ${monDay(M.clampedFrom)}.`}
                 style={{ display: 'inline-flex', alignItems: 'center', gap: 6, border: `1px solid ${C.black}`, borderRadius: 999, background: C.white, padding: '3px 10px', fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap' }}>

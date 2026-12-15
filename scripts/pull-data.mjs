@@ -33,17 +33,12 @@ const GA4_CSV_DIR    = process.env.GA4_CSV_DIR || 'data';
 const HUBSPOT_TOKEN  = process.env.HUBSPOT_PRIVATE_APP_TOKEN;
 const AMP_KEY        = process.env.AMPLITUDE_API_KEY;
 const AMP_SECRET     = process.env.AMPLITUDE_SECRET;
-const PEEC_API_KEY   = process.env.PEEC_API_KEY;
-const PEEC_API_BASE  = process.env.PEEC_API_BASE || 'https://app.peec.ai/api/v1';
-const PEEC_PROJECT_ID = process.env.PEEC_PROJECT_ID || 'or_0887d1ed-129a-4dcd-a14c-d5fd9905d06c';
-const PEEC_MUTINY_BRAND_ID = process.env.PEEC_MUTINY_BRAND_ID || 'kw_7af93fc0-d981-4f63-86d5-0fc3348809b3';
 // Window covers BOTH the YTD-view need (Jan 1 of the current year → today)
 // AND the "vs prior 30d" delta need (60 days back, Monday-aligned). Pulls
 // whichever is earlier so both views have data. In practice, after a couple
 // months into the year, Jan 1 is always earlier than the 60-day floor.
 //
 // Override via WINDOW_START / WINDOW_END for backfill or QA.
-// (Peec keeps its own window — its data doesn't go back as far.)
 function isoMinus60() {
   const d = new Date();
   d.setUTCDate(d.getUTCDate() - 60);
@@ -61,7 +56,6 @@ function mondayOfISO(isoDate) {
   d.setUTCDate(d.getUTCDate() + delta);
   return d.toISOString().slice(0, 10);
 }
-const PEEC_WINDOW_START = process.env.PEEC_WINDOW_START || '2026-04-23';
 const _defaultWindowStart = (() => {
   const minus60Mon = mondayOfISO(isoMinus60());
   const yearStart  = isoYearStart();
@@ -75,11 +69,6 @@ const OUT_PATH       = 'src/data.json';
 const inputIdx  = process.argv.indexOf('--input');
 const inputPath = inputIdx >= 0 ? process.argv[inputIdx + 1] : null;
 
-// --logos-only refreshes ONLY hubspot.logos in src/data.json (revenue repo →
-// HubSpot proxy), leaving GA4 / Amplitude / HubSpot meetings / Peec untouched.
-// Used by the scheduled "refresh logos" workflow so CI doesn't need every
-// source's API keys.
-const logosOnly = process.argv.includes('--logos-only');
 // --ga4-only re-reads the GA4 master feed (data/master-feed.xlsx) into
 // src/data.json's ga4 block and leaves every other source untouched.
 const ga4Only = process.argv.includes('--ga4-only');
@@ -424,56 +413,16 @@ async function ampSegmentation({ event, start, end, metric = 'uniques', interval
 async function fetchAmplitude() {
   if (!AMP_KEY || !AMP_SECRET) {
     log('Skipping Amplitude — AMPLITUDE_API_KEY / AMPLITUDE_SECRET not set.');
-    return { dailySignups: {}, referralSources: [], pulledAt: null };
+    return { referralSources: [], pulledAt: null };
   }
-  log('Fetching Amplitude (daily signups + referral_source breakdown)...');
+  log('Fetching Amplitude (referral_source breakdown + accepted invites)...');
 
-  // Email filter — excludes internal users. Mirrors the Amplitude charts:
-  // `email does not contain "mutinyhq" or "mutiny"` (+ "gomomentic", the Momentic
-  // test account, Nick Oct 20). "mutinyhq" is redundant
-  // with "mutiny" as a substring match, but listing both keeps our pull a
-  // literal mirror of the chart's filter config.
-  const emailFilter = { group_type: 'User', subprop_op: 'does not contain', subprop_key: 'email', subprop_type: 'event', subprop_value: ['mutinyhq', 'mutiny', 'gomomentic', ...SPAM_DOMAINS] };
+  // Dec 15 2026 (Nick): the old dashboard's Amplitude pulls (daily signups,
+  // Signups by Team roles / rolesAll, companySetupDaily, carried-forward dedup)
+  // were removed — the current dashboard never read them. Kept: the
+  // referral_source breakdown + accepted invites (fallback for the channel table).
 
-  // Behavioral cohort "Ever completed [Onboarding] Company Setup Complete"
-  // (org-creators). Used to filter the Signups-by-Team split to users who set
-  // up a company — i.e. exclude invited teammates (who fire User Setup Complete
-  // but never Company Setup Complete). Created in Amplitude (app 263360); id
-  // taken from the cohort URL /audiences/mutiny/cohort/<id>. If this cohort is
-  // ever deleted/renamed the roles pull will error and carry forward the prior
-  // block (see the try/catch below) — recreate it and update the id here.
-  const ORG_CREATOR_COHORT_ID = 'xjt01ben';
-  const ORG_CREATOR_SEGMENT = [{ prop: 'userdata_cohort', op: 'is', values: [ORG_CREATOR_COHORT_ID] }];
-
-  // 1) Daily SIGNUPS — COMPLETED signups. A "signup" = an [Onboarding] User
-  // Setup Complete EVENT (the step both onboarding paths — create-an-org and
-  // accept-an-invite — converge on, i.e. they actually made it into the app).
-  // Single event, metric=totals: raw EVENT COUNT, not unique users — a user
-  // who completes setup N times counts N. This is deliberate: it lets the
-  // Signups-by-Team split (same event grouped by user_work_role) sum EXACTLY
-  // to this KPI by construction, with no dedup/scaling reconciliation.
-  // NOTE: this event only began firing ~Feb 16, 2026; earlier dates are zero.
-  const eventSpec = {
-    event_type: '[Onboarding] User Setup Complete',
-    filters: [emailFilter],
-  };
-
-  // Covers the Signups KPI + weekly/monthly trend everywhere on the dashboard.
-  const daily = await ampSegmentation({ event: eventSpec, start: WINDOW_START, end: WINDOW_END, metric: 'totals' });
-
-  // Parse Amplitude response. Daily event totals live in data.series[0] aligned
-  // with data.xValues (dates).
-  const series = daily?.data?.series?.[0] ?? [];
-  const xValues = daily?.data?.xValues ?? [];
-  if (xValues.length === 0) {
-    throw new Error('Amplitude daily signups (User Setup Complete) returned no data — preserving last-known-good dailySignups.');
-  }
-  const dailySignups = {};
-  for (let i = 0; i < xValues.length; i++) {
-    dailySignups[ymdCompact(xValues[i])] = Number(series[i]) || 0;
-  }
-
-  // 2) Per-referral_source breakdown — same window + filter, plus the
+  // Per-referral_source breakdown — same window + filter, plus the
   // "referral_source is not (none)" filter, plus an event-level group_by.
   // The group_by descriptor for an event property lives INSIDE the event
   // spec (under `group_by`), not in the top-level `g` query param.
@@ -528,116 +477,6 @@ async function fetchAmplitude() {
     return { source: src, count, daily };
   }).filter((r) => r.count > 0);
 
-  // 3) Signups by Team — EVENT TOTALS of User Setup Complete grouped by the
-  // `user_work_role` EVENT property (stamped on the event at completion, so
-  // every completion carries it; genuine blanks are near-zero from Mar 2026 —
-  // Feb 2026 has ~117 'none' from before the property was instrumented).
-  // Pulled at DAILY granularity (interval=1, metric=totals) as a
-  // { 'YYYYMMDD': { <role>: count } } map. Because these are the SAME events
-  // counted by dailySignups (just grouped), Σ_role daily[d] === dailySignups[d]
-  // for every day. The JSX therefore sums this map over ANY window's dates to
-  // get the team split — including custom Reporting ranges — and the four team
-  // segments sum EXACTLY to the signup total with no scaling or dedup needed.
-  let rolesFresh = null;
-  try {
-    const roleEvent = {
-      event_type: '[Onboarding] User Setup Complete',
-      filters: [emailFilter],
-      group_by: [{ type: 'event', value: 'user_work_role' }],
-    };
-    const rd = await ampSegmentation({ event: roleEvent, start: WINDOW_START, end: WINDOW_END, interval: 1, metric: 'totals', segments: ORG_CREATOR_SEGMENT });
-    const labels = (rd?.data?.seriesLabels ?? []).map(extractLabel);
-    const groupSeries = rd?.data?.series ?? [];
-    const buckets = rd?.data?.xValues ?? [];
-    const rolesDaily = {};
-    buckets.forEach((day, j) => {
-      const m = {};
-      labels.forEach((lab, i) => {
-        const v = Number(groupSeries[i]?.[j]) || 0;
-        if (!v || lab === 'user_work_role') return;
-        m[lab === '(none)' ? 'none' : lab] = v;
-      });
-      if (Object.keys(m).length) rolesDaily[ymdCompact(day)] = m;
-    });
-    rolesFresh = {
-      basis: 'orgcreator_completer_work_role_event_prop_totals',
-      cohortId: ORG_CREATOR_COHORT_ID,
-      note: 'user_work_role event property on [Onboarding] User Setup Complete (EVENT TOTALS per role per day, internal emails excluded), FILTERED to the "Ever completed [Onboarding] Company Setup Complete" cohort (org-creators only — excludes invited teammates). \'none\' → the No role segment. Because of the cohort filter these totals are a SUBSET of dailySignups, so the Team split intentionally does NOT tie to the User Signups KPI (which still includes invited users).',
-      daily: rolesDaily,
-      regeneratedAt: new Date().toISOString(),
-      regeneratedVia: 'pull-data.mjs (REST segmentation, daily event totals, event-property group_by user_work_role, cohort-filtered to org-creators via s=userdata_cohort)',
-    };
-    log(`  Amplitude: regenerated amplitude.roles.daily (${Object.keys(rolesDaily).length} days) from user_work_role event totals, filtered to org-creators (cohort ${ORG_CREATOR_COHORT_ID}).`);
-  } catch (err) {
-    log(`  Amplitude: roles regeneration failed (${err.message}) — will carry forward the previous roles block.`);
-  }
-
-  // 3b) Signups by Team — ALL USERS (no org-creator cohort). Same event +
-  // user_work_role group_by as (3) but WITHOUT the ORG_CREATOR_SEGMENT, so
-  // Σ_role daily[d] === dailySignups[d] for every day. Powers the by-role
-  // breakdown shown inside the User Signups KPI card (which counts everyone,
-  // invited teammates included). Kept separate from `roles` so the standalone
-  // "Org Creator Signups by Team" chart can stay cohort-filtered.
-  let rolesAllFresh = null;
-  try {
-    const roleEventAll = {
-      event_type: '[Onboarding] User Setup Complete',
-      filters: [emailFilter],
-      group_by: [{ type: 'event', value: 'user_work_role' }],
-    };
-    const rda = await ampSegmentation({ event: roleEventAll, start: WINDOW_START, end: WINDOW_END, interval: 1, metric: 'totals' });
-    const labelsAll = (rda?.data?.seriesLabels ?? []).map(extractLabel);
-    const groupSeriesAll = rda?.data?.series ?? [];
-    const bucketsAll = rda?.data?.xValues ?? [];
-    const rolesAllDaily = {};
-    bucketsAll.forEach((day, j) => {
-      const m = {};
-      labelsAll.forEach((lab, i) => {
-        const v = Number(groupSeriesAll[i]?.[j]) || 0;
-        if (!v || lab === 'user_work_role') return;
-        m[lab === '(none)' ? 'none' : lab] = v;
-      });
-      if (Object.keys(m).length) rolesAllDaily[ymdCompact(day)] = m;
-    });
-    rolesAllFresh = {
-      basis: 'all_users_work_role_event_prop_totals',
-      note: 'user_work_role event property on [Onboarding] User Setup Complete (EVENT TOTALS per role per day, internal emails excluded), ALL users — NO org-creator cohort filter. Σ_role daily[d] === dailySignups[d], so the KPI-card by-role breakdown ties to the User Signups KPI. \'none\' → the No role segment.',
-      daily: rolesAllDaily,
-      regeneratedAt: new Date().toISOString(),
-      regeneratedVia: 'pull-data.mjs (REST segmentation, daily event totals, event-property group_by user_work_role, no cohort filter)',
-    };
-    log(`  Amplitude: regenerated amplitude.rolesAll.daily (${Object.keys(rolesAllDaily).length} days) from user_work_role event totals, all users (no cohort).`);
-  } catch (err) {
-    log(`  Amplitude: rolesAll regeneration failed (${err.message}) — will carry forward the previous rolesAll block.`);
-  }
-
-  // ---- Previous-method daily signups (amplitude.companySetupDaily) -------
-  // Daily UNIQUE [Onboarding] Company Setup Complete (the pre-USC signup
-  // definition — org-creators only, internal excluded). Unlike the dedup block,
-  // this is plain daily uniques (interval=1), which the Dashboard REST API CAN
-  // express — so regenerate it every pull instead of carrying it forward stale.
-  // Merged over the prior block below so history before WINDOW_START survives.
-  let companySetupDailyFresh = null;
-  try {
-    const csEvent = {
-      event_type: '[Onboarding] Company Setup Complete',
-      filters: [{ subprop_op: 'does not contain', subprop_key: 'email', subprop_type: 'event', subprop_value: ['mutinyhq', 'mutiny', 'gomomentic', ...SPAM_DOMAINS] }],
-    };
-    const cs = await ampSegmentation({ event: csEvent, start: WINDOW_START, end: WINDOW_END, interval: 1, metric: 'uniques' });
-    const csSeries = cs?.data?.series?.[0] ?? [];
-    const csX = cs?.data?.xValues ?? [];
-    if (csX.length) {
-      companySetupDailyFresh = {};
-      for (let i = 0; i < csX.length; i++) {
-        companySetupDailyFresh[ymdCompact(csX[i])] = Number(csSeries[i]) || 0;
-      }
-      log(`  Amplitude: regenerated amplitude.companySetupDaily (${csX.length} days) from Company Setup Complete daily uniques.`);
-    }
-  } catch (err) {
-    log(`  Amplitude: companySetupDaily regeneration failed (${err.message}) — will carry forward the previous series.`);
-  }
-  const COMPANY_SETUP_DAILY_NOTE = 'Daily unique [Onboarding] Company Setup Complete (PREVIOUS signup definition, org-creators only; internal excluded). Sum-of-daily per period. Regenerated each pull via REST segmentation (daily uniques, interval=1); history before the pull window is carried forward.';
-
   // ---- Accepted invites (amplitude.inviteAcceptedDaily) ------------------
   // Daily unique "User Invitation Completed" — people who joined by accepting
   // an invite. Used by the ?beta "Sign ups and conversion by channel" table to
@@ -667,511 +506,24 @@ async function fetchAmplitude() {
     if (prev || fresh) inviteAcceptedDaily = { ...(prev || {}), ...(fresh || {}) };
   }
 
-  // ---- Deduplicated totals (amplitude.dedup) ----------------------------
-  // The deduped headline KPI, per-bar totals, and cumulative-signups line read
-  // from `amplitude.dedup` (true unique-user counts of the 4-event union at
-  // period + window granularity, plus a cumulative-unique daily series).
-  // These canNOT be reproduced through the Dashboard REST API: deduped uniques
-  // over an arbitrary multi-day range (a calendar month, the 30/60-day KPI
-  // windows, the running cumulative line) require single-bucket / cumulative
-  // unique queries that REST's fixed 1 / 7 / 30-day intervals can't express.
-  // They are generated out-of-band via the Amplitude analytics query API
-  // (eventsSegmentation, metric=uniques, isCumulative, on the inline 4-event
-  // custom event — see HANDOFF.md "Deduped signups"). We carry forward
-  // whatever dedup block already exists in src/data.json so a routine pull
-  // doesn't wipe it.
-  // NOTE: the period keys are date-anchored ("<firstDate>_<lastDate>"). Once
-  // the window rolls to a new day, the dashboard falls back to summed-daily
-  // for any bar/window whose range no longer matches — regenerate dedup to
-  // restore the deduplicated view.
-  let dedup;
-  let roles;
-  let rolesAll;
-  let companySetupDaily;
-  let companySetupDailyNote;
-  try {
-    if (existsSync(OUT_PATH)) {
-      const prevData = JSON.parse(readFileSync(OUT_PATH, 'utf8'));
-      if (prevData.amplitude?.dedup) {
-        dedup = { ...prevData.amplitude.dedup, _staleFromPrevRun: true };
-        log('  Amplitude: carried forward existing amplitude.dedup (regenerate via the query API for fresh dedup).');
-      }
-      // ---- Signups by Team (amplitude.roles) ------------------------------
-      // Periods + mtd window regenerate above via REST (user_work_role is an
-      // event property). Merge in the previous block's period history (keys
-      // outside the re-pulled range) and its last30/fourweeks/ytd windows,
-      // which need out-of-band single-bucket queries (Amplitude query API).
-      // If the REST regeneration failed, carry the whole prior block forward
-      // so a routine pull never wipes it (dropping roles makes every signup
-      // fall into "No role").
-      {
-        const prevRoles = prevData.amplitude?.roles;
-        if (rolesFresh) {
-          const carriedWindows = {};
-          for (const w of ['last30', 'fourweeks', 'ytd']) {
-            if (prevRoles?.windows?.[w]) carriedWindows[w] = prevRoles.windows[w];
-          }
-          roles = {
-            ...rolesFresh,
-            periods: { ...(prevRoles?.periods || {}), ...rolesFresh.periods },
-            windows: { ...carriedWindows, ...rolesFresh.windows },
-            ...(Object.keys(carriedWindows).length
-              ? { windowsCarriedForward: Object.keys(carriedWindows) }
-              : {}),
-          };
-          if (Object.keys(carriedWindows).length) {
-            log(`  Amplitude: roles windows carried forward (${Object.keys(carriedWindows).join(', ')}) — refresh via the query API when the window rolls.`);
-          }
-        } else if (prevRoles) {
-          roles = { ...prevRoles, _staleFromPrevRun: true };
-          log('  Amplitude: carried forward existing amplitude.roles (REST regeneration failed).');
-        }
-      }
-      // ---- Signups by Team, ALL USERS (amplitude.rolesAll) ----------------
-      // Merge fresh daily role totals OVER the prior block's daily map so the
-      // re-pulled window refreshes while older history (before WINDOW_START)
-      // is preserved. Carry forward whole block if the fresh pull failed.
-      {
-        const prevRolesAll = prevData.amplitude?.rolesAll;
-        if (rolesAllFresh) {
-          rolesAll = {
-            ...rolesAllFresh,
-            daily: { ...(prevRolesAll?.daily || {}), ...rolesAllFresh.daily },
-          };
-        } else if (prevRolesAll) {
-          rolesAll = { ...prevRolesAll, _staleFromPrevRun: true };
-          log('  Amplitude: carried forward existing amplitude.rolesAll (REST regeneration failed).');
-        }
-      }
-      // ---- Previous-method daily signups (amplitude.companySetupDaily) -----
-      // Daily unique Company Setup Complete — the pre-USC signup definition,
-      // used by the "Company signups by Channel (previous method)" chart.
-      // Regenerated fresh above via REST; merge it OVER the prior series so the
-      // pull window is refreshed while older history (before WINDOW_START) is
-      // preserved. Falls back to carry-forward if the fresh pull failed.
-      if (prevData.amplitude?.companySetupDaily || companySetupDailyFresh) {
-        companySetupDaily = { ...(prevData.amplitude?.companySetupDaily || {}), ...(companySetupDailyFresh || {}) };
-        companySetupDailyNote = companySetupDailyFresh
-          ? COMPANY_SETUP_DAILY_NOTE
-          : (prevData.amplitude?.companySetupDailyNote || COMPANY_SETUP_DAILY_NOTE);
-        log(companySetupDailyFresh
-          ? `  Amplitude: merged fresh companySetupDaily over prior history (${Object.keys(companySetupDaily).length} total days).`
-          : '  Amplitude: carried forward existing amplitude.companySetupDaily (fresh regeneration unavailable).');
-      }
-    }
-  } catch { /* no prior dedup/roles/companySetupDaily to preserve */ }
-  if (!roles && rolesFresh) roles = rolesFresh; // fresh pull, no prior data.json
-  if (!rolesAll && rolesAllFresh) rolesAll = rolesAllFresh; // fresh pull, no prior data.json
-  if (!companySetupDaily && companySetupDailyFresh) { // fresh pull, no prior data.json
-    companySetupDaily = companySetupDailyFresh;
-    companySetupDailyNote = COMPANY_SETUP_DAILY_NOTE;
-  }
-
-  log(`  Amplitude ok: ${Object.values(dailySignups).reduce((a,b)=>a+b,0)} daily-signups across ${Object.keys(dailySignups).length} days, ${referralSources.length} unique referral_source values.`);
-  return { dailySignups, referralSources, ...(dedup ? { dedup } : {}), ...(roles ? { roles } : {}), ...(rolesAll ? { rolesAll } : {}), ...(companySetupDaily ? { companySetupDaily, companySetupDailyNote } : {}), ...(inviteAcceptedDaily ? { inviteAcceptedDaily } : {}), pulledAt: new Date().toISOString() };
+  log(`  Amplitude ok: ${referralSources.length} unique referral_source values.`);
+  return { referralSources, ...(inviteAcceptedDaily ? { inviteAcceptedDaily } : {}), pulledAt: new Date().toISOString() };
 }
 
 // ===========================================================================
-// HubSpot — Active-logos series (powers the "Cumulative active logos" chart).
-//
-// OFF by default. The methodologically-correct series is baked into
-// src/data.json (built once from the HubSpot revenue connector) and preserved
-// across refreshes. Computing it LIVE here needs `crm.objects.companies.read`
-// + `crm.objects.deals.read` scopes on the private-app token AND enterprise
-// closedate anchoring via each company's associated closed-won deals. Once the
-// token has those scopes and you've validated the output against the revenue
-// dashboard's `total_active_logos`, set PULL_LOGOS=1 to enable.
-//
-// Segmentation reconciles to the revenue dashboard's `total_active_logos`
-// (currently 116 = 107 PLG + 9 Enterprise):
-//   • PLG paying = HubSpot proxy for the canonical Stripe MRR>0 count —
-//       mutiny_app_plan in (business, free) AND monthly_payment_amount > 0 AND
-//       active_mutiny_account=true AND seats_purchased set AND domain != niche.com,
-//       anchored by subscription_start_date. (This dashboard has no Stripe
-//       connector; the proxy currently equals the canonical 107 exactly.)
-//   • Enterprise = HubSpot List 5010 "Current Enterprise Customers" —
-//       active_mutiny_account=true AND mutiny_app_plan=enterprise AND
-//       monthly_payment set AND start_date > 2026-02-01 AND domain != niche.com,
-//       anchored by the most-recent closed-won deal closedate.
-// Disjoint populations (enterprise excluded from PLG via the plan filter), so
-// no double counting. Grid = Sunday-ending weeks from the week-ending on/before
-// STRIPE_HISTORY_START through now (final partial week instant = now). Each
-// week = count of logos whose anchor <= that instant. Last point = total.
+// HubSpot — Stage 0/1 enterprise deals (the Enterprise meetings card).
+// Dec 15 2026 (Nick): the old dashboard's HubSpot pulls — Talk to Sales contacts
+// (hubspot.meetings) and the active-logos series (hubspot.logos: revenue repo /
+// HubSpot proxy, .github/workflows/refresh-logos.yml) — were removed; nothing read them.
 // ===========================================================================
-const STRIPE_HISTORY_START = process.env.STRIPE_HISTORY_START || '2026-03-26';
-// week-ending Sunday on or before an ISO date (UTC)
-function logosSundayOnOrBefore(iso) {
-  const d = new Date(iso.slice(0, 10) + 'T00:00:00Z');
-  d.setUTCDate(d.getUTCDate() - d.getUTCDay()); // 0=Sun
-  return d.toISOString().slice(0, 10);
-}
-function logosAddDaysISO(iso, n) {
-  const d = new Date(iso + 'T00:00:00Z');
-  d.setUTCDate(d.getUTCDate() + n);
-  return d.toISOString().slice(0, 10);
-}
-async function hsCompanySearchAll(filterGroups, properties) {
-  const out = [];
-  let after;
-  do {
-    const body = { filterGroups, properties, limit: 100 };
-    if (after) body.after = after;
-    const res = await fetch('https://api.hubapi.com/crm/v3/objects/companies/search', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${HUBSPOT_TOKEN}` },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) {
-      const t = await res.text();
-      throw new Error(`HubSpot companies search HTTP ${res.status}: ${t.slice(0, 200)}`);
-    }
-    const j = await res.json();
-    out.push(...(j.results || []));
-    after = j.paging?.next?.after;
-  } while (after);
-  return out;
-}
-async function hsMostRecentClosedWon(companyId) {
-  const r = await fetch(`https://api.hubapi.com/crm/v4/objects/companies/${companyId}/associations/deals`, {
-    headers: { 'Authorization': `Bearer ${HUBSPOT_TOKEN}` },
-  });
-  if (!r.ok) return null;
-  const ids = ((await r.json()).results || []).map((x) => x.toObjectId).filter(Boolean);
-  if (!ids.length) return null;
-  const br = await fetch('https://api.hubapi.com/crm/v3/objects/deals/batch/read', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${HUBSPOT_TOKEN}` },
-    body: JSON.stringify({ properties: ['closedate', 'hs_is_closed_won'], inputs: ids.map((id) => ({ id })) }),
-  });
-  if (!br.ok) return null;
-  let max = null;
-  for (const d of ((await br.json()).results || [])) {
-    const p = d.properties || {};
-    if (p.hs_is_closed_won === 'true' && p.closedate && (!max || p.closedate > max)) max = p.closedate;
-  }
-  return max;
-}
-// ---------------------------------------------------------------------------
-// PREFERRED SOURCE — single source of truth. When LOGOS_SOURCE=revenue-repo,
-// read the already-computed logos series straight from the private revenue
-// dashboard repo (it commits dashboard_data.json on each refresh) via the
-// GitHub Contents API. This guarantees the growth dashboard shows the exact
-// same Total active logos the revenue dashboard does, with zero duplicated
-// Stripe/HubSpot logic. Falls through to the HubSpot proxy (fetchHubspotLogos)
-// and then to the baked/prior series if the token is absent or the fetch fails.
-//
-// Required env (set as CI secrets / .env.local):
-//   LOGOS_SOURCE=revenue-repo         ← opt in
-//   REVENUE_REPO_TOKEN=<fine-grained PAT, read-only Contents on the repo>
-// Optional overrides (defaults shown):
-//   REVENUE_REPO=MutinyGTM/hubspot-revenue-dashboard
-//   REVENUE_LOGOS_PATH=dashboard_data.json
-//   REVENUE_REPO_REF=main
-// ---------------------------------------------------------------------------
-async function fetchLogosFromRevenueRepo() {
-  if (process.env.LOGOS_SOURCE !== 'revenue-repo') return null;
-
-  const repo = process.env.REVENUE_REPO || 'MutinyGTM/revenue-dashboard-official';
-  const path = process.env.REVENUE_LOGOS_PATH || 'stripe_data.json';
-  const ref  = process.env.REVENUE_REPO_REF || 'main';
-
-  // Local-test escape hatch: point REVENUE_LOGOS_FIXTURE at a downloaded copy
-  // of stripe_data.json to exercise this path with no token / no network.
-  const fixture = process.env.REVENUE_LOGOS_FIXTURE;
-  let d;
-  if (fixture) {
-    log(`Reading revenue logos from local fixture ${fixture}...`);
-    d = JSON.parse(readFileSync(fixture, 'utf8'));
-  } else {
-    const token = process.env.REVENUE_REPO_TOKEN;
-    if (!token) {
-      err('  LOGOS_SOURCE=revenue-repo but REVENUE_REPO_TOKEN is not set — falling back.');
-      return null;
-    }
-    log(`Fetching logos from revenue repo ${repo}/${path}@${ref}...`);
-
-    const res = await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=${ref}`, {
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Accept': 'application/vnd.github.raw+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-        'User-Agent': 'mutiny-growth-dashboard-pull',
-      },
-    });
-    if (!res.ok) {
-      const t = await res.text();
-      throw new Error(`GitHub contents HTTP ${res.status}: ${t.slice(0, 200)}`);
-    }
-    d = JSON.parse(await res.text());
-  }
-
-  // Expected shape (revenue dashboard): totals.series.{labels,logos,partial}
-  // parallel arrays, with totals.kpis.total_active_logos as the headline.
-  const s = d?.totals?.series;
-  const labels = s?.labels;
-  let logosArr = s?.logos;
-  if (!Array.isArray(logosArr) || !logosArr.length) {
-    // stripe_data.json predates the persisted `logos` field — recompute it the
-    // same way the revenue dashboard's own template fallback does:
-    //   logos[i] = series.weekly[i].paying_logos + enterprise.series.logos[i]
-    const plgWk = d?.series?.weekly;
-    const entLogos = d?.enterprise?.series?.logos;
-    if (Array.isArray(labels) && Array.isArray(plgWk)) {
-      logosArr = labels.map((_, i) => ((plgWk[i]?.paying_logos) || 0) + ((entLogos && entLogos[i]) || 0));
-      log('  revenue series has no totals.series.logos — recomputed from PLG paying_logos + enterprise logos.');
-    }
-  }
-  if (!Array.isArray(labels) || !Array.isArray(logosArr) || !logosArr.length) {
-    throw new Error('revenue stripe_data.json has no totals.series.logos and no recomputable PLG/enterprise series — check REVENUE_LOGOS_PATH / shape.');
-  }
-  const partialArr = Array.isArray(s.partial) ? s.partial : [];
-  const weekly = labels.map((l, i) => ({
-    week_ending: String(l),
-    count: Number(logosArr[i]) || 0,
-    partial: !!partialArr[i],
-  }));
-  const lastCount = weekly[weekly.length - 1].count;
-  const kpiTotal = Number(d?.totals?.kpis?.total_active_logos);
-
-  // Reconciliation guard (revenue-side spec, verify #1): the series MUST end at
-  // the headline KPI. A mismatch means the revenue export is malformed or our
-  // parse drifted from its shape — fail loudly (non-zero exit) so CI goes red
-  // and we never patch data.json / deploy a wrong number.
-  if (Number.isFinite(kpiTotal) && lastCount !== kpiTotal) {
-    err(`  RECONCILIATION FAILED: logos series ends at ${lastCount} but totals.kpis.total_active_logos=${kpiTotal}. Aborting — data.json left untouched.`);
-    process.exit(1);
-  }
-  log(`  Revenue-repo logos ok: total=${lastCount}, weeks=${weekly.length} (reconciles to KPI ${Number.isFinite(kpiTotal) ? kpiTotal : 'n/a'}).`);
-  return { total: lastCount, source: 'revenue-repo', repo, path, pulledAt: new Date().toISOString(), weekly };
-}
-
-async function fetchHubspotLogos() {
-  if (process.env.PULL_LOGOS !== '1') {
-    log('Skipping live logos pull (set PULL_LOGOS=1 to enable) — preserving baked active-logos series.');
-    return null;
-  }
-  log('Fetching HubSpot active logos (PLG proxy + Enterprise List 5010)...');
-  // PLG paying (Stripe-proxy). Anchor by subscription_start_date.
-  const plg = await hsCompanySearchAll(
-    [{ filters: [
-      { propertyName: 'monthly_payment_amount', operator: 'GT', value: '0' },
-      { propertyName: 'active_mutiny_account', operator: 'EQ', value: 'true' },
-      { propertyName: 'mutiny_app_plan', operator: 'IN', values: ['business', 'free'] },
-      { propertyName: 'seats_purchased', operator: 'HAS_PROPERTY' },
-      { propertyName: 'domain', operator: 'NEQ', value: 'niche.com' },
-    ] }],
-    ['subscription_start_date'],
-  );
-  // Enterprise = List 5010 definition. Anchor by most-recent closed-won closedate
-  // (fallback to start_date when a company has no closed-won deal).
-  const ent = await hsCompanySearchAll(
-    [{ filters: [
-      { propertyName: 'mutiny_app_plan', operator: 'EQ', value: 'enterprise' },
-      { propertyName: 'active_mutiny_account', operator: 'EQ', value: 'true' },
-      { propertyName: 'monthly_payment', operator: 'HAS_PROPERTY' },
-      { propertyName: 'start_date', operator: 'GT', value: '2026-02-01' },
-      { propertyName: 'domain', operator: 'NEQ', value: 'niche.com' },
-    ] }],
-    ['name', 'start_date'],
-  );
-
-  const plgAnchors = [];
-  for (const c of plg) {
-    const s = c.properties?.subscription_start_date;
-    if (s) plgAnchors.push(s.slice(0, 10));
-  }
-  const entAnchors = [];
-  for (const c of ent) {
-    const cd = await hsMostRecentClosedWon(c.id);
-    entAnchors.push((cd || c.properties?.start_date || '').slice(0, 10));
-  }
-  const plgCount = plgAnchors.length;
-  const entCount = entAnchors.filter(Boolean).length;
-  if (!plgCount && !entCount) return null;
-
-  // Sunday-ending grid from week-ending on/before STRIPE_HISTORY_START → now.
-  const asOf = new Date().toISOString().slice(0, 10);
-  const firstSun = logosSundayOnOrBefore(STRIPE_HISTORY_START);
-  const lastFullSun = logosSundayOnOrBefore(asOf);
-  const countAtOrBefore = (arr, t) => arr.filter((a) => a && a <= t).length;
-  const weekly = [];
-  for (let s = firstSun; s <= lastFullSun; s = logosAddDaysISO(s, 7)) {
-    const p = countAtOrBefore(plgAnchors, s);
-    const e = countAtOrBefore(entAnchors, s);
-    weekly.push({ week_ending: s, count: p + e, plg_logos: p, enterprise_logos: e, partial: false });
-  }
-  if (asOf > lastFullSun) {
-    const p = countAtOrBefore(plgAnchors, asOf);
-    const e = countAtOrBefore(entAnchors, asOf);
-    weekly.push({ week_ending: asOf, count: p + e, plg_logos: p, enterprise_logos: e, partial: true });
-  }
-  const total = weekly[weekly.length - 1]?.count ?? 0;
-  log(`  HubSpot logos ok: PLG=${plgCount}, Enterprise=${entCount}, total=${total}, weeks=${weekly.length}.`);
-  return {
-    total, plg: plgCount, enterprise: entCount,
-    method: 'live HubSpot pull (PLG proxy + List 5010 enterprise, closedate-anchored)',
-    pulledAt: new Date().toISOString(), weekly,
-  };
-}
-
-// ===========================================================================
-// HubSpot — Talk to Sales form submissions, contact-property based
-// Docs: https://developers.hubspot.com/docs/api/crm/contacts
-// ===========================================================================
-// Enum (dropdown) properties come back from the contacts search API as the
-// option's internal *value* — an opaque id like "nDKu_akAOhH4sUK9Oyjei", not
-// its human label ("201-1,000"). Fetch the property definition and build a
-// value→label map so we store readable labels in data.json. Returns {} on any
-// failure so a label lookup never sinks the meetings pull (callers fall back to
-// the raw value).
-async function fetchEnumLabelMap(propertyName) {
-  try {
-    const r = await fetch(
-      `https://api.hubapi.com/crm/v3/properties/contacts/${propertyName}`,
-      { headers: { 'Authorization': `Bearer ${HUBSPOT_TOKEN}` } },
-    );
-    if (!r.ok) {
-      err(`  HubSpot property ${propertyName} HTTP ${r.status} — keeping raw values.`);
-      return {};
-    }
-    const def = await r.json();
-    const map = {};
-    for (const o of (def.options || [])) map[o.value] = o.label;
-    return map;
-  } catch (e) {
-    err(`  HubSpot property ${propertyName} fetch failed (${e.message}) — keeping raw values.`);
-    return {};
-  }
-}
-
 async function fetchHubspot() {
   if (!HUBSPOT_TOKEN) {
     log('Skipping HubSpot — HUBSPOT_PRIVATE_APP_TOKEN not set.');
-    return { meetings: [], pulledAt: null };
+    return { enterpriseDeals: null, pulledAt: null };
   }
-  log('Fetching HubSpot (Talk to Sales contacts)...');
-
-  const body = {
-    filterGroups: [
-      { filters: [
-        { propertyName: 'how_did_you_discover_mutiny',     operator: 'HAS_PROPERTY' },
-        { propertyName: 'recent_conversion_event_name',    operator: 'CONTAINS_TOKEN', value: 'Talk to Sales' },
-      ]},
-      { filters: [
-        { propertyName: 'how_did_you_discover_mutiny',     operator: 'HAS_PROPERTY' },
-        { propertyName: 'first_conversion_event_name',     operator: 'CONTAINS_TOKEN', value: 'Talk to Sales' },
-      ]},
-    ],
-    properties: [
-      'email', 'company',
-      'how_did_you_discover_mutiny',
-      // Extra Talk-to-Sales form fields surfaced in the Sales Meetings chart
-      // tooltip (jobtitle + company size) and stored for future breakdowns
-      // (who-will-use-Mutiny).
-      'jobtitle',
-      'form_response__company_size',
-      'form_response__who_will_use_mutiny',
-      'first_conversion_event_name', 'first_conversion_date',
-      'recent_conversion_event_name', 'recent_conversion_date',
-      'createdate',
-    ],
-    limit: 100,
-  };
-
-  // Page through every match (Oct 20): a single request stopped at 100
-  // contacts, which silently dropped submissions once the list grew.
-  const contacts = [];
-  let after;
-  do {
-    const res = await fetch('https://api.hubapi.com/crm/v3/objects/contacts/search', {
-      method: 'POST',
-      headers: {
-        'Content-Type':  'application/json',
-        'Authorization': `Bearer ${HUBSPOT_TOKEN}`,
-      },
-      body: JSON.stringify(after ? { ...body, after } : body),
-    });
-    if (!res.ok) {
-      const t = await res.text();
-      throw new Error(`HubSpot HTTP ${res.status}: ${t.slice(0, 200)}`);
-    }
-    const raw = await res.json();
-    contacts.push(...(raw.results || []));
-    after = raw.paging?.next?.after;
-  } while (after);
-
-  // The two form-response dropdowns store opaque option ids; resolve them to
-  // labels ("201-1,000", "Marketing only"). Fetched once per pull, in parallel.
-  const [companySizeLabels, whoWillUseLabels] = await Promise.all([
-    fetchEnumLabelMap('form_response__company_size'),
-    fetchEnumLabelMap('form_response__who_will_use_mutiny'),
-  ]);
-  const labelFor = (map, v) => (v ? (map[v] || v) : '');
-
-  // Apply filtering: test exclusions, submission-date rule, window check.
-  const startCompact = ymdCompact(WINDOW_START);
-  const endCompact   = ymdCompact(WINDOW_END);
-  const isoToCompact = (iso) => (iso || '').slice(0, 10).replaceAll('-', '');
-
-  const TEST_EMAIL_RX = new RegExp(`mutiny|kedwardsfake|gomomentic|${SPAM_DOMAINS.map((d) => d.replace(/\./g, '\\.')).join('|')}`, 'i'); // + Momentic test account (Nick, Oct 20)
-
-  const meetings = [];
-  for (const c of contacts) {
-    const p = c.properties || {};
-    if (TEST_EMAIL_RX.test(p.email || '')) continue;
-
-    // Submission-date rule (corrected — see CONTEXT.md):
-    //   recent contains "Talk to Sales" → use recent_conversion_date
-    //   else                            → use first_conversion_date
-    const recentIsTtS = String(p.recent_conversion_event_name || '').includes('Talk to Sales');
-    const isoDate = recentIsTtS ? p.recent_conversion_date : p.first_conversion_date;
-    if (!isoDate) continue;
-    const compact = isoToCompact(isoDate);
-    if (compact < startCompact || compact > endCompact) continue;
-
-    meetings.push({
-      date:           compact,
-      email:          p.email || '',
-      company:        p.company || '',
-      referralSource: p.how_did_you_discover_mutiny || '',
-      jobTitle:       p.jobtitle || '',
-      companySize:    labelFor(companySizeLabels, p.form_response__company_size),
-      whoWillUse:     labelFor(whoWillUseLabels,  p.form_response__who_will_use_mutiny),
-    });
-  }
-  log(`  HubSpot ok: ${contacts.length} raw contacts → ${meetings.length} valid meetings in window.`);
-
-  // Active-logos series. Preference order:
-  //   1. revenue repo (single source of truth)  — LOGOS_SOURCE=revenue-repo
-  //   2. HubSpot proxy                           — PULL_LOGOS=1
-  //   3. baked/prior series                      — carried forward by orchestrator
-  // A failure in any of these must not sink the meetings pull.
-  let logos = null;
-  try {
-    logos = await fetchLogosFromRevenueRepo();
-  } catch (e) {
-    err(`  Revenue-repo logos fetch failed (trying proxy): ${e.message}`);
-  }
-  if (!logos) {
-    try {
-      logos = await fetchHubspotLogos();
-    } catch (e) {
-      err(`  HubSpot logos pull failed (keeping prior series): ${e.message}`);
-      logos = null;
-    }
-  }
-
-  // Enterprise meetings (Nick, Oct 20): New Business deals that entered Stage 0
-  // (Interest) or Stage 1 (Discovery) — replaces Talk-to-Sales form fills on
-  // the ?beta dashboard. Own try/catch so it can't sink the meetings pull.
-  let enterpriseDeals = null;
-  try {
-    enterpriseDeals = await fetchEnterpriseDeals();
-  } catch (e) {
-    err(`  HubSpot enterprise deals (Stage 0/1) pull failed: ${e.message}`);
-  }
-
-  return { meetings, enterpriseDeals, logos, pulledAt: new Date().toISOString() };
+  log('Fetching HubSpot (Stage 0/1 enterprise deals)...');
+  const enterpriseDeals = await fetchEnterpriseDeals();
+  return { enterpriseDeals, pulledAt: new Date().toISOString() };
 }
 
 // New Business pipeline (b51ce325…) deals that entered Stage 0 "0 - Interest"
@@ -1239,67 +591,13 @@ async function fetchEnterpriseDeals() {
 }
 
 // ===========================================================================
-// Peec AI — manual JSON ingest from data/peec.json. Peec's REST API surface
-// isn't designed for headless use (every guess at the public endpoint returns
-// 404, and the only authenticated path is via the in-app session). Mirror
-// of the GA4 pattern: refresh data/peec.json periodically via the Peec MCP
-// (or hand-build it from the Peec UI), then `npm run pull-data` ingests it.
-//
-// Shape that data/peec.json must produce — same as the live fetcher returned:
-//   { pulledAt, windowStart, windowEnd, visibility, mentionCount, avgPosition,
-//     competitorRank, competitorTotal, topCompetitor, topics: [...], daily: [...],
-//     sources?: { topDomains: [...], daily: [...] } }  ← optional, feeds the
-//   Source Retrievals chart in the AEO Visibility section.
-// ===========================================================================
-const PEEC_JSON_PATH = process.env.PEEC_JSON_PATH || 'data/peec.json';
-
-async function fetchPeec() {
-  if (!existsSync(PEEC_JSON_PATH)) {
-    log(`Skipping Peec — ${PEEC_JSON_PATH} not found. Refresh it via the Peec MCP.`);
-    return { error: 'no peec snapshot', pulledAt: null };
-  }
-  log(`Reading Peec snapshot from ${PEEC_JSON_PATH}...`);
-  const raw = JSON.parse(readFileSync(PEEC_JSON_PATH, 'utf8'));
-  const sourceDomCount = raw.sources?.topDomains?.length || 0;
-  log(`  Peec ok (snapshot): visibility=${raw.visibility}, rank=${raw.competitorRank}/${raw.competitorTotal}, topics=${(raw.topics || []).length}, daily=${(raw.daily || []).length} days, sources=${sourceDomCount} domains, pulledAt=${raw.pulledAt}.`);
-  return raw;
-}
-
-
-// ===========================================================================
 // Orchestrate
 // ===========================================================================
 let payload;
 const betaFailures = [];
-if (logosOnly) {
-  // Logos-only refresh: patch src/data.json's hubspot.logos in place.
-  if (!existsSync(OUT_PATH)) {
-    err(`--logos-only needs an existing ${OUT_PATH} to patch. Run a full pull-data first.`);
-    process.exit(1);
-  }
-  const data = JSON.parse(readFileSync(OUT_PATH, 'utf8'));
-  let logos = null;
-  try {
-    logos = await fetchLogosFromRevenueRepo();
-  } catch (e) {
-    err(`  Revenue-repo logos fetch failed (trying proxy): ${e.message}`);
-  }
-  if (!logos) {
-    try { logos = await fetchHubspotLogos(); }
-    catch (e) { err(`  HubSpot logos pull failed: ${e.message}`); }
-  }
-  if (!logos) {
-    err('  No fresh logos series produced — leaving existing series untouched.');
-    process.exit(0);
-  }
-  data.hubspot = data.hubspot || {};
-  data.hubspot.logos = logos;
-  writeFileSync(OUT_PATH, JSON.stringify(data, null, 2));
-  log(`Patched ${OUT_PATH} hubspot.logos — source=${logos.source || logos.method}, total=${logos.total}, weeks=${logos.weekly.length}.`);
-  process.exit(0);
-} else if (ga4Only) {
+if (ga4Only) {
   // GA4-only refresh: re-read data/master-feed.xlsx and patch src/data.json's
-  // ga4 block in place (no Amplitude / HubSpot / Peec calls, window not rolled).
+  // ga4 block in place (no Amplitude / HubSpot calls, window not rolled).
   if (!existsSync(OUT_PATH)) {
     err(`--ga4-only needs an existing ${OUT_PATH} to patch. Run a full pull-data first.`);
     process.exit(1);
@@ -1336,8 +634,6 @@ if (logosOnly) {
       // Nov 22 2026 (Nick): flag unusual activity (multi-org, domain bursts, disposable
       // emails, spikes) → reports/unusual-activity.md. Read-only; Claude summarizes it at each refresh.
       ['Unusual activity check', 'scripts/flag-unusual-activity.mjs'],
-      // Oct 23 2026: PostHog-sourced signup rows from Oct 21 for the ?posthog view (src/beta-signups-ph.json).
-      ['PostHog signups (?posthog view)', 'scripts/build-posthog-signups.mjs'],
       // Oct 16 2026: Framer website visitors (every CSV in data/framer/ → src/framer.json).
       ['Framer website visitors (CSVs in data/framer/)', 'scripts/ingest-framer.mjs'],
     ];
@@ -1351,22 +647,20 @@ if (logosOnly) {
     }
   }
 
-  // Run all four in parallel. If any single source fails, surface the error
+  // Run all three in parallel (Peec copy dropped Dec 15 2026 — AEO reads data/peec*.json itself). If any single source fails, surface the error
   // but write what we got — partial data is better than a stale build that
   // silently masks a broken pipeline. The dashboard's "Last updated" line
   // will reflect the most recent successful pulledAt.
-  const [ga4Result, amplitudeResult, hubspotResult, peecResult] = await Promise.allSettled([
+  const [ga4Result, amplitudeResult, hubspotResult] = await Promise.allSettled([
     fetchGA4(),
     fetchAmplitude(),
     fetchHubspot(),
-    fetchPeec(),
   ]);
 
   const fail = [];
   if (ga4Result.status       === 'rejected') fail.push(`GA4: ${ga4Result.reason.message}`);
   if (amplitudeResult.status === 'rejected') fail.push(`Amplitude: ${amplitudeResult.reason.message}`);
   if (hubspotResult.status   === 'rejected') fail.push(`HubSpot: ${hubspotResult.reason.message}`);
-  if (peecResult.status      === 'rejected') fail.push(`Peec: ${peecResult.reason.message}`);
 
   // Preserve previous data on fetch failure (don't clobber good data with
   // empty fallbacks just because a single source had a transient error).
@@ -1386,22 +680,13 @@ if (logosOnly) {
     pulledAt: new Date().toISOString(),
     window:   { start: WINDOW_START, end: WINDOW_END },
     ga4:       ga4Result.status       === 'fulfilled' ? ga4Result.value       : preserve('ga4',       { file1: [], file2: [], file3: [], error: ga4Result.reason?.message }),
-    amplitude: amplitudeResult.status === 'fulfilled' ? amplitudeResult.value : preserve('amplitude', { dailySignups: {}, referralSources: [], error: amplitudeResult.reason?.message }),
-    hubspot:   hubspotResult.status   === 'fulfilled' ? hubspotResult.value   : preserve('hubspot',   { meetings: [], error: hubspotResult.reason?.message }),
-    peec:      peecResult.status      === 'fulfilled' ? peecResult.value      : preserve('peec',      { error: peecResult.reason?.message }),
+    amplitude: amplitudeResult.status === 'fulfilled' ? amplitudeResult.value : preserve('amplitude', { referralSources: [], error: amplitudeResult.reason?.message }),
+    hubspot:   hubspotResult.status   === 'fulfilled' ? hubspotResult.value   : preserve('hubspot',   { enterpriseDeals: null, error: hubspotResult.reason?.message }),
   };
 
-  // Carry the baked/prior active-logos series forward whenever this run didn't
-  // produce a fresh one (PULL_LOGOS off, scope error, or partial HubSpot fail).
-  // The series is methodologically built from the revenue connector and lives
-  // under hubspot.logos; never clobber it with an empty value.
-  // Same for the Stage 0/1 enterprise deals (Oct 20): keep the prior list if
-  // this run's deals pull failed.
+  // Keep the prior Stage 0/1 enterprise deals if this run's deals pull failed.
   if (payload.hubspot && !payload.hubspot.enterpriseDeals && prev.hubspot?.enterpriseDeals) {
     payload.hubspot.enterpriseDeals = prev.hubspot.enterpriseDeals;
-  }
-  if (payload.hubspot && !payload.hubspot.logos && prev.hubspot?.logos) {
-    payload.hubspot.logos = { ...prev.hubspot.logos, _staleFromPrevRun: true };
   }
 
   if (fail.length) {
