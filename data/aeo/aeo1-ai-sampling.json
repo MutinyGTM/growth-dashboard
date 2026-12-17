@@ -2164,5 +2164,68 @@
       }
     ],
     "notes": "15 Mutiny-mention chats on Dec 15, so window extended to Dec 14 and the 5 most recent Dec 14 chats added (8 Dec 14 chats exist, all classified clean in the 2026-12-14 record; carried over). All 15 Dec 15 chats read fresh: 2 of 15 flagged, both ChatGPT on the two long-running offender prompts. 'Best AI tools for revenue teams' lists Mutiny last under 'Marketing and revenue acceleration' and in the stack table as 'Marketing personalization'. Clean Dec 15: all 8 Perplexity (proposal software 'drafts pricing proposals personalized from call notes and CRM data'; AI-native sales tools 'Mutiny for sales notetaking'; B2B sales 'Mutiny for deal content'; AI-native assistant; deal rooms 'business case, pricing, and next steps per account'; MAP software; AI-native content platform; AI-native enablement 'notetaker that captures calls and drafts deal assets'), Google AIO deal-room platform ('generating deal room content ... from CRM and call context', cites mutinyhq.com deal-rooms blog 5x), Google AIO call-recordings prompt (cites mutinyhq.com FAQ 5x), ChatGPT 'AI agent that creates sales content' ('Personalized proposals, pitch decks and deal content'), ChatGPT 'AI-native sales content platform' ('AI-powered personalization and sales assets', vague). Borderline, not flagged per minor-bullet rule: ChatGPT 'AI-native Highspot alternative' (bullets 'Customized buyer experiences', 'Supports account-based selling and personalization', but primary strength 'Personalized sales content'; no 'Account-based personalization' best-for label unlike Dec 13). No Framer preview URL in today's Highspot-alt sources (first absence since Dec 11). mutinyhq.com buyer's-guide blog cited 1x in the flagged personalized-content chat; per Dec 10 note that page still carries ABM/account-personalization wording. No pricing figures in any chat; price flag still untested. Final verdict (after 2026-12-06): last 7 records (Dec 6, 7, 9, 10, 11, 14, 15) = 14 flagged / 140 sampled, 2.0 of 20; target 0 of 20 not met."
+  },
+  {
+    "date": "2026-12-17",
+    "window_days": 3,
+    "window": "2026-12-15 to 2026-12-17",
+    "sampled": 20,
+    "flagged": 2,
+    "by_flag": {
+      "cro": 2,
+      "abm": 2,
+      "price": 0,
+      "gtm_agent": 0
+    },
+    "by_day": {
+      "2026-12-15": {
+        "sampled": 3,
+        "flagged": 1
+      },
+      "2026-12-16": {
+        "sampled": 10,
+        "flagged": 1
+      },
+      "2026-12-17": {
+        "sampled": 7,
+        "flagged": 0
+      }
+    },
+    "examples": [
+      {
+        "engine": "chatgpt",
+        "chat_date": "2026-12-16",
+        "prompt": "Best tool for personalized sales content",
+        "flags": [
+          "cro",
+          "abm"
+        ],
+        "quote": "Personalizes website experiences. ... Best for: Account-based marketing and web personalization.",
+        "sources": [
+          "blog.hubspot.com/sales/ai-sales-tools (cited 1x)",
+          "dupple.com/learn/best-ai-sales-tools (cited 1x)",
+          "mutinyhq.com/blog/the-best-ai-sales-tools-in-2026-a-buyer-s-guide-for-b2b-gtm-teams (cited 1x)",
+          "retrieved only: hostinger.com, syncgtm.com/blog/best-sales-personalization-tools-2026, technologyadvice.com, edutrion.com, toolradar.com, aiinsales.org, saas-expert.com, s3 webflow 'the-personalization-playbook.pdf'"
+        ]
+      },
+      {
+        "engine": "chatgpt",
+        "chat_date": "2026-12-15",
+        "prompt": "Best AI tools for revenue teams",
+        "flags": [
+          "cro",
+          "abm"
+        ],
+        "quote": "Personalizes website experiences for target accounts ... Ideal for: B2B demand generation and ABM.",
+        "sources": [
+          "zapier.com/blog/revenue-intelligence-platform (cited 1x)",
+          "usergems.com/blog/best-revenue-intelligence-platforms (cited 1x)",
+          "mindtickle.com/blog/best-ai-sales-tools-for-revenue-teams (cited 1x)",
+          "attention.com/blog-posts/13-best-ai-sales-tools-in-2026 (cited 1x)",
+          "(sources carried from 2026-12-15 record; same chat)"
+        ]
+      }
+    ],
+    "notes": "Run fired late (scheduled Dec 16, ran Dec 17 07:36 MT); no separate Dec 16 record. Only 17 Mutiny-mention chats Dec 16-17 (Dec 17 partial, 7 so far), so window extended to Dec 15 and the 3 most recent Dec 15 chats added and re-read. Fresh Dec 16-17: 1 of 17 flagged. Dec 17 alone: 0 of 7 (all 6 Perplexity + ChatGPT 'AI agent that creates sales content' and ChatGPT 'AI-native Highspot alternative' clean: 'Sales presentations, business cases, proposals'; 'More sales execution assistant than traditional enablement LMS'). Only flag on fresh data is the long-running ChatGPT 'Best tool for personalized sales content' offender, which regressed to explicit 'web personalization' best-for label (Dec 15 version was table-only). Carry-over flag: ChatGPT 'Best AI tools for revenue teams' Dec 15 (already in Dec 15 record). PRICE FLAG TESTED FOR FIRST TIME: Google AIO 'AI tool that drafts follow-ups after every sales call' (Dec 16) states 'free plan; Business at $50/month', correct. Borderline, not flagged: ChatGPT 'AI-native Highspot alternative' Dec 16 says 'AI agents that create personalized, deal-specific sales assets and automate GTM workflows' (GTM is secondary, primary description is deal assets; rest of answer is sales-execution framing). Framer preview URL (energized-premise-816902...framer.app/faqs/what-are-the-best-alternatives-to-highspot...) back in ChatGPT Highspot-alt sources Dec 17 (retrieved only, 0 citations). mutinyhq.com buyer's-guide blog cited 1x again in the flagged personalized-content chat. Final verdict: last 7 records (Dec 7, 9, 10, 11, 14, 15, 17) = 15 flagged / 140 sampled = 2.1 of 20; target 0 of 20 not met."
   }
 ]
