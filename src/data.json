@@ -1,14 +1,14 @@
 {
   "_emailsMasked": true,
-  "pulledAt": "2026-12-15T19:06:54.845Z",
+  "pulledAt": "2026-12-17T17:48:09.988Z",
   "window": {
     "start": "2026-01-01",
-    "end": "2026-12-15"
+    "end": "2026-12-17"
   },
   "ga4": {
-    "pulledAt": "2026-12-15T19:06:40.754Z",
+    "pulledAt": "2026-12-17T17:48:02.541Z",
     "source": "master-feed.xlsx",
-    "feedRefreshedAt": "2026-12-15T18:36:12.658Z",
+    "feedRefreshedAt": "2026-12-17T17:40:39.736Z",
     "file1": [
       {
         "date": "20260320",
@@ -1283,6 +1283,12 @@
         "sessions": 499
       },
       {
+        "date": "20261216",
+        "totalUsers": 499,
+        "engagedSessions": 135,
+        "sessions": 506
+      },
+      {
         "date": "20260128",
         "totalUsers": 497,
         "engagedSessions": 189,
@@ -1335,6 +1341,12 @@
         "totalUsers": 456,
         "engagedSessions": 212,
         "sessions": 459
+      },
+      {
+        "date": "20261215",
+        "totalUsers": 451,
+        "engagedSessions": 207,
+        "sessions": 456
       },
       {
         "date": "20260730",
@@ -1955,6 +1967,12 @@
         "sessions": 156
       },
       {
+        "date": "20261217",
+        "totalUsers": 156,
+        "engagedSessions": 36,
+        "sessions": 157
+      },
+      {
         "date": "20260913",
         "totalUsers": 153,
         "engagedSessions": 61,
@@ -1995,12 +2013,6 @@
         "totalUsers": 129,
         "engagedSessions": 48,
         "sessions": 130
-      },
-      {
-        "date": "20261215",
-        "totalUsers": 125,
-        "engagedSessions": 38,
-        "sessions": 126
       },
       {
         "date": "20260117",
@@ -3877,6 +3889,18 @@
         "eventCount": 2
       },
       {
+        "date": "20261216",
+        "channelGroup": "Direct",
+        "sourceMedium": "(direct) / (none)",
+        "eventCount": 2
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Organic Search",
+        "sourceMedium": "google / organic",
+        "eventCount": 2
+      },
+      {
         "date": "20260507",
         "channelGroup": "Organic Social",
         "sourceMedium": "linkedin.com / referral",
@@ -5236,6 +5260,12 @@
         "date": "20261214",
         "channelGroup": "Organic Search",
         "sourceMedium": "google / organic",
+        "eventCount": 1
+      },
+      {
+        "date": "20261215",
+        "channelGroup": "Direct",
+        "sourceMedium": "(direct) / (none)",
         "eventCount": 1
       }
     ],
@@ -7410,6 +7440,15 @@
         "totalUsers": 285
       },
       {
+        "date": "20261216",
+        "channelGroup": "Direct",
+        "sourceMedium": "(direct) / (none)",
+        "eventCount": 1568,
+        "engagedSessions": 76,
+        "sessions": 392,
+        "totalUsers": 388
+      },
+      {
         "date": "20261101",
         "channelGroup": "Direct",
         "sourceMedium": "(direct) / (none)",
@@ -7615,6 +7654,15 @@
         "engagedSessions": 87,
         "sessions": 353,
         "totalUsers": 352
+      },
+      {
+        "date": "20261215",
+        "channelGroup": "Direct",
+        "sourceMedium": "(direct) / (none)",
+        "eventCount": 1420,
+        "engagedSessions": 108,
+        "sessions": 312,
+        "totalUsers": 309
       },
       {
         "date": "20260610",
@@ -10002,6 +10050,15 @@
         "totalUsers": 105
       },
       {
+        "date": "20261217",
+        "channelGroup": "Direct",
+        "sourceMedium": "(direct) / (none)",
+        "eventCount": 546,
+        "engagedSessions": 18,
+        "sessions": 130,
+        "totalUsers": 129
+      },
+      {
         "date": "20260102",
         "channelGroup": "Direct",
         "sourceMedium": "(direct) / (none)",
@@ -10245,6 +10302,15 @@
         "totalUsers": 80
       },
       {
+        "date": "20261215",
+        "channelGroup": "Organic Search",
+        "sourceMedium": "google / organic",
+        "eventCount": 500,
+        "engagedSessions": 61,
+        "sessions": 94,
+        "totalUsers": 92
+      },
+      {
         "date": "20260403",
         "channelGroup": "Organic Search",
         "sourceMedium": "google / organic",
@@ -10405,15 +10471,6 @@
         "engagedSessions": 55,
         "sessions": 99,
         "totalUsers": 98
-      },
-      {
-        "date": "20261215",
-        "channelGroup": "Direct",
-        "sourceMedium": "(direct) / (none)",
-        "eventCount": 459,
-        "engagedSessions": 25,
-        "sessions": 100,
-        "totalUsers": 99
       },
       {
         "date": "20261002",
@@ -10981,6 +11038,15 @@
         "engagedSessions": 43,
         "sessions": 57,
         "totalUsers": 56
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Organic Search",
+        "sourceMedium": "google / organic",
+        "eventCount": 338,
+        "engagedSessions": 33,
+        "sessions": 73,
+        "totalUsers": 70
       },
       {
         "date": "20260628",
@@ -14052,6 +14118,15 @@
         "totalUsers": 5
       },
       {
+        "date": "20261215",
+        "channelGroup": "Organic Social - LinkedIn",
+        "sourceMedium": "linkedin / social",
+        "eventCount": 67,
+        "engagedSessions": 6,
+        "sessions": 7,
+        "totalUsers": 7
+      },
+      {
         "date": "20260107",
         "channelGroup": "Referral",
         "sourceMedium": "mail.google.com / referral",
@@ -14142,15 +14217,6 @@
         "totalUsers": 5
       },
       {
-        "date": "20261215",
-        "channelGroup": "Organic Search",
-        "sourceMedium": "google / organic",
-        "eventCount": 66,
-        "engagedSessions": 5,
-        "sessions": 14,
-        "totalUsers": 14
-      },
-      {
         "date": "20260508",
         "channelGroup": "Referral",
         "sourceMedium": "chatgpt.com / referral",
@@ -14212,6 +14278,15 @@
         "engagedSessions": 9,
         "sessions": 13,
         "totalUsers": 12
+      },
+      {
+        "date": "20261217",
+        "channelGroup": "Organic Search",
+        "sourceMedium": "google / organic",
+        "eventCount": 65,
+        "engagedSessions": 11,
+        "sessions": 17,
+        "totalUsers": 17
       },
       {
         "date": "20260415",
@@ -17598,6 +17673,15 @@
         "totalUsers": 7
       },
       {
+        "date": "20261215",
+        "channelGroup": "Organic Social - LinkedIn",
+        "sourceMedium": "linkedin.com / referral",
+        "eventCount": 38,
+        "engagedSessions": 4,
+        "sessions": 6,
+        "totalUsers": 6
+      },
+      {
         "date": "20260102",
         "channelGroup": "Referral",
         "sourceMedium": "6371341.hubspotpreview-na1.com / referral",
@@ -18181,6 +18265,24 @@
         "engagedSessions": 1,
         "sessions": 1,
         "totalUsers": 1
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Organic Social - LinkedIn",
+        "sourceMedium": "linkedin.com / referral",
+        "eventCount": 36,
+        "engagedSessions": 5,
+        "sessions": 6,
+        "totalUsers": 6
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Referral",
+        "sourceMedium": "framer.com / referral",
+        "eventCount": 36,
+        "engagedSessions": 5,
+        "sessions": 5,
+        "totalUsers": 5
       },
       {
         "date": "20260209",
@@ -20132,6 +20234,24 @@
         "sourceMedium": "luma / (not set)",
         "eventCount": 30,
         "engagedSessions": 6,
+        "sessions": 6,
+        "totalUsers": 6
+      },
+      {
+        "date": "20261215",
+        "channelGroup": "AI Referrals",
+        "sourceMedium": "chatgpt.com / ai-assistant",
+        "eventCount": 30,
+        "engagedSessions": 3,
+        "sessions": 6,
+        "totalUsers": 6
+      },
+      {
+        "date": "20261215",
+        "channelGroup": "Referral",
+        "sourceMedium": "accounts.google.com / referral",
+        "eventCount": 30,
+        "engagedSessions": 4,
         "sessions": 6,
         "totalUsers": 6
       },
@@ -22989,6 +23109,15 @@
         "totalUsers": 5
       },
       {
+        "date": "20261216",
+        "channelGroup": "AI Referrals",
+        "sourceMedium": "chatgpt.com / ai-assistant",
+        "eventCount": 24,
+        "engagedSessions": 4,
+        "sessions": 5,
+        "totalUsers": 5
+      },
+      {
         "date": "20260116",
         "channelGroup": "Referral",
         "sourceMedium": "chatgpt.com / referral",
@@ -24121,6 +24250,15 @@
         "engagedSessions": 2,
         "sessions": 5,
         "totalUsers": 5
+      },
+      {
+        "date": "20261217",
+        "channelGroup": "Referral",
+        "sourceMedium": "framer.com / referral",
+        "eventCount": 22,
+        "engagedSessions": 1,
+        "sessions": 2,
+        "totalUsers": 2
       },
       {
         "date": "20260103",
@@ -25797,6 +25935,15 @@
         "totalUsers": 4
       },
       {
+        "date": "20261215",
+        "channelGroup": "Referral",
+        "sourceMedium": "teams.public.onecdn.static.microsoft / referral",
+        "eventCount": 20,
+        "engagedSessions": 4,
+        "sessions": 4,
+        "totalUsers": 4
+      },
+      {
         "date": "20260104",
         "channelGroup": "Referral",
         "sourceMedium": "workatastartup.com / referral",
@@ -26740,6 +26887,15 @@
         "engagedSessions": 2,
         "sessions": 4,
         "totalUsers": 4
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Referral",
+        "sourceMedium": "luma / referral",
+        "eventCount": 19,
+        "engagedSessions": 2,
+        "sessions": 2,
+        "totalUsers": 2
       },
       {
         "date": "20260105",
@@ -27775,6 +27931,15 @@
         "engagedSessions": 1,
         "sessions": 1,
         "totalUsers": 1
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Referral",
+        "sourceMedium": "teams.public.onecdn.static.microsoft / referral",
+        "eventCount": 18,
+        "engagedSessions": 2,
+        "sessions": 3,
+        "totalUsers": 3
       },
       {
         "date": "20260105",
@@ -28862,6 +29027,15 @@
         "sourceMedium": "chatgpt.com / ai-assistant",
         "eventCount": 17,
         "engagedSessions": 2,
+        "sessions": 3,
+        "totalUsers": 3
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Referral",
+        "sourceMedium": "accounts.google.com / referral",
+        "eventCount": 17,
+        "engagedSessions": 1,
         "sessions": 3,
         "totalUsers": 3
       },
@@ -36192,6 +36366,15 @@
         "totalUsers": 1
       },
       {
+        "date": "20261215",
+        "channelGroup": "Referral",
+        "sourceMedium": "livekit.okta.com / referral",
+        "eventCount": 12,
+        "engagedSessions": 2,
+        "sessions": 2,
+        "totalUsers": 2
+      },
+      {
         "date": "20260102",
         "channelGroup": "Organic Social",
         "sourceMedium": "linkedin / social",
@@ -38224,6 +38407,15 @@
         "engagedSessions": 2,
         "sessions": 2,
         "totalUsers": 2
+      },
+      {
+        "date": "20261215",
+        "channelGroup": "Referral",
+        "sourceMedium": "framer.com / referral",
+        "eventCount": 11,
+        "engagedSessions": 2,
+        "sessions": 3,
+        "totalUsers": 3
       },
       {
         "date": "20260102",
@@ -40627,6 +40819,15 @@
         "engagedSessions": 1,
         "sessions": 1,
         "totalUsers": 1
+      },
+      {
+        "date": "20261217",
+        "channelGroup": "AI Referrals",
+        "sourceMedium": "chatgpt.com / ai-assistant",
+        "eventCount": 10,
+        "engagedSessions": 2,
+        "sessions": 2,
+        "totalUsers": 2
       },
       {
         "date": "20260102",
@@ -43979,11 +44180,29 @@
       {
         "date": "20261215",
         "channelGroup": "Referral",
+        "sourceMedium": "github.com / referral",
+        "eventCount": 9,
+        "engagedSessions": 1,
+        "sessions": 3,
+        "totalUsers": 3
+      },
+      {
+        "date": "20261215",
+        "channelGroup": "Referral",
         "sourceMedium": "thedigitalfunnel.com / referral",
         "eventCount": 9,
         "engagedSessions": 1,
         "sessions": 1,
         "totalUsers": 1
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Referral",
+        "sourceMedium": "login.microsoftonline.com / referral",
+        "eventCount": 9,
+        "engagedSessions": 1,
+        "sessions": 2,
+        "totalUsers": 2
       },
       {
         "date": "20260101",
@@ -52131,13 +52350,13 @@
         "totalUsers": 1
       },
       {
-        "date": "20261215",
-        "channelGroup": "Organic Social - LinkedIn",
-        "sourceMedium": "linkedin / social",
+        "date": "20261216",
+        "channelGroup": "Organic Search",
+        "sourceMedium": "bing / organic",
         "eventCount": 7,
         "engagedSessions": 1,
-        "sessions": 1,
-        "totalUsers": 1
+        "sessions": 2,
+        "totalUsers": 2
       },
       {
         "date": "20260102",
@@ -57667,6 +57886,51 @@
       },
       {
         "date": "20261215",
+        "channelGroup": "Referral",
+        "sourceMedium": "indeed.com / referral",
+        "eventCount": 6,
+        "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261215",
+        "channelGroup": "Unassigned",
+        "sourceMedium": "topstartups.io / (not set)",
+        "eventCount": 6,
+        "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Referral",
+        "sourceMedium": "ai-store.co.kr / referral",
+        "eventCount": 6,
+        "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Referral",
+        "sourceMedium": "ycombinator.com / referral",
+        "eventCount": 6,
+        "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Unassigned",
+        "sourceMedium": "luma / ",
+        "eventCount": 6,
+        "engagedSessions": 1,
+        "sessions": 2,
+        "totalUsers": 2
+      },
+      {
+        "date": "20261216",
         "channelGroup": "Unassigned",
         "sourceMedium": "topstartups.io / ",
         "eventCount": 6,
@@ -66262,8 +66526,8 @@
       },
       {
         "date": "20261215",
-        "channelGroup": "Organic Social - LinkedIn",
-        "sourceMedium": "linkedin.com / referral",
+        "channelGroup": "Referral",
+        "sourceMedium": "leadbay.ai / referral",
         "eventCount": 5,
         "engagedSessions": 1,
         "sessions": 1,
@@ -66271,21 +66535,12 @@
       },
       {
         "date": "20261215",
-        "channelGroup": "Referral",
-        "sourceMedium": "framer.com / referral",
+        "channelGroup": "Unassigned",
+        "sourceMedium": "luma / (not set)",
         "eventCount": 5,
         "engagedSessions": 1,
         "sessions": 1,
         "totalUsers": 1
-      },
-      {
-        "date": "20261215",
-        "channelGroup": "Referral",
-        "sourceMedium": "github.com / referral",
-        "eventCount": 5,
-        "engagedSessions": 0,
-        "sessions": 2,
-        "totalUsers": 2
       },
       {
         "date": "20260101",
@@ -81284,7 +81539,25 @@
       {
         "date": "20261215",
         "channelGroup": "AI Referrals",
-        "sourceMedium": "chatgpt.com / ai-assistant",
+        "sourceMedium": "gemini.google.com / ai-assistant",
+        "eventCount": 4,
+        "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261215",
+        "channelGroup": "Referral",
+        "sourceMedium": "energized-premise-816902--frosted-wave-gbj04e3hi.framer.app / referral",
+        "eventCount": 4,
+        "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261215",
+        "channelGroup": "Referral",
+        "sourceMedium": "luma / referral",
         "eventCount": 4,
         "engagedSessions": 1,
         "sessions": 1,
@@ -81293,9 +81566,27 @@
       {
         "date": "20261215",
         "channelGroup": "Unassigned",
-        "sourceMedium": "producthunt / ",
+        "sourceMedium": "producthunt / (not set)",
         "eventCount": 4,
         "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "AI Referrals",
+        "sourceMedium": "claude.ai / ai-assistant",
+        "eventCount": 4,
+        "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Referral",
+        "sourceMedium": "30mpc.com / referral",
+        "eventCount": 4,
+        "engagedSessions": 0,
         "sessions": 1,
         "totalUsers": 1
       },
@@ -94090,6 +94381,96 @@
       },
       {
         "date": "20261215",
+        "channelGroup": "Organic Search",
+        "sourceMedium": "duckduckgo / organic",
+        "eventCount": 3,
+        "engagedSessions": 0,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261215",
+        "channelGroup": "Referral",
+        "sourceMedium": "parker.candidatelabs.com / referral",
+        "eventCount": 3,
+        "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261215",
+        "channelGroup": "Referral",
+        "sourceMedium": "ycombinator.com / referral",
+        "eventCount": 3,
+        "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Referral",
+        "sourceMedium": "okta-new.cyera.io / referral",
+        "eventCount": 3,
+        "engagedSessions": 0,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Referral",
+        "sourceMedium": "serpcraft.online / referral",
+        "eventCount": 3,
+        "engagedSessions": 0,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Unassigned",
+        "sourceMedium": "landing-page / web",
+        "eventCount": 3,
+        "engagedSessions": 0,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Unassigned",
+        "sourceMedium": "m.facebook.com / referral",
+        "eventCount": 3,
+        "engagedSessions": 0,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261217",
+        "channelGroup": "AI Referrals",
+        "sourceMedium": "chatgpt.com / organic",
+        "eventCount": 3,
+        "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261217",
+        "channelGroup": "Organic Search",
+        "sourceMedium": "bing / organic",
+        "eventCount": 3,
+        "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261217",
+        "channelGroup": "Organic Social - LinkedIn",
+        "sourceMedium": "linkedin.com / referral",
+        "eventCount": 3,
+        "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261217",
         "channelGroup": "Referral",
         "sourceMedium": "teams.public.onecdn.static.microsoft / referral",
         "eventCount": 3,
@@ -98859,9 +99240,18 @@
         "totalUsers": 2
       },
       {
-        "date": "20261215",
-        "channelGroup": "Referral",
-        "sourceMedium": "accounts.google.com / referral",
+        "date": "20261216",
+        "channelGroup": "AI Referrals",
+        "sourceMedium": "chatgpt.com / (none)",
+        "eventCount": 2,
+        "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Organic Social - LinkedIn",
+        "sourceMedium": "linkedin / social",
         "eventCount": 2,
         "engagedSessions": 0,
         "sessions": 1,
@@ -99521,6 +99911,33 @@
         "sourceMedium": "duckduckgo / organic",
         "eventCount": 1,
         "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261216",
+        "channelGroup": "Unassigned",
+        "sourceMedium": "(not set)",
+        "eventCount": 1,
+        "engagedSessions": 0,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261217",
+        "channelGroup": "Referral",
+        "sourceMedium": "ai-store.co.kr / referral",
+        "eventCount": 1,
+        "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261217",
+        "channelGroup": "Unassigned",
+        "sourceMedium": "(not set)",
+        "eventCount": 1,
+        "engagedSessions": 0,
         "sessions": 1,
         "totalUsers": 1
       }
@@ -100327,6 +100744,10 @@
         "highIntentSessions": 61
       },
       {
+        "date": "20261215",
+        "highIntentSessions": 60
+      },
+      {
         "date": "20260502",
         "highIntentSessions": 59
       },
@@ -100392,6 +100813,10 @@
       },
       {
         "date": "20261128",
+        "highIntentSessions": 47
+      },
+      {
+        "date": "20261216",
         "highIntentSessions": 47
       },
       {
@@ -100547,6 +100972,10 @@
         "highIntentSessions": 28
       },
       {
+        "date": "20261217",
+        "highIntentSessions": 28
+      },
+      {
         "date": "20260814",
         "highIntentSessions": 27
       },
@@ -100664,10 +101093,6 @@
       },
       {
         "date": "20260927",
-        "highIntentSessions": 20
-      },
-      {
-        "date": "20261215",
         "highIntentSessions": 20
       },
       {
@@ -106937,6 +107362,11 @@
         "sessions": 31
       },
       {
+        "date": "20261215",
+        "pagePath": "/pricing",
+        "sessions": 31
+      },
+      {
         "date": "20260209",
         "pagePath": "/case-studies/moveworks",
         "sessions": 30
@@ -108727,6 +109157,11 @@
         "sessions": 15
       },
       {
+        "date": "20261215",
+        "pagePath": "/customers",
+        "sessions": 15
+      },
+      {
         "date": "20260208",
         "pagePath": "/case-studies/moveworks",
         "sessions": 14
@@ -108939,6 +109374,16 @@
       {
         "date": "20261214",
         "pagePath": "/use-cases/account-based-marketing",
+        "sessions": 14
+      },
+      {
+        "date": "20261216",
+        "pagePath": "/customers",
+        "sessions": 14
+      },
+      {
+        "date": "20261216",
+        "pagePath": "/pricing",
         "sessions": 14
       },
       {
@@ -109832,6 +110277,11 @@
         "sessions": 10
       },
       {
+        "date": "20261215",
+        "pagePath": "/use-cases/account-based-marketing",
+        "sessions": 10
+      },
+      {
         "date": "20260204",
         "pagePath": "/case-studies/6sense-expand-tam",
         "sessions": 9
@@ -110192,11 +110642,6 @@
         "sessions": 9
       },
       {
-        "date": "20261215",
-        "pagePath": "/pricing",
-        "sessions": 9
-      },
-      {
         "date": "20260204",
         "pagePath": "/case-studies/mutiny-abm-program",
         "sessions": 8
@@ -110547,6 +110992,16 @@
         "sessions": 8
       },
       {
+        "date": "20261216",
+        "pagePath": "/use-cases/account-based-marketing",
+        "sessions": 8
+      },
+      {
+        "date": "20261217",
+        "pagePath": "/pricing",
+        "sessions": 8
+      },
+      {
         "date": "20260206",
         "pagePath": "/case-studies/launchdarkly",
         "sessions": 7
@@ -110814,6 +111269,11 @@
       {
         "date": "20261213",
         "pagePath": "/use-cases/account-based-marketing",
+        "sessions": 7
+      },
+      {
+        "date": "20261217",
+        "pagePath": "/customers",
         "sessions": 7
       },
       {
@@ -111278,7 +111738,12 @@
       },
       {
         "date": "20261215",
-        "pagePath": "/customers",
+        "pagePath": "/case-studies/how-genesis-built-an-enterprise-abm-program-with-a-team-of-two",
+        "sessions": 6
+      },
+      {
+        "date": "20261217",
+        "pagePath": "/customers/livestorm",
         "sessions": 6
       },
       {
@@ -112412,6 +112877,21 @@
         "sessions": 4
       },
       {
+        "date": "20261215",
+        "pagePath": "/case-studies/launchdarkly",
+        "sessions": 4
+      },
+      {
+        "date": "20261215",
+        "pagePath": "/use-cases/account-executives",
+        "sessions": 4
+      },
+      {
+        "date": "20261216",
+        "pagePath": "/use-cases/marketing-leaders",
+        "sessions": 4
+      },
+      {
         "date": "20260205",
         "pagePath": "/case-studies/6sense-expand-tam",
         "sessions": 3
@@ -113474,6 +113954,11 @@
       {
         "date": "20261214",
         "pagePath": "/use-cases/marketing-leaders",
+        "sessions": 3
+      },
+      {
+        "date": "20261217",
+        "pagePath": "/case-studies/andela",
         "sessions": 3
       },
       {
@@ -115473,7 +115958,32 @@
       },
       {
         "date": "20261215",
-        "pagePath": "/use-cases/account-based-marketing",
+        "pagePath": "/case-studies/netic-aes-save-10-hours-week-on-meeting-prep",
+        "sessions": 2
+      },
+      {
+        "date": "20261215",
+        "pagePath": "/use-cases/marketing-leaders",
+        "sessions": 2
+      },
+      {
+        "date": "20261215",
+        "pagePath": "/use-cases/sales-enablement",
+        "sessions": 2
+      },
+      {
+        "date": "20261216",
+        "pagePath": "/case-studies/andela",
+        "sessions": 2
+      },
+      {
+        "date": "20261216",
+        "pagePath": "/use-cases/account-executives",
+        "sessions": 2
+      },
+      {
+        "date": "20261216",
+        "pagePath": "/use-cases/sales-leaders",
         "sessions": 2
       },
       {
@@ -119588,22 +120098,47 @@
       },
       {
         "date": "20261215",
-        "pagePath": "/case-studies/how-genesis-built-an-enterprise-abm-program-with-a-team-of-two",
+        "pagePath": "/case-studies/simpro",
         "sessions": 1
       },
       {
         "date": "20261215",
+        "pagePath": "/use-cases/sales-leaders",
+        "sessions": 1
+      },
+      {
+        "date": "20261216",
         "pagePath": "/case-studies/launchdarkly",
         "sessions": 1
       },
       {
-        "date": "20261215",
-        "pagePath": "/case-studies/netic-aes-save-10-hours-week-on-meeting-prep",
+        "date": "20261216",
+        "pagePath": "/case-studies/simpro",
         "sessions": 1
       },
       {
-        "date": "20261215",
-        "pagePath": "/use-cases/account-executives",
+        "date": "20261216",
+        "pagePath": "/case-studies/snowflake-abm",
+        "sessions": 1
+      },
+      {
+        "date": "20261217",
+        "pagePath": "/case-studies/launchdarkly",
+        "sessions": 1
+      },
+      {
+        "date": "20261217",
+        "pagePath": "/case-studies/simpro",
+        "sessions": 1
+      },
+      {
+        "date": "20261217",
+        "pagePath": "/case-studies/snowflake-abm",
+        "sessions": 1
+      },
+      {
+        "date": "20261217",
+        "pagePath": "/use-cases/account-based-marketing",
         "sessions": 1
       }
     ],
@@ -119894,6 +120429,11 @@
         "sessions": 1325
       },
       {
+        "isoWeek": "202651",
+        "channelGroup": "Direct",
+        "sessions": 1305
+      },
+      {
         "isoWeek": "202624",
         "channelGroup": "Organic Search",
         "sessions": 1270
@@ -120074,11 +120614,6 @@
         "sessions": 573
       },
       {
-        "isoWeek": "202651",
-        "channelGroup": "Direct",
-        "sessions": 570
-      },
-      {
         "isoWeek": "202649",
         "channelGroup": "Organic Search",
         "sessions": 561
@@ -120206,6 +120741,11 @@
       {
         "isoWeek": "202620",
         "channelGroup": "Referral",
+        "sessions": 261
+      },
+      {
+        "isoWeek": "202651",
+        "channelGroup": "Organic Search",
         "sessions": 261
       },
       {
@@ -120544,11 +121084,6 @@
         "sessions": 94
       },
       {
-        "isoWeek": "202651",
-        "channelGroup": "Organic Search",
-        "sessions": 90
-      },
-      {
         "isoWeek": "202631",
         "channelGroup": "Referral",
         "sessions": 89
@@ -120601,6 +121136,11 @@
       {
         "isoWeek": "202615",
         "channelGroup": "Unassigned",
+        "sessions": 77
+      },
+      {
+        "isoWeek": "202651",
+        "channelGroup": "Referral",
         "sessions": 77
       },
       {
@@ -120905,7 +121445,7 @@
       },
       {
         "isoWeek": "202651",
-        "channelGroup": "Referral",
+        "channelGroup": "Organic Social - LinkedIn",
         "sessions": 35
       },
       {
@@ -121074,6 +121614,11 @@
         "sessions": 22
       },
       {
+        "isoWeek": "202651",
+        "channelGroup": "AI Referrals",
+        "sessions": 22
+      },
+      {
         "isoWeek": "202625",
         "channelGroup": "Organic Social - Reddit",
         "sessions": 21
@@ -121179,11 +121724,6 @@
         "sessions": 16
       },
       {
-        "isoWeek": "202651",
-        "channelGroup": "Organic Social - LinkedIn",
-        "sessions": 16
-      },
-      {
         "isoWeek": "202603",
         "channelGroup": "Organic Social",
         "sessions": 15
@@ -121206,6 +121746,11 @@
       {
         "isoWeek": "202646",
         "channelGroup": "Email",
+        "sessions": 15
+      },
+      {
+        "isoWeek": "202651",
+        "channelGroup": "Unassigned",
         "sessions": 15
       },
       {
@@ -121366,16 +121911,6 @@
       {
         "isoWeek": "202644",
         "channelGroup": "Organic Social - Twitter",
-        "sessions": 7
-      },
-      {
-        "isoWeek": "202651",
-        "channelGroup": "AI Referrals",
-        "sessions": 7
-      },
-      {
-        "isoWeek": "202651",
-        "channelGroup": "Unassigned",
         "sessions": 7
       },
       {
@@ -121758,7 +122293,7 @@
       {
         "yearMonth": "202612",
         "channelGroup": "Direct",
-        "sessions": 4844
+        "sessions": 5628
       },
       {
         "yearMonth": "202607",
@@ -121826,6 +122361,11 @@
         "sessions": 1478
       },
       {
+        "yearMonth": "202612",
+        "channelGroup": "Organic Search",
+        "sessions": 1195
+      },
+      {
         "yearMonth": "202606",
         "channelGroup": "Referral",
         "sessions": 1073
@@ -121834,11 +122374,6 @@
         "yearMonth": "202604",
         "channelGroup": "Email",
         "sessions": 1028
-      },
-      {
-        "yearMonth": "202612",
-        "channelGroup": "Organic Search",
-        "sessions": 1023
       },
       {
         "yearMonth": "202610",
@@ -121926,14 +122461,14 @@
         "sessions": 340
       },
       {
+        "yearMonth": "202612",
+        "channelGroup": "Referral",
+        "sessions": 338
+      },
+      {
         "yearMonth": "202611",
         "channelGroup": "Unassigned",
         "sessions": 297
-      },
-      {
-        "yearMonth": "202612",
-        "channelGroup": "Referral",
-        "sessions": 296
       },
       {
         "yearMonth": "202603",
@@ -122016,6 +122551,11 @@
         "sessions": 158
       },
       {
+        "yearMonth": "202612",
+        "channelGroup": "Organic Social - LinkedIn",
+        "sessions": 150
+      },
+      {
         "yearMonth": "202609",
         "channelGroup": "Unassigned",
         "sessions": 142
@@ -122027,13 +122567,13 @@
       },
       {
         "yearMonth": "202612",
-        "channelGroup": "Organic Social - LinkedIn",
-        "sessions": 131
+        "channelGroup": "Unassigned",
+        "sessions": 118
       },
       {
         "yearMonth": "202612",
-        "channelGroup": "Unassigned",
-        "sessions": 110
+        "channelGroup": "AI Referrals",
+        "sessions": 114
       },
       {
         "yearMonth": "202608",
@@ -122064,11 +122604,6 @@
         "yearMonth": "202610",
         "channelGroup": "Email",
         "sessions": 100
-      },
-      {
-        "yearMonth": "202612",
-        "channelGroup": "AI Referrals",
-        "sessions": 99
       },
       {
         "yearMonth": "202601",
@@ -122439,12 +122974,12 @@
         "sessions": 1716
       },
       {
-        "isoWeek": "202601",
-        "sessions": 778
+        "isoWeek": "202651",
+        "sessions": 1716
       },
       {
-        "isoWeek": "202651",
-        "sessions": 725
+        "isoWeek": "202601",
+        "sessions": 778
       }
     ],
     "file9": [
@@ -122494,17 +123029,17 @@
       },
       {
         "yearMonth": "202612",
-        "sessions": 6579
+        "sessions": 7602
       }
     ],
     "periodTotals": {
       "thisWeek": {
         "label": "This Week (so far)",
         "startDate": "2026-12-14",
-        "endDate": "2026-12-15",
-        "sessions": 725,
+        "endDate": "2026-12-17",
+        "sessions": 1716,
         "fiscalQuarter": null,
-        "refreshedAt": "2026-12-15T18:36:07.993Z"
+        "refreshedAt": "2026-12-17T17:40:35.337Z"
       },
       "lastWeek": {
         "label": "Last Week",
@@ -122512,62 +123047,62 @@
         "endDate": "2026-12-13",
         "sessions": 3194,
         "fiscalQuarter": null,
-        "refreshedAt": "2026-12-15T18:36:07.993Z"
+        "refreshedAt": "2026-12-17T17:40:35.337Z"
       },
       "last4Weeks": {
         "label": "Last 4 Weeks (incl. current)",
         "startDate": "2026-11-23",
-        "endDate": "2026-12-15",
-        "sessions": 11940,
+        "endDate": "2026-12-17",
+        "sessions": 12910,
         "fiscalQuarter": null,
-        "refreshedAt": "2026-12-15T18:36:07.993Z"
+        "refreshedAt": "2026-12-17T17:40:35.337Z"
       },
       "quarterToDate": {
         "label": "Fiscal Q4 to Date",
         "startDate": "2026-11-01",
-        "endDate": "2026-12-15",
-        "sessions": 27966,
+        "endDate": "2026-12-17",
+        "sessions": 29071,
         "fiscalQuarter": 4,
-        "refreshedAt": "2026-12-15T18:36:07.993Z"
+        "refreshedAt": "2026-12-17T17:40:35.337Z"
       },
       "fiscalYTD": {
         "label": "Fiscal YTD",
         "startDate": "2026-02-01",
-        "endDate": "2026-12-15",
-        "sessions": 1178533,
+        "endDate": "2026-12-17",
+        "sessions": 1179809,
         "fiscalQuarter": 4,
-        "refreshedAt": "2026-12-15T18:36:07.993Z"
+        "refreshedAt": "2026-12-17T17:40:35.337Z"
       }
     },
     "periodChannels": {
       "thisWeek": {
         "label": "This Week (so far)",
         "startDate": "2026-12-14",
-        "endDate": "2026-12-15",
+        "endDate": "2026-12-17",
         "channels": [
           {
             "channel": "Direct",
-            "sessions": 570
+            "sessions": 1305
           },
           {
             "channel": "Organic Search",
-            "sessions": 90
+            "sessions": 261
           },
           {
             "channel": "Referral",
-            "sessions": 35
+            "sessions": 77
           },
           {
             "channel": "Organic Social - LinkedIn",
-            "sessions": 16
+            "sessions": 35
           },
           {
             "channel": "AI Referrals",
-            "sessions": 7
+            "sessions": 22
           },
           {
             "channel": "Unassigned",
-            "sessions": 7
+            "sessions": 15
           }
         ]
       },
@@ -122617,31 +123152,31 @@
       "last4Weeks": {
         "label": "Last 4 Weeks (incl. current)",
         "startDate": "2026-11-23",
-        "endDate": "2026-12-15",
+        "endDate": "2026-12-17",
         "channels": [
           {
             "channel": "Direct",
-            "sessions": 9144
+            "sessions": 9905
           },
           {
             "channel": "Organic Search",
-            "sessions": 1584
+            "sessions": 1756
           },
           {
             "channel": "Referral",
-            "sessions": 472
+            "sessions": 514
           },
           {
             "channel": "Organic Social - LinkedIn",
-            "sessions": 320
+            "sessions": 339
           },
           {
             "channel": "Unassigned",
-            "sessions": 166
+            "sessions": 174
           },
           {
             "channel": "AI Referrals",
-            "sessions": 130
+            "sessions": 145
           },
           {
             "channel": "Email",
@@ -122660,31 +123195,31 @@
       "quarterToDate": {
         "label": "Fiscal Q4 to Date",
         "startDate": "2026-11-01",
-        "endDate": "2026-12-15",
+        "endDate": "2026-12-17",
         "channels": [
           {
             "channel": "Direct",
-            "sessions": 21728
+            "sessions": 22538
           },
           {
             "channel": "Organic Search",
-            "sessions": 3585
+            "sessions": 3741
           },
           {
             "channel": "Referral",
-            "sessions": 1230
+            "sessions": 1272
           },
           {
             "channel": "Organic Social - LinkedIn",
-            "sessions": 864
+            "sessions": 883
           },
           {
             "channel": "Unassigned",
-            "sessions": 408
+            "sessions": 416
           },
           {
             "channel": "AI Referrals",
-            "sessions": 262
+            "sessions": 277
           },
           {
             "channel": "Email",
@@ -122703,23 +123238,23 @@
       "fiscalYTD": {
         "label": "Fiscal YTD",
         "startDate": "2026-02-01",
-        "endDate": "2026-12-15",
+        "endDate": "2026-12-17",
         "channels": [
           {
             "channel": "Direct",
-            "sessions": 1102319
+            "sessions": 1103092
           },
           {
             "channel": "Organic Search",
-            "sessions": 42313
+            "sessions": 42408
           },
           {
             "channel": "Referral",
-            "sessions": 9555
+            "sessions": 9586
           },
           {
             "channel": "Unassigned",
-            "sessions": 7026
+            "sessions": 7044
           },
           {
             "channel": "Organic Social",
@@ -122727,7 +123262,7 @@
           },
           {
             "channel": "Organic Social - LinkedIn",
-            "sessions": 3021
+            "sessions": 3032
           },
           {
             "channel": "Email",
@@ -122735,7 +123270,7 @@
           },
           {
             "channel": "AI Referrals",
-            "sessions": 1344
+            "sessions": 1359
           },
           {
             "channel": "Organic Social - Twitter",
@@ -123119,7 +123654,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -123474,7 +124011,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -123829,12 +124368,14 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
         "source": "A colleague",
-        "count": 71,
+        "count": 74,
         "daily": {
           "20260101": 0,
           "20260102": 0,
@@ -124184,7 +124725,9 @@
           "20261212": 1,
           "20261213": 1,
           "20261214": 2,
-          "20261215": 0
+          "20261215": 1,
+          "20261216": 0,
+          "20261217": 2
         }
       },
       {
@@ -124539,7 +125082,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -124894,7 +125439,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 1,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -125249,7 +125796,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -125604,7 +126153,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -125959,7 +126510,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -126314,7 +126867,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -126669,12 +127224,14 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
         "source": "Search",
-        "count": 38,
+        "count": 40,
         "daily": {
           "20260101": 0,
           "20260102": 0,
@@ -127024,7 +127581,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 2
         }
       },
       {
@@ -127379,7 +127938,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -127734,7 +128295,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -128089,7 +128652,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -128444,7 +129009,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -128799,7 +129366,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -129154,7 +129723,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -129509,7 +130080,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -129864,7 +130437,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -130219,7 +130794,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -130574,7 +131151,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -130929,7 +131508,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -131284,7 +131865,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -131639,7 +132222,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -131994,7 +132579,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -132349,7 +132936,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -132704,7 +133293,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -133059,7 +133650,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -133414,7 +134007,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -133769,7 +134364,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -134124,7 +134721,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -134479,7 +135078,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -134834,7 +135435,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -135189,7 +135792,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -135544,7 +136149,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -135899,7 +136506,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -136254,7 +136863,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -136609,7 +137220,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -136964,7 +137577,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -137319,7 +137934,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -137674,7 +138291,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -138029,7 +138648,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -138384,7 +139005,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -138739,7 +139362,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -139094,7 +139719,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -139449,7 +140076,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -139804,7 +140433,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -140159,7 +140790,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -140514,7 +141147,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -140869,7 +141504,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -141224,7 +141861,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -141579,7 +142218,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -141934,7 +142575,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -142289,7 +142932,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -142644,7 +143289,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -142999,7 +143646,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -143354,7 +144003,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -143709,7 +144360,9 @@
           "20261212": 0,
           "20261213": 1,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -144064,7 +144717,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -144419,7 +145074,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -144774,7 +145431,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -145129,7 +145788,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -145484,7 +146145,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -145839,7 +146502,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -146194,7 +146859,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -146549,7 +147216,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -146904,7 +147573,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -147259,7 +147930,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -147614,7 +148287,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -147969,7 +148644,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -148324,7 +149001,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -148679,7 +149358,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -149034,7 +149715,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -149389,7 +150072,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -149744,7 +150429,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -150099,7 +150786,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -150454,7 +151143,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -150809,7 +151500,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -151164,7 +151857,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -151519,7 +152214,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -151874,7 +152571,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -152229,7 +152928,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -152584,7 +153285,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -152939,7 +153642,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -153294,7 +153999,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -153649,7 +154356,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -154004,7 +154713,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -154359,7 +155070,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -154714,7 +155427,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -155069,7 +155784,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -155424,7 +156141,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -155779,7 +156498,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -156134,7 +156855,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -156489,7 +157212,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -156844,7 +157569,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -157199,7 +157926,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -157554,7 +158283,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -157909,7 +158640,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 1
+          "20261215": 1,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -158264,7 +158997,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -158619,7 +159354,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -158974,7 +159711,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -159329,7 +160068,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -159684,7 +160425,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -160039,7 +160782,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -160394,7 +161139,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -160749,7 +161496,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -161104,7 +161853,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -161459,7 +162210,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -161814,7 +162567,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -162169,7 +162924,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -162524,7 +163281,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -162879,7 +163638,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -163234,7 +163995,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -163589,7 +164352,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -163944,7 +164709,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -164299,7 +165066,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -164654,7 +165423,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -165009,7 +165780,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -165364,7 +166137,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -165719,7 +166494,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -166074,7 +166851,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -166429,7 +167208,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -166784,7 +167565,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -167139,7 +167922,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -167494,7 +168279,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -167849,7 +168636,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -168204,7 +168993,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -168559,7 +169350,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -168914,7 +169707,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -169269,7 +170064,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -169624,7 +170421,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -169979,7 +170778,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -170334,7 +171135,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -170689,7 +171492,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -171044,7 +171849,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -171399,7 +172206,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -171754,7 +172563,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -172109,7 +172920,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -172464,7 +173277,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -172819,7 +173634,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -173174,7 +173991,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -173529,7 +174348,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -173884,7 +174705,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -174239,7 +175062,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -174594,7 +175419,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -174949,7 +175776,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -175304,7 +176133,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -175659,7 +176490,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -176014,7 +176847,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -176369,7 +177204,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -176724,7 +177561,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -177079,7 +177918,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -177434,7 +178275,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -177789,7 +178632,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -178144,7 +178989,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -178499,7 +179346,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -178854,7 +179703,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -179209,7 +180060,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -179564,7 +180417,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -179919,7 +180774,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -180274,7 +181131,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -180629,7 +181488,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -180984,7 +181845,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -181339,7 +182202,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -181694,7 +182559,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -182049,7 +182916,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -182404,7 +183273,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -182759,7 +183630,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -183114,7 +183987,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -183469,7 +184344,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -183824,7 +184701,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -184179,7 +185058,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -184534,7 +185415,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -184889,7 +185772,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -185244,7 +186129,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -185599,7 +186486,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -185954,7 +186843,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -186309,7 +187200,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -186664,7 +187557,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -187019,7 +187914,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -187374,7 +188271,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -187729,7 +188628,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -188084,7 +188985,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -188439,7 +189342,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -188794,7 +189699,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -189149,7 +190056,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -189504,7 +190413,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -189859,7 +190770,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -190214,7 +191127,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -190569,7 +191484,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -190924,7 +191841,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -191279,7 +192198,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -191634,7 +192555,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -191989,7 +192912,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -192344,7 +193269,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -192699,7 +193626,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -193054,7 +193983,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -193409,7 +194340,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -193764,7 +194697,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -194119,7 +195054,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -194474,7 +195411,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -194829,7 +195768,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -195184,7 +196125,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -195539,7 +196482,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -195894,7 +196839,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -196249,7 +197196,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -196604,7 +197553,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -196959,7 +197910,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -197314,7 +198267,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -197669,7 +198624,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -198024,7 +198981,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -198379,7 +199338,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -198734,7 +199695,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -199089,7 +200052,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -199444,7 +200409,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -199799,7 +200766,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -200154,7 +201123,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -200509,7 +201480,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -200864,7 +201837,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -201219,7 +202194,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -201574,7 +202551,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -201929,7 +202908,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -202284,7 +203265,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -202639,7 +203622,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -202994,7 +203979,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -203349,7 +204336,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -203704,7 +204693,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -204059,7 +205050,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -204414,7 +205407,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -204769,7 +205764,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -205124,7 +206121,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -205479,7 +206478,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -205834,7 +206835,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -206189,7 +207192,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -206544,7 +207549,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -206899,7 +207906,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -207254,7 +208263,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -207609,7 +208620,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -207964,7 +208977,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -208319,7 +209334,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -208674,7 +209691,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -209029,7 +210048,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -209384,7 +210405,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -209739,7 +210762,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -210094,7 +211119,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -210449,7 +211476,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -210804,7 +211833,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -211159,7 +212190,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -211514,7 +212547,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -211869,7 +212904,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -212224,7 +213261,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -212579,7 +213618,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -212934,7 +213975,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -213289,7 +214332,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -213644,7 +214689,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -213999,7 +215046,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -214354,7 +215403,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -214709,7 +215760,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -215064,7 +216117,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -215419,7 +216474,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -215774,7 +216831,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -216129,7 +217188,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -216484,7 +217545,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -216839,7 +217902,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -217194,7 +218259,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -217549,7 +218616,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -217904,7 +218973,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -218259,7 +219330,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -218614,7 +219687,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -218969,7 +220044,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -219324,7 +220401,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -219679,7 +220758,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -220034,7 +221115,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -220389,7 +221472,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -220744,7 +221829,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -221099,7 +222186,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -221454,7 +222543,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -221809,7 +222900,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -222164,7 +223257,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -222519,7 +223614,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -222874,7 +223971,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -223229,7 +224328,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -223584,7 +224685,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -223939,7 +225042,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -224294,7 +225399,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -224649,7 +225756,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -225004,7 +226113,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -225359,7 +226470,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -225714,7 +226827,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -226069,7 +227184,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -226424,7 +227541,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -226779,7 +227898,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -227134,7 +228255,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -227489,7 +228612,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -227844,7 +228969,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -228199,7 +229326,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -228554,7 +229683,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -228909,7 +230040,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -229264,7 +230397,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -229619,7 +230754,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -229974,7 +231111,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -230329,7 +231468,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -230684,7 +231825,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -231039,7 +232182,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -231394,7 +232539,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -231749,7 +232896,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -232104,7 +233253,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -232459,7 +233610,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -232814,7 +233967,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -233169,7 +234324,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -233524,7 +234681,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -233879,7 +235038,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -234234,7 +235395,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -234589,7 +235752,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -234944,7 +236109,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -235299,7 +236466,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -235654,7 +236823,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -236009,7 +237180,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -236364,7 +237537,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -236719,7 +237894,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -237074,7 +238251,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -237429,7 +238608,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -237784,7 +238965,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -238139,7 +239322,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -238494,7 +239679,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -238849,7 +240036,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -239204,7 +240393,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -239559,7 +240750,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -239914,7 +241107,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -240269,7 +241464,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -240624,7 +241821,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -240979,7 +242178,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -241334,7 +242535,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -241689,7 +242892,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -242044,7 +243249,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -242399,7 +243606,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -242754,7 +243963,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -243109,7 +244320,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -243464,7 +244677,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -243819,7 +245034,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -244174,7 +245391,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -244529,7 +245748,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -244884,7 +246105,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -245239,7 +246462,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -245594,7 +246819,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -245949,7 +247176,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -246304,7 +247533,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -246659,7 +247890,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -247014,7 +248247,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -247369,7 +248604,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -247724,7 +248961,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -248079,7 +249318,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -248434,7 +249675,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -248789,7 +250032,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -249144,7 +250389,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -249499,7 +250746,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -249854,7 +251103,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -250209,7 +251460,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -250564,7 +251817,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -250919,7 +252174,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -251274,7 +252531,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -251629,7 +252888,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -251984,7 +253245,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -252339,7 +253602,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -252694,7 +253959,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -253049,7 +254316,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -253404,7 +254673,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -253759,7 +255030,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -254114,7 +255387,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -254469,7 +255744,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -254824,7 +256101,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -255179,7 +256458,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -255534,7 +256815,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -255889,7 +257172,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -256244,7 +257529,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -256599,7 +257886,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -256954,7 +258243,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -257309,7 +258600,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -257664,7 +258957,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -258019,7 +259314,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -258374,7 +259671,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -258729,7 +260028,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -259084,7 +260385,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -259439,7 +260742,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -259794,7 +261099,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -260149,7 +261456,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -260504,7 +261813,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -260859,7 +262170,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -261214,7 +262527,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -261569,7 +262884,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -261924,7 +263241,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -262279,7 +263598,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -262634,7 +263955,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -262989,7 +264312,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -263344,7 +264669,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -263699,7 +265026,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -264054,7 +265383,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -264409,7 +265740,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -264764,7 +266097,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -265119,7 +266454,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -265474,7 +266811,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -265829,7 +267168,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -266184,7 +267525,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -266539,7 +267882,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -266894,7 +268239,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -267249,7 +268596,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -267604,7 +268953,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -267959,7 +269310,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -268314,7 +269667,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -268669,7 +270024,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -269024,7 +270381,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -269379,7 +270738,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -269734,7 +271095,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -270089,7 +271452,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -270444,7 +271809,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -270799,7 +272166,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -271154,7 +272523,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -271509,7 +272880,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -271864,7 +273237,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -272219,7 +273594,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -272574,7 +273951,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -272929,7 +274308,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -273284,7 +274665,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -273639,7 +275022,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -273994,7 +275379,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -274349,7 +275736,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -274704,7 +276093,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -275059,7 +276450,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -275414,7 +276807,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -275769,7 +277164,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -276124,7 +277521,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -276479,7 +277878,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -276834,7 +278235,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -277189,7 +278592,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -277544,7 +278949,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -277899,7 +279306,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -278254,7 +279663,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -278609,7 +280020,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -278964,7 +280377,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -279319,7 +280734,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -279674,7 +281091,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -280029,7 +281448,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -280384,7 +281805,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -280739,7 +282162,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -281094,7 +282519,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -281449,7 +282876,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -281804,7 +283233,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -282159,7 +283590,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -282514,7 +283947,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -282869,7 +284304,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -283224,7 +284661,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -283579,7 +285018,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -283934,7 +285375,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -284289,7 +285732,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -284644,7 +286089,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -284999,7 +286446,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -285354,7 +286803,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -285709,7 +287160,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -286064,7 +287517,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -286419,7 +287874,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -286774,7 +288231,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -287129,7 +288588,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -287484,7 +288945,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -287839,7 +289302,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -288194,7 +289659,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -288549,7 +290016,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -288904,7 +290373,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -289259,7 +290730,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -289614,7 +291087,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -289969,7 +291444,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -290324,7 +291801,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -290679,7 +292158,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -291034,7 +292515,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -291389,7 +292872,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -291744,7 +293229,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -292099,7 +293586,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -292454,7 +293943,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -292809,7 +294300,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -293164,7 +294657,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -293519,7 +295014,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -293874,7 +295371,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -294229,7 +295728,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -294584,7 +296085,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -294939,7 +296442,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -295294,7 +296799,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -295649,7 +297156,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -296004,7 +297513,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -296359,7 +297870,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -296714,7 +298227,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -297069,7 +298584,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -297424,7 +298941,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -297779,7 +299298,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -298134,7 +299655,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -298489,7 +300012,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -298844,7 +300369,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -299199,7 +300726,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -299554,7 +301083,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -299909,7 +301440,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -300264,7 +301797,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -300619,7 +302154,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -300974,7 +302511,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -301329,7 +302868,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -301684,7 +303225,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -302039,7 +303582,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -302394,7 +303939,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -302749,7 +304296,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -303104,7 +304653,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -303459,7 +305010,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -303814,7 +305367,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -304169,7 +305724,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -304524,7 +306081,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -304879,7 +306438,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -305234,7 +306795,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -305589,7 +307152,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -305944,7 +307509,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -306299,7 +307866,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -306654,7 +308223,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -307009,7 +308580,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -307364,7 +308937,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -307719,7 +309294,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -308074,7 +309651,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -308429,7 +310008,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -308784,7 +310365,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -309139,7 +310722,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -309494,7 +311079,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -309849,7 +311436,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -310204,7 +311793,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -310559,7 +312150,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -310914,7 +312507,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -311269,7 +312864,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -311624,7 +313221,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -311979,7 +313578,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -312334,7 +313935,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -312689,7 +314292,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -313044,7 +314649,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -313399,7 +315006,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -313754,7 +315363,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -314109,7 +315720,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -314464,7 +316077,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -314819,7 +316434,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -315174,7 +316791,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -315529,7 +317148,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -315884,7 +317505,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -316239,7 +317862,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -316594,7 +318219,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -316949,7 +318576,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -317304,7 +318933,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -317659,7 +319290,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -318014,7 +319647,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -318369,7 +320004,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -318724,7 +320361,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -319079,7 +320718,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -319434,7 +321075,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -319789,7 +321432,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -320144,7 +321789,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -320499,7 +322146,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -320854,7 +322503,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -321209,7 +322860,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -321564,7 +323217,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -321919,7 +323574,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -322274,7 +323931,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -322629,7 +324288,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -322984,7 +324645,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -323339,7 +325002,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -323694,7 +325359,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -324049,7 +325716,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -324404,7 +326073,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -324759,7 +326430,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -325114,7 +326787,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -325469,7 +327144,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -325824,7 +327501,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -326179,7 +327858,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -326534,7 +328215,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -326889,7 +328572,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -327244,7 +328929,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -327599,7 +329286,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -327954,7 +329643,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -328309,7 +330000,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -328664,7 +330357,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -329019,7 +330714,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -329374,7 +331071,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -329729,7 +331428,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -330084,7 +331785,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -330439,7 +332142,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -330794,7 +332499,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -331149,7 +332856,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -331504,7 +333213,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       },
       {
@@ -331859,7 +333570,9 @@
           "20261212": 0,
           "20261213": 0,
           "20261214": 0,
-          "20261215": 0
+          "20261215": 0,
+          "20261216": 0,
+          "20261217": 0
         }
       }
     ],
@@ -332212,9 +333925,11 @@
       "20261212": 0,
       "20261213": 0,
       "20261214": 3,
-      "20261215": 0
+      "20261215": 0,
+      "20261216": 4,
+      "20261217": 9
     },
-    "pulledAt": "2026-12-15T19:06:54.821Z"
+    "pulledAt": "2026-12-17T17:48:09.958Z"
   },
   "hubspot": {
     "enterpriseDeals": [
@@ -333331,7 +335046,7 @@
         "name": "Sift - 10/28/26",
         "company": "Sift",
         "enteredVia": "Stage 0 (Interest)",
-        "stage": "8c55c259-5132-4198-a4b9-36b19723b348",
+        "stage": "4ff97a89-00bc-47ac-9033-876618cff081",
         "source": "ORGANIC_SEARCH"
       },
       {
@@ -333457,7 +335172,7 @@
         "name": "Listen Labs - 11/17/26",
         "company": "Listen Labs",
         "enteredVia": "Stage 0 (Interest)",
-        "stage": "8c55c259-5132-4198-a4b9-36b19723b348",
+        "stage": "69dbe40f-8288-41df-be7a-9dd2172c902e",
         "source": "DIRECT_TRAFFIC"
       },
       {
@@ -333601,7 +335316,7 @@
         "name": "Cloudflare - 11/6/26",
         "company": "Cloudflare",
         "enteredVia": "Stage 0 (Interest)",
-        "stage": "4ff97a89-00bc-47ac-9033-876618cff081",
+        "stage": "69dbe40f-8288-41df-be7a-9dd2172c902e",
         "source": "OFFLINE"
       },
       {
@@ -333621,8 +335336,17 @@
         "enteredVia": "Stage 0 (Interest)",
         "stage": "8c55c259-5132-4198-a4b9-36b19723b348",
         "source": "DIRECT_TRAFFIC"
+      },
+      {
+        "date": "20261217",
+        "dealId": "69990660137",
+        "name": "Observe.AI - 12/8/26",
+        "company": "Observe.AI",
+        "enteredVia": "Stage 0 (Interest)",
+        "stage": "51010f0f-8129-4575-a563-2532d0601dc0",
+        "source": "OFFLINE"
       }
     ],
-    "pulledAt": "2026-12-15T19:06:42.600Z"
+    "pulledAt": "2026-12-17T17:48:03.513Z"
   }
 }

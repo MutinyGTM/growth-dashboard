@@ -1,8 +1,8 @@
 {
   "source": "PostHog project 381053, [Activation] Organization Created (first per person, Eastern day)",
-  "pulledAt": "2026-12-15T19:06:05.986Z",
+  "pulledAt": "2026-12-17T17:47:42.227Z",
   "firstDay": "2026-08-28",
-  "lastDay": "2026-12-15",
+  "lastDay": "2026-12-17",
   "daily": [
     {
       "d": "2026-08-28",
@@ -414,7 +414,11 @@
     },
     {
       "d": "2026-12-15",
-      "n": 2
+      "n": 3
+    },
+    {
+      "d": "2026-12-17",
+      "n": 13
     }
   ]
 }
