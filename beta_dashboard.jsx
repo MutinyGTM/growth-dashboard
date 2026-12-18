@@ -1920,8 +1920,8 @@ function ZoomContainer({ height, children }) {
 const periodBound = (r) => (r?.d ? monDay(r.d) : r?.label ?? '');
 
 // Hidden-category state for the channel charts' legend toggles.
-function useHiddenSet() {
-  const [hidden, setHidden] = useState(() => new Set());
+function useHiddenSet(initial = []) {
+  const [hidden, setHidden] = useState(() => new Set(initial));
   const toggle = (label) => setHidden((prev) => { const n = new Set(prev); if (n.has(label)) n.delete(label); else n.add(label); return n; });
   return { hidden, toggle, showAll: () => setHidden(new Set()) };
 }
@@ -2984,7 +2984,7 @@ function VisitorsByChannelCard() {
 // Website visitors by channel — Framer (Nick, Oct 16). Same categories, colors,
 // stacking and Fiscal-YTD monthly rule as the GA4 channel charts; one channel
 // per visitor (first pageview), so the bars add up to the Framer visitors card.
-function FramerVisitorsByChannelCard() {
+function FramerVisitorsByChannelCard({ groupToggle }) {
   const M = useModel();
   const F = M.FRAMER;
   const monthly = M.MONTHLY_COLS;
@@ -3001,11 +3001,12 @@ function FramerVisitorsByChannelCard() {
         accent={C.blue}
         title="Website visitors by channel"
         question={`Where are visitors coming from? · ${M.grainAdj}`}
-        footnote={`Framer Analytics unique visitors by channel. Each visitor's channel comes from its first pageview that day: utm_source / utm_medium if present, otherwise the referrer (search engines → Search + AEO, chatgpt.com / claude.ai / gemini / perplexity → Search + AEO, linkedin.com and the LinkedIn app → LinkedIn, X / Reddit / Facebook / Instagram / YouTube / Hacker News → Social, Gmail / Outlook / newsletters / utm_medium=email → Email, any other site → Referral, nothing → Direct). Bucketed with the same rules as the GA4 channel charts. Framer only gets a referrer when the browser sends one, so Direct is large (~⅔ of visitors) — it includes dark social, Slack / Teams desktop apps and typed URLs. Channels add up to the Website visitors card. ${monthly ? colNote(M) : 'Faintly striped bar = week in progress.'}`}
+        footnote={`Framer Analytics unique visitors by channel (switch Group by to Source to see the individual sites and tools inside each channel). Each visitor's channel comes from its first pageview that day: utm_source / utm_medium if present, otherwise the referrer (search engines → Search + AEO, chatgpt.com / claude.ai / gemini / perplexity → Search + AEO, linkedin.com and the LinkedIn app → LinkedIn, X / Reddit / Facebook / Instagram / YouTube / Hacker News → Social, Gmail / Outlook / newsletters / utm_medium=email → Email, any other site → Referral, nothing → Direct). Bucketed with the same rules as the GA4 channel charts. Framer only gets a referrer when the browser sends one, so Direct is large (~⅔ of visitors) — it includes dark social, Slack / Teams desktop apps and typed URLs. Channels add up to the Website visitors card. ${monthly ? colNote(M) : 'Faintly striped bar = week in progress.'}`}
       >
         <StatRow delta={<Delta value={pctChange(F.visitors, F.visitorsPrev)} />}>
           <Stat label={`Actual · ${framerWinLabel(F)}`} value={fmtInt(F.visitors)} explain={`${fmtInt(F.visitors)} unique visitors (Framer) from ${framerWinLabel(F)}, split by where they came from below.`} />
         </StatRow>
+        {groupToggle && <div style={{ display: 'flex', justifyContent: 'flex-start', marginTop: 12 }}>{groupToggle}</div>}
         <SideLegend legend={(
           <LegendTable
             title={`${M.label} · ${framerWinLabel(F)}`}
@@ -3067,17 +3068,25 @@ const refSourceOf = (sourceMedium) => {
   const hit = REF_NAMES.find(([re]) => re.test(src));
   return hit ? hit[1] : src;
 };
-const FRAMER_REF = framerJson.channels.map((r) => ({ d: r.d, src: refSourceOf(r.sourceMedium), sm: r.sourceMedium, n: r.visitors || 0 }));
+const FRAMER_REF = framerJson.channels.map((r) => ({ d: r.d, src: refSourceOf(r.sourceMedium), sm: r.sourceMedium, ch: channelOf(r), n: r.visitors || 0 }));
 const framerRefIn = (a, b) => FRAMER_REF.filter((r) => r.d >= a && r.d <= b);
-// Muted, distinct (Nick's palette, Dec 1); rank 1 → first colour. Rest = grey.
-const REF_COLORS = [C.purple, '#4C78A8', '#72B7B2', '#E07A5F', '#E9C46A', '#A9CF8E', '#C9A0F0', '#9DB4C0'];
-const REF_TOP = REF_COLORS.length;
+// Colours (Dec 18, merged into the channel card behind a Group by toggle): the
+// biggest source in each channel takes that channel's colour (so Google matches
+// Search + AEO, LinkedIn matches LinkedIn, Direct is the same grey in both
+// views); every other top source gets a muted, distinct hue (Nick's palette,
+// Dec 1) that no channel uses. Rest = grey.
+const REF_COLORS = ['#4C78A8', '#72B7B2', '#E07A5F', '#E9C46A', '#A9CF8E', '#C9A0F0', '#9DB4C0', '#B279A2'];
+const REF_TOP = 8;
 const REF_OTHER = { name: 'All other sources', color: '#D9D9D9' };
+const REF_DIRECT = { name: 'Direct', color: C.lightGrey };
+const CHANNEL_COLOR = Object.fromEntries(CHANNELS.map((c) => [c.key, c.color]));
 
-function FramerVisitorsBySourceCard() {
+function FramerVisitorsBySourceCard({ groupToggle }) {
   const M = useModel();
   const F = M.FRAMER;
-  const H = useHiddenSet();
+  // Direct is in the series (so the total matches Group by: Channel) but starts
+  // hidden: at ~⅔ of visitors it would flatten every other source.
+  const H = useHiddenSet([REF_DIRECT.name]);
   const [view, setViewState] = useState(() => {
     try { return window.localStorage.getItem('beta-ref-source-view') === 'table' ? 'table' : 'chart'; } catch (e) { return 'chart'; }
   });
@@ -3088,19 +3097,35 @@ function FramerVisitorsBySourceCard() {
   const bySrc = new Map();
   for (const r of rows) if (r.src) bySrc.set(r.src, (bySrc.get(r.src) || 0) + r.n);
   const ranked = [...bySrc.entries()].sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1));
-  const top = ranked.slice(0, REF_TOP).map(([name, n], i) => ({ name, n, color: REF_COLORS[i] }));
+  // Each source's channel = the channel most of its visitors fall in.
+  const chOfSrc = new Map();
+  { const t = new Map();
+    for (const r of rows) if (r.src) { const k = `${r.src}\u0000${r.ch}`; t.set(k, (t.get(k) || 0) + r.n); }
+    const best = new Map();
+    for (const [k, n] of t) { const [src, ch] = k.split('\u0000'); if (!best.has(src) || n > best.get(src)) { best.set(src, n); chOfSrc.set(src, ch); } } }
+  const usedCh = new Set();
+  let pi = 0;
+  const top = ranked.slice(0, REF_TOP).map(([name, n]) => {
+    const ch = chOfSrc.get(name);
+    let color;
+    if (ch && CHANNEL_COLOR[ch] && ch !== 'Direct' && ch !== 'Unassigned' && !usedCh.has(ch)) { usedCh.add(ch); color = CHANNEL_COLOR[ch]; }
+    else color = REF_COLORS[pi++ % REF_COLORS.length];
+    return { name, n, color, ch };
+  });
   const topSet = new Set(top.map((t) => t.name));
   const otherN = ranked.slice(REF_TOP).reduce((t, [, n]) => t + n, 0);
-  const series = [...top, ...(otherN ? [{ ...REF_OTHER, n: otherN }] : [])];
-  const total = series.reduce((t, x) => t + x.n, 0);
-  const shown = series.filter((x) => !H.hidden.has(x.name)); // biggest at the bottom of the stack
-  const keyOf = (src) => (topSet.has(src) ? src : REF_OTHER.name);
+  const referred = [...top, ...(otherN ? [{ ...REF_OTHER, n: otherN }] : [])];
+  const referredTotal = referred.reduce((t, x) => t + x.n, 0);
+  // Stack: Direct at the bottom (as in Group by: Channel), then biggest first.
+  const series = [{ ...REF_DIRECT, n: direct }, ...referred];
+  const total = referredTotal + direct;
+  const shown = series.filter((x) => !H.hidden.has(x.name));
+  const keyOf = (src) => (!src ? REF_DIRECT.name : topSet.has(src) ? src : REF_OTHER.name);
   const lastDay = FRAMER_END < DATA_END ? FRAMER_END : DATA_END;
   const cols = fromRows(M.WEEKS, FRAMER_START).map((w) => {
     const out = { ...w, partial: w.partial || w.end > lastDay, total: 0 };
     for (const x of series) out[x.name] = 0;
     for (const r of framerRefIn(w.start < FRAMER_START ? FRAMER_START : w.start, w.end > lastDay ? lastDay : w.end)) {
-      if (!r.src) continue;
       out[keyOf(r.src)] += r.n; out.total += r.n;
     }
     return out;
@@ -3120,7 +3145,7 @@ function FramerVisitorsBySourceCard() {
   const td = { ...tabular, fontFamily: FONT_BODY, fontSize: 13.5, padding: '9px 14px', textAlign: 'right', borderBottom: `1px solid ${C.lightGrey}`, whiteSpace: 'nowrap' };
   const tip = (
     <span style={{ display: 'block' }}>
-      <b style={{ color: C.black }}>Which sites and tools send us visitors.</b> Framer's referring source for each visitor (like Framer's Sources → Referrer list), grouped so variants count once (linkedin.com, lnkd.in and the LinkedIn app = LinkedIn). Direct visitors (no referrer) aren't shown.
+      <b style={{ color: C.black }}>Which sites and tools send us visitors.</b> Framer's referring source for each visitor (like Framer's Sources → Referrer list), grouped so variants count once (linkedin.com, lnkd.in and the LinkedIn app = LinkedIn). Direct (no referrer) is hidden in the chart by default; click it in the legend to add it back.
       <span style={{ display: 'block', marginTop: 5 }}>Showing: {view === 'chart' ? M.grainAdj : M.label}</span>
     </span>
   );
@@ -3128,24 +3153,28 @@ function FramerVisitorsBySourceCard() {
     <div className="full">
       <Card from={FRAMER_START}
         accent={C.blue}
-        title="Website visitors by referring source"
+        title="Website visitors by source"
         question={tip}
-        footnote={`Framer Analytics unique visitors (same visitors as Website visitors by channel), by where each came from on its first pageview that day: utm_source if the link had one, otherwise the search engine, otherwise the referring site. Variants of the same source are merged (LinkedIn = linkedin.com, lnkd.in, the LinkedIn Android app, utm_source=linkedin / li; Gmail = mail.google.com + the Gmail app; X = t.co / x.com); the table lists every source with its raw source / medium underneath. The chart shows the top ${REF_TOP} sources in the period; the rest are grouped as All other sources. Direct visitors (no referrer: typed URLs, bookmarks, Slack / Teams desktop and other dark social) are left out, as in Framer's own list — ${fmtInt(direct)} in this period. Framer counts a visitor once per day, so numbers can differ a little from Framer's own dashboard for multi-day ranges. ${'Faintly striped bar = period in progress.'}`}
+        footnote={`Framer Analytics unique visitors — the same visitors as Group by: Channel, broken down to the site or tool each came from on its first pageview that day: utm_source if the link had one, otherwise the search engine, otherwise the referring site. Variants of the same source are merged (LinkedIn = linkedin.com, lnkd.in, the LinkedIn Android app, utm_source=linkedin / li; Gmail = mail.google.com + the Gmail app; X = t.co / x.com); the table lists every source with its raw source / medium underneath. The chart shows the top ${REF_TOP} sources in the period; the rest are grouped as All other sources. The biggest source in each channel uses that channel's colour (e.g. Google = Search + AEO). Direct visitors (no referrer: typed URLs, bookmarks, Slack / Teams desktop and other dark social) — ${fmtInt(direct)} in this period — start hidden because they would flatten every other source; click Direct in the legend to show them, and the bars then add up to the same total as Group by: Channel. Framer counts a visitor once per day, so numbers can differ a little from Framer's own dashboard for multi-day ranges. ${'Faintly striped bar = period in progress.'}`}
       >
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 12 }}>
+        <StatRow delta={<Delta value={pctChange(F.visitors, F.visitorsPrev)} />}>
+          <Stat label={`Actual · ${framerWinLabel(F)}`} value={fmtInt(F.visitors)} explain={`${fmtInt(F.visitors)} unique visitors (Framer) from ${framerWinLabel(F)}, split by the site or tool they came from below.`} />
+        </StatRow>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: groupToggle ? 'space-between' : 'flex-end', alignItems: 'center', marginTop: 12 }}>
+          {groupToggle}
           <ViewToggle value={view} onChange={setView} options={[{ value: 'chart', label: `${M.grainLabel} chart` }, { value: 'table', label: 'Table' }]} />
         </div>
         {view === 'chart' ? (
           <SideLegend legend={(
             <LegendTable
               title={`${M.label} · ${framerWinLabel(F)}`}
-              unit="referred visitors"
+              unit="visitors"
               total={total}
-              items={series.map((x) => ({ label: x.name, color: x.color, n: x.n }))}
+              items={[...referred, series[0]].map((x) => ({ label: x.name, color: x.color, n: x.n }))}
               hidden={H.hidden}
               onToggle={H.toggle}
               onShowAll={H.showAll}
-              note={`Plus ${fmtInt(direct)} direct visitors (no referrer), not shown.`}
+              note={H.hidden.has(REF_DIRECT.name) ? `Direct (no referrer) is hidden — click it to show it.` : undefined}
             />
           )}>
             <ZoomContainer height={400}>
@@ -3161,7 +3190,7 @@ function FramerVisitorsBySourceCard() {
                       label: x.name, color: x.color,
                       value: `${fmtInt(payload[0].payload[x.name])} · ${fmtPct(pct(payload[0].payload[x.name], payload[0].payload.total), 0)}`,
                     }))}
-                    note={H.hidden.size ? `${fmtInt(shownTotal(payload[0].payload))} of ${fmtInt(payload[0].payload.total)} referred visitors shown` : `${fmtInt(payload[0].payload.total)} referred visitors (direct not shown)`}
+                    note={H.hidden.size ? `${fmtInt(shownTotal(payload[0].payload))} of ${fmtInt(payload[0].payload.total)} visitors shown${H.hidden.has(REF_DIRECT.name) ? ' (Direct hidden)' : ''}` : `${fmtInt(payload[0].payload.total)} visitors`}
                   />
                 ) : null} />
                 {shown.map((x) => (
@@ -3198,13 +3227,13 @@ function FramerVisitorsBySourceCard() {
                           <span>{fmtInt(r.n)}</span>
                         </span>
                       </td>
-                      <td style={{ ...td, paddingRight: 30 }}>{fmtPct(pct(r.n, total), 1)}</td>
+                      <td style={{ ...td, paddingRight: 30 }}>{fmtPct(pct(r.n, referredTotal), 1)}</td>
                     </tr>
                     {r.subs.length > 1 && r.subs.map(([sm, n]) => (
                       <tr key={`${r.name}-${sm}`} style={{ background: C.paper }}>
                         <td style={{ ...td, textAlign: 'left', paddingLeft: 44, fontWeight: 500, fontSize: 12.5, color: C.muted }}><span style={{ marginRight: 8 }}>↳</span>{sm}</td>
                         <td style={{ ...td, textAlign: 'left', fontSize: 12.5 }}>{fmtInt(n)}</td>
-                        <td style={{ ...td, paddingRight: 30, fontSize: 12.5, color: C.muted }}>{fmtPct(pct(n, total), 1)}</td>
+                        <td style={{ ...td, paddingRight: 30, fontSize: 12.5, color: C.muted }}>{fmtPct(pct(n, referredTotal), 1)}</td>
                       </tr>
                     ))}
                   </React.Fragment>
@@ -3220,12 +3249,17 @@ function FramerVisitorsBySourceCard() {
                 )}
                 <tr style={{ background: C.paper }}>
                   <td style={{ ...td, textAlign: 'left', paddingLeft: 30, fontWeight: 700 }}>Total referred</td>
-                  <td style={{ ...td, textAlign: 'left', fontWeight: 700 }}>{fmtInt(total)}</td>
+                  <td style={{ ...td, textAlign: 'left', fontWeight: 700 }}>{fmtInt(referredTotal)}</td>
                   <td style={{ ...td, paddingRight: 30, fontWeight: 700 }}>100%</td>
                 </tr>
                 <tr>
-                  <td style={{ ...td, textAlign: 'left', paddingLeft: 30, color: C.muted, borderBottom: 'none' }}>Direct (no referrer, not in chart)</td>
-                  <td style={{ ...td, textAlign: 'left', color: C.muted, borderBottom: 'none' }}>{fmtInt(direct)}</td>
+                  <td style={{ ...td, textAlign: 'left', paddingLeft: 30, color: C.muted }}>Direct (no referrer)</td>
+                  <td style={{ ...td, textAlign: 'left', color: C.muted }}>{fmtInt(direct)}</td>
+                  <td style={{ ...td, paddingRight: 30 }} />
+                </tr>
+                <tr>
+                  <td style={{ ...td, textAlign: 'left', paddingLeft: 30, fontWeight: 700, borderBottom: 'none' }}>All visitors</td>
+                  <td style={{ ...td, textAlign: 'left', fontWeight: 700, borderBottom: 'none' }}>{fmtInt(total)}</td>
                   <td style={{ ...td, paddingRight: 30, borderBottom: 'none' }} />
                 </tr>
               </tbody>
@@ -3235,6 +3269,23 @@ function FramerVisitorsBySourceCard() {
       </Card>
     </div>
   );
+}
+
+// One card, two groupings (Nick, Dec 18): Group by Channel (the 7 buckets) or
+// Source (the sites / tools inside them). Same visitors and headline in both,
+// so the two old side-by-side cards no longer look like conflicting totals.
+function FramerVisitorsWhereCard() {
+  const [groupBy, setGroupByState] = useState(() => {
+    try { return window.localStorage.getItem('beta-visitors-groupby') === 'source' ? 'source' : 'channel'; } catch (e) { return 'channel'; }
+  });
+  const setGroupBy = (v) => { setGroupByState(v); try { window.localStorage.setItem('beta-visitors-groupby', v); } catch (e) { /* ignore */ } };
+  const toggle = (
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+      <span style={{ ...eyebrow, fontSize: 10 }}>Group by</span>
+      <ViewToggle value={groupBy} onChange={setGroupBy} options={[{ value: 'channel', label: 'Channel' }, { value: 'source', label: 'Source' }]} />
+    </span>
+  );
+  return groupBy === 'source' ? <FramerVisitorsBySourceCard groupToggle={toggle} /> : <FramerVisitorsByChannelCard groupToggle={toggle} />;
 }
 
 // Website visitors by channel — Sessions (Active Users Oct 14 → sessions Oct 15).
@@ -6790,8 +6841,7 @@ function SectionsFor({ view }) {
         <Grid>
           {/* Hidden Oct 15 (Nick): <VisitorsByChannelCard />. GA4 version hidden Oct 16:
               {GA4_AU.has && <VisitorsActiveUsersByChannelCard />} */}
-          <FramerVisitorsByChannelCard />
-          <FramerVisitorsBySourceCard />
+          <FramerVisitorsWhereCard />
         </Grid>
       </>
     );
