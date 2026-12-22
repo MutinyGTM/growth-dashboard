@@ -1,9 +1,9 @@
 {
   "source": "HubSpot contacts (Original Traffic Source), looked up by sign up email",
-  "pulledAt": "2026-12-17T17:47:46.547Z",
+  "pulledAt": "2026-12-22T17:08:52.889Z",
   "trackingFromUtc": "2026-11-17T19:00:00Z",
   "firstDay": "2026-11-17",
-  "lastOrgUtc": "2026-12-17T16:33:45.804Z",
+  "lastOrgUtc": "2026-12-22T10:16:46.361Z",
   "signups": [
     {
       "uid": "97fc572b-444a-4021-982a-108081992f7e",
@@ -1317,6 +1317,118 @@
       "d2": "",
       "rec": "Tracking code interaction",
       "cr": "2026-12-17T16:32:37.097Z"
+    },
+    {
+      "uid": "e73e4246-d58e-4ad3-b46c-4f8e9fbd0e9f",
+      "d": "2026-12-17",
+      "orgUtc": "2026-12-17T18:13:43.284Z",
+      "hs": "271042071644",
+      "src": "DIRECT_TRAFFIC",
+      "d1": "app.mutinyhq.com/register",
+      "d2": "",
+      "rec": "Twilio Segment",
+      "cr": "2026-12-17T18:13:45.867Z"
+    },
+    {
+      "uid": "bbf76732-ca71-4db0-94ef-865856fe87da",
+      "d": "2026-12-17",
+      "orgUtc": "2026-12-17T19:36:01.257Z",
+      "hs": "270450548894",
+      "src": "DIRECT_TRAFFIC",
+      "d1": "www.mutinyhq.com/",
+      "d2": "",
+      "rec": "Tracking code interaction",
+      "cr": "2026-12-17T19:36:04.550Z"
+    },
+    {
+      "uid": "240aa75f-df1d-404d-bf85-c5769f597ccf",
+      "d": "2026-12-18",
+      "orgUtc": "2026-12-18T10:32:51.983Z",
+      "hs": "271060185459",
+      "src": "OFFLINE",
+      "d1": "INTEGRATION",
+      "d2": "1127026",
+      "rec": "Twilio Segment",
+      "cr": "2026-12-17T20:23:10.555Z"
+    },
+    {
+      "uid": "7688b938-7518-4795-921d-494e3f96fc3e",
+      "d": "2026-12-18",
+      "orgUtc": "2026-12-18T17:12:32.477Z",
+      "hs": "263736289567",
+      "src": "OFFLINE",
+      "d1": "INTEGRATION",
+      "d2": "1127026",
+      "rec": "Twilio Segment",
+      "cr": "2026-11-18T20:40:09.207Z",
+      "pre": 1
+    },
+    {
+      "uid": "bfaa4217-6533-4689-8ca2-4606257b02a4",
+      "d": "2026-12-18",
+      "orgUtc": "2026-12-19T01:00:54.042Z",
+      "hs": "271345448563",
+      "src": "OFFLINE",
+      "d1": "INTEGRATION",
+      "d2": "1127026",
+      "rec": "Twilio Segment",
+      "cr": "2026-12-19T01:00:30.123Z"
+    },
+    {
+      "uid": "c9daec9d-61e9-44f0-bdd3-d6c3c9748cce",
+      "d": "2026-12-19",
+      "orgUtc": "2026-12-19T16:12:07.499Z",
+      "hs": "271466803330",
+      "src": "DIRECT_TRAFFIC",
+      "d1": "app.mutinyhq.com/register",
+      "d2": "",
+      "rec": "Tracking code interaction",
+      "cr": "2026-12-19T16:11:52.654Z"
+    },
+    {
+      "uid": "1d6d8aa3-b40d-437a-8b63-f12c6ef4eb19",
+      "d": "2026-12-20",
+      "orgUtc": "2026-12-20T13:59:16.908Z",
+      "hs": "271590586900",
+      "src": "OFFLINE",
+      "d1": "INTEGRATION",
+      "d2": "1127026",
+      "rec": "Twilio Segment",
+      "cr": "2026-12-20T13:59:22.056Z"
+    },
+    {
+      "uid": "f9d53f3a-e3b5-4174-9b8e-ada456212c0b",
+      "d": "2026-12-20",
+      "orgUtc": "2026-12-20T19:08:43.105Z",
+      "hs": "271617928587",
+      "src": "REFERRALS",
+      "d1": "30mpc.com",
+      "d2": "www.30mpc.com/",
+      "rec": "Tracking code interaction",
+      "cr": "2026-12-20T19:07:03.103Z"
+    },
+    {
+      "uid": "ac8b9afc-539b-4907-bb4d-c91e684fa841",
+      "d": "2026-12-21",
+      "orgUtc": "2026-12-21T21:01:10.558Z",
+      "hs": "266733810689",
+      "src": "OFFLINE",
+      "d1": "",
+      "d2": "",
+      "rec": "Sequel.io",
+      "cr": "2026-12-01T20:36:32.552Z",
+      "pre": 1
+    },
+    {
+      "uid": "d5f0792f-23c4-486c-acbe-164aa1971261",
+      "d": "2026-12-22",
+      "orgUtc": "2026-12-22T10:16:46.361Z",
+      "hs": "271864457028",
+      "src": "REFERRALS",
+      "d1": "accounts.google.com",
+      "d2": "accounts.google.com/",
+      "rec": "Twilio Segment",
+      "cr": "2026-12-22T10:16:50.292Z"
     }
   ]
 }
