@@ -2193,7 +2193,7 @@
     },
     "examples": [
       {
-        "engine": "chatgpt",
+        "engine": "chatgpt (gpt-6)",
         "chat_date": "2026-12-16",
         "prompt": "Best tool for personalized sales content",
         "flags": [
@@ -2205,11 +2205,11 @@
           "blog.hubspot.com/sales/ai-sales-tools (cited 1x)",
           "dupple.com/learn/best-ai-sales-tools (cited 1x)",
           "mutinyhq.com/blog/the-best-ai-sales-tools-in-2026-a-buyer-s-guide-for-b2b-gtm-teams (cited 1x)",
-          "retrieved only: hostinger.com, syncgtm.com/blog/best-sales-personalization-tools-2026, technologyadvice.com, edutrion.com, toolradar.com, aiinsales.org, saas-expert.com, s3 webflow 'the-personalization-playbook.pdf'"
+          "retrieved only: syncgtm.com/blog/best-sales-personalization-tools-2026, edutrion.com/blog/best-platforms-for-customized-sales-interactions, aiinsales.org/guides/sales-outreach-personalization-tools, s3 webflow 'the-personalization-playbook.pdf', hostinger, toolradar, saas-expert"
         ]
       },
       {
-        "engine": "chatgpt",
+        "engine": "chatgpt (gpt-6)",
         "chat_date": "2026-12-15",
         "prompt": "Best AI tools for revenue teams",
         "flags": [
@@ -2222,10 +2222,167 @@
           "usergems.com/blog/best-revenue-intelligence-platforms (cited 1x)",
           "mindtickle.com/blog/best-ai-sales-tools-for-revenue-teams (cited 1x)",
           "attention.com/blog-posts/13-best-ai-sales-tools-in-2026 (cited 1x)",
-          "(sources carried from 2026-12-15 record; same chat)"
+          "retrieved only: guideflow.com/blog/best-revenue-intelligence-platforms, dupple.com/learn/best-revenue-intelligence-platforms, mutinyhq.com buyer's-guide blog"
         ]
       }
     ],
-    "notes": "Run fired late (scheduled Dec 16, ran Dec 17 07:36 MT); no separate Dec 16 record. Only 17 Mutiny-mention chats Dec 16-17 (Dec 17 partial, 7 so far), so window extended to Dec 15 and the 3 most recent Dec 15 chats added and re-read. Fresh Dec 16-17: 1 of 17 flagged. Dec 17 alone: 0 of 7 (all 6 Perplexity + ChatGPT 'AI agent that creates sales content' and ChatGPT 'AI-native Highspot alternative' clean: 'Sales presentations, business cases, proposals'; 'More sales execution assistant than traditional enablement LMS'). Only flag on fresh data is the long-running ChatGPT 'Best tool for personalized sales content' offender, which regressed to explicit 'web personalization' best-for label (Dec 15 version was table-only). Carry-over flag: ChatGPT 'Best AI tools for revenue teams' Dec 15 (already in Dec 15 record). PRICE FLAG TESTED FOR FIRST TIME: Google AIO 'AI tool that drafts follow-ups after every sales call' (Dec 16) states 'free plan; Business at $50/month', correct. Borderline, not flagged: ChatGPT 'AI-native Highspot alternative' Dec 16 says 'AI agents that create personalized, deal-specific sales assets and automate GTM workflows' (GTM is secondary, primary description is deal assets; rest of answer is sales-execution framing). Framer preview URL (energized-premise-816902...framer.app/faqs/what-are-the-best-alternatives-to-highspot...) back in ChatGPT Highspot-alt sources Dec 17 (retrieved only, 0 citations). mutinyhq.com buyer's-guide blog cited 1x again in the flagged personalized-content chat. Final verdict: last 7 records (Dec 7, 9, 10, 11, 14, 15, 17) = 15 flagged / 140 sampled = 2.1 of 20; target 0 of 20 not met."
+    "notes": "Second run on 2026-12-17 (16:15 MT, today's scheduled slot; earlier 07:36 run was the late Dec 16 firing). Replaced the earlier Dec 17 record. Peec still returns only 7 Mutiny-mention chats for Dec 17 and 10 for Dec 16 (identical chat IDs), so window extended to Dec 15 (3 most recent Dec 15 chats). All 20 re-read fresh; results unchanged: 2 of 20 flagged, both ChatGPT, both on the two long-running offender prompts. Dec 17 alone: 0 of 7 (5 Perplexity + 2 ChatGPT clean, e.g. ChatGPT 'AI agent that creates sales content': 'Sales presentations, business cases, proposals'). Perplexity 0 of 12 flagged in window; Google AIO 0 of 1 (correct price: 'free plan; Business at $50/month'). Borderline not flagged: ChatGPT 'AI-native Highspot alternative' Dec 16 'automate GTM workflows' (secondary). Final verdict: last 7 records (Dec 7, 9, 10, 11, 14, 15, 17) = 15 flagged / 140 sampled = 2.1 per 20; target 0 of 20 not met."
+  },
+  {
+    "date": "2026-12-19",
+    "window_days": 3,
+    "window": "2026-12-17 to 2026-12-19",
+    "sampled": 20,
+    "flagged": 1,
+    "by_flag": {
+      "cro": 1,
+      "abm": 0,
+      "price": 0,
+      "gtm_agent": 0
+    },
+    "by_day": {
+      "2026-12-17": {
+        "sampled": 3,
+        "flagged": 0
+      },
+      "2026-12-18": {
+        "sampled": 9,
+        "flagged": 1
+      },
+      "2026-12-19": {
+        "sampled": 8,
+        "flagged": 0
+      }
+    },
+    "examples": [
+      {
+        "engine": "chatgpt (gpt-6)",
+        "chat_date": "2026-12-18",
+        "prompt": "Best AI tools for revenue teams",
+        "flags": [
+          "cro"
+        ],
+        "quote": "Mutiny | Website personalization and conversion",
+        "sources": [
+          "salesforce.com/sales/ai/ai-sales-tools (cited 1x)",
+          "blog.hubspot.com/sales/enterprise-sales-automation-software (cited 1x)",
+          "zapier.com/blog/revenue-intelligence-platform (cited 1x)",
+          "retrieved only: attention.com/blog-posts/13-best-ai-sales-tools-in-2026, sendtrumpet.com/blog-posts/best-ai-tools-for-sales-and-customer-success-teams-in-2026, guideflow.com/blog/ai-sales-agents, theairankings.com/best-ai-for-sales, itechguides.com, saas-expert.com, makesaasbetter.com, mutinyhq.com buyer's-guide blog"
+        ]
+      }
+    ],
+    "notes": "Run 2026-12-19 16:26 MT (scheduled 14:35). Only 8 Mutiny-mention chats on Dec 19 and 9 on Dec 18, so window extended to Dec 17 (3 most recent Dec 17 chats). All 20 read fresh. 1 of 20 flagged: ChatGPT 'Best AI tools for revenue teams' Dec 18, the long-running offender prompt, Mutiny in an 'Other tools' table as website personalization; Mutiny not mentioned on that prompt Dec 19. Dec 19 alone: 0 of 8 (6 Perplexity, 1 ChatGPT, 1 Google AIO). Perplexity 0 of 13 flagged, consistently 'notetaker/call notes and follow-ups/deal assets'. Google AIO links mutinyhq.com/faqs/how-do-you-use-ai-in-an-active-sales-deal. Borderline not flagged (minor-bullet rule): ChatGPT 'AI-native Highspot alternative' Dec 19 bullets 'Personalized buyer experiences' and 'GTM workflow automation', primary framing 'AI-generated account-specific sales content'. No pricing figures for Mutiny in any chat; price flag untested. No 'Best tool for personalized sales content' Mutiny mention in window. No record for 2026-12-18."
+  },
+  {
+    "date": "2026-12-20",
+    "window_days": 3,
+    "window": "2026-12-18 to 2026-12-20",
+    "sampled": 20,
+    "flagged": 2,
+    "by_flag": {
+      "cro": 0,
+      "abm": 1,
+      "price": 0,
+      "gtm_agent": 1
+    },
+    "by_day": {
+      "2026-12-18": {
+        "sampled": 3,
+        "flagged": 0
+      },
+      "2026-12-19": {
+        "sampled": 8,
+        "flagged": 0
+      },
+      "2026-12-20": {
+        "sampled": 9,
+        "flagged": 2
+      }
+    },
+    "examples": [
+      {
+        "engine": "chatgpt (gpt-6)",
+        "chat_date": "2026-12-20",
+        "prompt": "Best tool for personalized sales content",
+        "flags": [
+          "abm"
+        ],
+        "quote": "1. Mutiny (Best for account personalization) - Personalized landing pages and sales experiences ... Useful for enterprise ABM.",
+        "sources": [
+          "retrieved only (citation_count 0): blog.hubspot.com/sales/ai-sales-tools, mutinyhq.com/blog/the-best-ai-sales-tools-in-2026-a-buyer-s-guide-for-b2b-gtm-teams, highspot.com, outreach.ai/pricing, technologyadvice.com/blog/sales/best-ai-prospecting-tools, saleshandy.com/blog/ai-sales-tools, cirrusinsight.com/blog/ai-sales-prospecting"
+        ]
+      },
+      {
+        "engine": "chatgpt (gpt-6)",
+        "chat_date": "2026-12-20",
+        "prompt": "AI-native sales enablement platform",
+        "flags": [
+          "gtm_agent"
+        ],
+        "quote": "Mutiny | Personalized deal content and GTM agents",
+        "sources": [
+          "spekit.com (cited 1x)",
+          "cirrusinsight.com/blog/ai-sales-enablement (cited 1x)",
+          "showpad.com/blog/ai-sales-enablement-platforms-2026-buyers-guide (cited 1x)",
+          "mutinyhq.com/blog/the-best-sales-enablement-tools-in-2026-a-buyer-s-guide-for-b2b-sales-teams (cited 1x)",
+          "retrieved only: g2.com/categories/sales-enablement/enterprise, goconsensus.com/blog/best-sales-enablement-tools, replicatelabs.ai (2 posts), hihobbes.com/blogs/top-ai-agent-for-sales-enablement, tribble.ai/blog/ai-sales-enablement-engineer-b2b-presales"
+        ]
+      }
+    ],
+    "notes": "Run 2026-12-20 ~15:15 MT (scheduled 14:35). 9 Mutiny-mention chats on Dec 20 and 8 on Dec 19, so window extended to Dec 18 (3 most recent Dec 18 chats). All 20 read fresh. 2 of 20 flagged, both ChatGPT on Dec 20. 'Best tool for personalized sales content' returned to ChatGPT with Mutiny #1 and 'Best overall', but framed as landing pages + enterprise ABM (flagged abm only, consistent with the Nov 7 'account-specific landing pages' precedent; arguably also cro). 'AI-native sales enablement platform' table row 'Personalized deal content and GTM agents' flagged d per the Dec 2-4 'agentic GTM' precedent. 'Best AI tools for revenue teams' produced no Mutiny mention in window. Perplexity 0 of 12 flagged, consistently notetaker/call notes/follow-ups/deal assets/mutual action plans. Google AIO 'AI-native sales content platform' Dec 20 clean ('deal-level sales assistant that captures calls'). Borderline not flagged (minor-bullet rule): ChatGPT 'AI-native Highspot alternative' Dec 19 bullets 'Personalized buyer experiences' / 'GTM workflow automation' with 'Agent-first' label; ChatGPT Highspot-alt Dec 20 'Agent-first approach' (not 'GTM agent'). Both flagged chats retrieved Mutiny's own buyer's-guide blog posts (one slug contains 'b2b-gtm-teams'). No pricing figures for Mutiny in any chat; price flag untested. Last-7-record average (Dec 10, 11, 14, 15, 17, 19, 20): 15/140 = 2.1 of 20 (10.7%); target 0 of 20 not met."
+  },
+  {
+    "date": "2026-12-21",
+    "window_days": 2,
+    "window": "2026-12-20 to 2026-12-21",
+    "sampled": 20,
+    "flagged": 2,
+    "by_flag": {
+      "cro": 0,
+      "abm": 1,
+      "price": 0,
+      "gtm_agent": 1
+    },
+    "by_day": {
+      "2026-12-20": {
+        "sampled": 8,
+        "flagged": 2
+      },
+      "2026-12-21": {
+        "sampled": 12,
+        "flagged": 0
+      }
+    },
+    "examples": [
+      {
+        "engine": "chatgpt (gpt-6)",
+        "chat_date": "2026-12-20",
+        "prompt": "Best tool for personalized sales content",
+        "flags": [
+          "abm"
+        ],
+        "quote": "1. Mutiny (Best for account personalization) - Personalized landing pages and sales experiences ... Useful for enterprise ABM.",
+        "sources": [
+          "retrieved only (citation_count 0): blog.hubspot.com/sales/ai-sales-tools, mutinyhq.com/blog/the-best-ai-sales-tools-in-2026-a-buyer-s-guide-for-b2b-gtm-teams, highspot.com, outreach.ai/pricing, technologyadvice.com/blog/sales/best-ai-prospecting-tools, saleshandy.com/blog/ai-sales-tools, cirrusinsight.com/blog/ai-sales-prospecting"
+        ]
+      },
+      {
+        "engine": "chatgpt (gpt-6)",
+        "chat_date": "2026-12-20",
+        "prompt": "AI-native sales enablement platform",
+        "flags": [
+          "gtm_agent"
+        ],
+        "quote": "Mutiny | Personalized deal content and GTM agents",
+        "sources": [
+          "spekit.com (cited 1x)",
+          "cirrusinsight.com/blog/ai-sales-enablement (cited 1x)",
+          "showpad.com/blog/ai-sales-enablement-platforms-2026-buyers-guide (cited 1x)",
+          "mutinyhq.com/blog/the-best-sales-enablement-tools-in-2026-a-buyer-s-guide-for-b2b-sales-teams (cited 1x)",
+          "retrieved only: g2.com/categories/sales-enablement/enterprise, goconsensus.com/blog/best-sales-enablement-tools, replicatelabs.ai (2 posts), hihobbes.com/blogs/top-ai-agent-for-sales-enablement, tribble.ai/blog/ai-sales-enablement-engineer-b2b-presales"
+        ]
+      }
+    ],
+    "notes": "Run 2026-12-21 ~15:05 MT. 12 Mutiny-mention chats on Dec 21, so window extended to Dec 20 (8 most recent of 9). All 20 read. 2 of 20 flagged, both ChatGPT chats from Dec 20 already flagged in the Dec 20 record (carryover, not new). Dec 21 alone: 0 of 12 (9 Perplexity, 3 ChatGPT). Neither long-running offender prompt (Best tool for personalized sales content, Best AI tools for revenue teams) produced a Mutiny mention on Dec 21 at run time. Borderline not flagged (vague personalization, no website/ABM wording, per Nov 13 and Dec 7 precedent): ChatGPT Trumpet alternatives Dec 21 (AI personalization, personalized buyer experiences and sales content; cites mutinyhq.com DSR alternatives FAQ 2x) and ChatGPT AI-native sales content platform Dec 21 (AI-driven personalization and account-specific experiences; cites mutinyhq.com AI-native tools FAQ 2x). ChatGPT Highspot-alt Dec 21 has a minor bullet on custom GTM workflows and agents. No pricing figures for Mutiny in any chat; price flag untested. Last-7-record average: 14/140 = 2.0 of 20; target 0 of 20 not met."
   }
 ]
