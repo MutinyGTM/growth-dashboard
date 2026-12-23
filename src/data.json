@@ -1,14 +1,14 @@
 {
   "_emailsMasked": true,
-  "pulledAt": "2026-12-22T17:09:14.446Z",
+  "pulledAt": "2026-12-23T16:42:45.915Z",
   "window": {
     "start": "2026-01-01",
-    "end": "2026-12-22"
+    "end": "2026-12-23"
   },
   "ga4": {
-    "pulledAt": "2026-12-22T17:09:05.672Z",
+    "pulledAt": "2026-12-23T16:42:38.022Z",
     "source": "master-feed.xlsx",
-    "feedRefreshedAt": "2026-12-22T16:54:07.742Z",
+    "feedRefreshedAt": "2026-12-23T16:37:28.334Z",
     "file1": [
       {
         "date": "20260320",
@@ -1375,7 +1375,7 @@
       {
         "date": "20261221",
         "totalUsers": 445,
-        "engagedSessions": 140,
+        "engagedSessions": 158,
         "sessions": 448
       },
       {
@@ -1389,6 +1389,12 @@
         "totalUsers": 443,
         "engagedSessions": 92,
         "sessions": 449
+      },
+      {
+        "date": "20261222",
+        "totalUsers": 443,
+        "engagedSessions": 133,
+        "sessions": 446
       },
       {
         "date": "20260510",
@@ -2003,12 +2009,6 @@
         "sessions": 156
       },
       {
-        "date": "20261222",
-        "totalUsers": 150,
-        "engagedSessions": 30,
-        "sessions": 149
-      },
-      {
         "date": "20260124",
         "totalUsers": 149,
         "engagedSessions": 56,
@@ -2109,6 +2109,12 @@
         "totalUsers": 88,
         "engagedSessions": 43,
         "sessions": 87
+      },
+      {
+        "date": "20261223",
+        "totalUsers": 85,
+        "engagedSessions": 30,
+        "sessions": 85
       },
       {
         "date": "20260801",
@@ -7684,7 +7690,7 @@
         "channelGroup": "Direct",
         "sourceMedium": "(direct) / (none)",
         "eventCount": 1485,
-        "engagedSessions": 83,
+        "engagedSessions": 89,
         "sessions": 342,
         "totalUsers": 341
       },
@@ -7696,6 +7702,15 @@
         "engagedSessions": 49,
         "sessions": 346,
         "totalUsers": 346
+      },
+      {
+        "date": "20261222",
+        "channelGroup": "Direct",
+        "sourceMedium": "(direct) / (none)",
+        "eventCount": 1466,
+        "engagedSessions": 70,
+        "sessions": 341,
+        "totalUsers": 340
       },
       {
         "date": "20260929",
@@ -10479,15 +10494,6 @@
         "totalUsers": 15
       },
       {
-        "date": "20261222",
-        "channelGroup": "Direct",
-        "sourceMedium": "(direct) / (none)",
-        "eventCount": 479,
-        "engagedSessions": 16,
-        "sessions": 123,
-        "totalUsers": 124
-      },
-      {
         "date": "20261026",
         "channelGroup": "Organic Social - LinkedIn",
         "sourceMedium": "linkedin.com / referral",
@@ -11100,6 +11106,15 @@
         "totalUsers": 68
       },
       {
+        "date": "20261222",
+        "channelGroup": "Organic Search",
+        "sourceMedium": "google / organic",
+        "eventCount": 352,
+        "engagedSessions": 36,
+        "sessions": 63,
+        "totalUsers": 62
+      },
+      {
         "date": "20260912",
         "channelGroup": "Direct",
         "sourceMedium": "(direct) / (none)",
@@ -11338,9 +11353,18 @@
         "channelGroup": "Organic Search",
         "sourceMedium": "google / organic",
         "eventCount": 281,
-        "engagedSessions": 28,
+        "engagedSessions": 36,
         "sessions": 56,
         "totalUsers": 56
+      },
+      {
+        "date": "20261223",
+        "channelGroup": "Direct",
+        "sourceMedium": "(direct) / (none)",
+        "eventCount": 278,
+        "engagedSessions": 23,
+        "sessions": 71,
+        "totalUsers": 71
       },
       {
         "date": "20261108",
@@ -12783,15 +12807,6 @@
         "totalUsers": 27
       },
       {
-        "date": "20261222",
-        "channelGroup": "Organic Search",
-        "sourceMedium": "google / organic",
-        "eventCount": 118,
-        "engagedSessions": 11,
-        "sessions": 16,
-        "totalUsers": 16
-      },
-      {
         "date": "20260822",
         "channelGroup": "Organic Search",
         "sourceMedium": "google / organic",
@@ -13591,6 +13606,15 @@
         "engagedSessions": 7,
         "sessions": 8,
         "totalUsers": 8
+      },
+      {
+        "date": "20261222",
+        "channelGroup": "Referral",
+        "sourceMedium": "framer.com / referral",
+        "eventCount": 83,
+        "engagedSessions": 7,
+        "sessions": 7,
+        "totalUsers": 7
       },
       {
         "date": "20260213",
@@ -16068,15 +16092,6 @@
         "totalUsers": 8
       },
       {
-        "date": "20261222",
-        "channelGroup": "Referral",
-        "sourceMedium": "framer.com / referral",
-        "eventCount": 47,
-        "engagedSessions": 2,
-        "sessions": 3,
-        "totalUsers": 3
-      },
-      {
         "date": "20260102",
         "channelGroup": "Referral",
         "sourceMedium": "sites.contify.com / referral",
@@ -17254,6 +17269,15 @@
         "engagedSessions": 1,
         "sessions": 6,
         "totalUsers": 6
+      },
+      {
+        "date": "20261222",
+        "channelGroup": "Organic Social - LinkedIn",
+        "sourceMedium": "linkedin.com / referral",
+        "eventCount": 40,
+        "engagedSessions": 5,
+        "sessions": 7,
+        "totalUsers": 7
       },
       {
         "date": "20260128",
@@ -18480,6 +18504,15 @@
         "totalUsers": 5
       },
       {
+        "date": "20261223",
+        "channelGroup": "Organic Search",
+        "sourceMedium": "google / organic",
+        "eventCount": 36,
+        "engagedSessions": 4,
+        "sessions": 7,
+        "totalUsers": 7
+      },
+      {
         "date": "20260209",
         "channelGroup": "Referral",
         "sourceMedium": "statics.teams.cdn.office.net / referral",
@@ -19060,7 +19093,7 @@
         "channelGroup": "Referral",
         "sourceMedium": "accounts.google.com / referral",
         "eventCount": 34,
-        "engagedSessions": 3,
+        "engagedSessions": 4,
         "sessions": 6,
         "totalUsers": 6
       },
@@ -23349,6 +23382,15 @@
         "totalUsers": 5
       },
       {
+        "date": "20261222",
+        "channelGroup": "Organic Social - LinkedIn",
+        "sourceMedium": "LinkedIn / video",
+        "eventCount": 24,
+        "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
         "date": "20260116",
         "channelGroup": "Referral",
         "sourceMedium": "chatgpt.com / referral",
@@ -23887,6 +23929,15 @@
         "engagedSessions": 3,
         "sessions": 5,
         "totalUsers": 5
+      },
+      {
+        "date": "20261222",
+        "channelGroup": "AI Referrals",
+        "sourceMedium": "chatgpt.com / ai-assistant",
+        "eventCount": 23,
+        "engagedSessions": 4,
+        "sessions": 6,
+        "totalUsers": 6
       },
       {
         "date": "20260104",
@@ -25297,7 +25348,7 @@
         "channelGroup": "Referral",
         "sourceMedium": "framer.com / referral",
         "eventCount": 21,
-        "engagedSessions": 3,
+        "engagedSessions": 4,
         "sessions": 4,
         "totalUsers": 4
       },
@@ -27156,6 +27207,15 @@
         "totalUsers": 2
       },
       {
+        "date": "20261222",
+        "channelGroup": "Referral",
+        "sourceMedium": "accounts.google.com / referral",
+        "eventCount": 19,
+        "engagedSessions": 3,
+        "sessions": 5,
+        "totalUsers": 5
+      },
+      {
         "date": "20260105",
         "channelGroup": "Organic Social",
         "sourceMedium": "lm.facebook.com / referral",
@@ -28198,15 +28258,6 @@
         "engagedSessions": 2,
         "sessions": 3,
         "totalUsers": 3
-      },
-      {
-        "date": "20261222",
-        "channelGroup": "Organic Social - LinkedIn",
-        "sourceMedium": "linkedin.com / referral",
-        "eventCount": 18,
-        "engagedSessions": 1,
-        "sessions": 1,
-        "totalUsers": 1
       },
       {
         "date": "20260105",
@@ -33076,6 +33127,24 @@
         "engagedSessions": 3,
         "sessions": 3,
         "totalUsers": 3
+      },
+      {
+        "date": "20261222",
+        "channelGroup": "AI Referrals",
+        "sourceMedium": "claude.ai / ai-assistant",
+        "eventCount": 14,
+        "engagedSessions": 2,
+        "sessions": 2,
+        "totalUsers": 2
+      },
+      {
+        "date": "20261223",
+        "channelGroup": "Referral",
+        "sourceMedium": "framer.com / referral",
+        "eventCount": 14,
+        "engagedSessions": 1,
+        "sessions": 5,
+        "totalUsers": 5
       },
       {
         "date": "20260106",
@@ -41232,6 +41301,15 @@
         "totalUsers": 2
       },
       {
+        "date": "20261222",
+        "channelGroup": "Referral",
+        "sourceMedium": "indeed.com / referral",
+        "eventCount": 10,
+        "engagedSessions": 1,
+        "sessions": 2,
+        "totalUsers": 2
+      },
+      {
         "date": "20260102",
         "channelGroup": "Email",
         "sourceMedium": "hs_automation / email",
@@ -44619,6 +44697,15 @@
         "date": "20261219",
         "channelGroup": "Referral",
         "sourceMedium": "indeed.com / referral",
+        "eventCount": 9,
+        "engagedSessions": 1,
+        "sessions": 2,
+        "totalUsers": 2
+      },
+      {
+        "date": "20261222",
+        "channelGroup": "Referral",
+        "sourceMedium": "ycombinator.com / referral",
         "eventCount": 9,
         "engagedSessions": 1,
         "sessions": 2,
@@ -52891,7 +52978,7 @@
         "channelGroup": "Referral",
         "sourceMedium": "product.costar.com / referral",
         "eventCount": 7,
-        "engagedSessions": 0,
+        "engagedSessions": 1,
         "sessions": 1,
         "totalUsers": 1
       },
@@ -52900,7 +52987,7 @@
         "channelGroup": "Referral",
         "sourceMedium": "notionsender.com / referral",
         "eventCount": 7,
-        "engagedSessions": 0,
+        "engagedSessions": 1,
         "sessions": 1,
         "totalUsers": 1
       },
@@ -58552,7 +58639,7 @@
         "channelGroup": "Referral",
         "sourceMedium": "github.com / referral",
         "eventCount": 6,
-        "engagedSessions": 0,
+        "engagedSessions": 1,
         "sessions": 1,
         "totalUsers": 1
       },
@@ -67220,6 +67307,15 @@
         "sourceMedium": "ziprecruiter.com / referral",
         "eventCount": 5,
         "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261222",
+        "channelGroup": "Referral",
+        "sourceMedium": "lastpass.com / referral",
+        "eventCount": 5,
+        "engagedSessions": 0,
         "sessions": 1,
         "totalUsers": 1
       },
@@ -82483,25 +82579,43 @@
         "channelGroup": "Email",
         "sourceMedium": "hs_email / email",
         "eventCount": 4,
-        "engagedSessions": 0,
+        "engagedSessions": 1,
         "sessions": 1,
         "totalUsers": 1
       },
       {
         "date": "20261222",
         "channelGroup": "Referral",
-        "sourceMedium": "accounts.google.com / referral",
+        "sourceMedium": "csdata.lightning.force.com / referral",
         "eventCount": 4,
-        "engagedSessions": 0,
+        "engagedSessions": 1,
         "sessions": 1,
         "totalUsers": 1
       },
       {
         "date": "20261222",
         "channelGroup": "Referral",
-        "sourceMedium": "indeed.com / referral",
+        "sourceMedium": "teams.public.onecdn.static.microsoft / referral",
         "eventCount": 4,
         "engagedSessions": 0,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261223",
+        "channelGroup": "Referral",
+        "sourceMedium": "magiclogix.com / referral",
+        "eventCount": 4,
+        "engagedSessions": 1,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261223",
+        "channelGroup": "Unassigned",
+        "sourceMedium": "news.ycombinator.com / referral",
+        "eventCount": 4,
+        "engagedSessions": 1,
         "sessions": 1,
         "totalUsers": 1
       },
@@ -95468,7 +95582,7 @@
       {
         "date": "20261221",
         "channelGroup": "Unassigned",
-        "sourceMedium": "aioftheday / ",
+        "sourceMedium": "aioftheday / (not set)",
         "eventCount": 3,
         "engagedSessions": 0,
         "sessions": 1,
@@ -95478,6 +95592,15 @@
         "date": "20261222",
         "channelGroup": "AI Referrals",
         "sourceMedium": "gemini.google.com / ai-assistant",
+        "eventCount": 3,
+        "engagedSessions": 0,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
+        "date": "20261222",
+        "channelGroup": "Unassigned",
+        "sourceMedium": "landing-page / web",
         "eventCount": 3,
         "engagedSessions": 0,
         "sessions": 1,
@@ -100299,6 +100422,15 @@
         "totalUsers": 1
       },
       {
+        "date": "20261222",
+        "channelGroup": "Referral",
+        "sourceMedium": "g2crowd.lightning.force.com / referral",
+        "eventCount": 2,
+        "engagedSessions": 0,
+        "sessions": 1,
+        "totalUsers": 1
+      },
+      {
         "date": "20260105",
         "channelGroup": "Unassigned",
         "sourceMedium": "chatgpt.com / (none)",
@@ -101766,6 +101898,10 @@
         "highIntentSessions": 69
       },
       {
+        "date": "20261222",
+        "highIntentSessions": 69
+      },
+      {
         "date": "20261106",
         "highIntentSessions": 68
       },
@@ -102030,10 +102166,6 @@
         "highIntentSessions": 29
       },
       {
-        "date": "20261222",
-        "highIntentSessions": 29
-      },
-      {
         "date": "20260817",
         "highIntentSessions": 28
       },
@@ -102191,6 +102323,10 @@
       },
       {
         "date": "20261010",
+        "highIntentSessions": 16
+      },
+      {
+        "date": "20261223",
         "highIntentSessions": 16
       },
       {
@@ -109177,6 +109313,11 @@
         "sessions": 24
       },
       {
+        "date": "20261222",
+        "pagePath": "/pricing",
+        "sessions": 24
+      },
+      {
         "date": "20260307",
         "pagePath": "/case-studies/6sense-expand-tam",
         "sessions": 23
@@ -110489,6 +110630,11 @@
       {
         "date": "20261216",
         "pagePath": "/pricing",
+        "sessions": 14
+      },
+      {
+        "date": "20261222",
+        "pagePath": "/customers",
         "sessions": 14
       },
       {
@@ -112408,7 +112554,7 @@
       },
       {
         "date": "20261222",
-        "pagePath": "/pricing",
+        "pagePath": "/use-cases/account-based-marketing",
         "sessions": 7
       },
       {
@@ -112882,6 +113028,11 @@
         "sessions": 6
       },
       {
+        "date": "20261222",
+        "pagePath": "/case-studies/launchdarkly",
+        "sessions": 6
+      },
+      {
         "date": "20260204",
         "pagePath": "/case-studies/break-into-new-verticals-5x-your-leads",
         "sessions": 5
@@ -113342,8 +113493,8 @@
         "sessions": 5
       },
       {
-        "date": "20261222",
-        "pagePath": "/customers",
+        "date": "20261223",
+        "pagePath": "/pricing",
         "sessions": 5
       },
       {
@@ -114078,7 +114229,12 @@
       },
       {
         "date": "20261222",
-        "pagePath": "/use-cases/account-based-marketing",
+        "pagePath": "/use-cases/marketing-leaders",
+        "sessions": 4
+      },
+      {
+        "date": "20261223",
+        "pagePath": "/customers",
         "sessions": 4
       },
       {
@@ -115183,7 +115339,12 @@
       },
       {
         "date": "20261222",
-        "pagePath": "/use-cases/marketing-leaders",
+        "pagePath": "/case-studies/simpro",
+        "sessions": 3
+      },
+      {
+        "date": "20261223",
+        "pagePath": "/case-studies/how-genesis-built-an-enterprise-abm-program-with-a-team-of-two",
         "sessions": 3
       },
       {
@@ -117278,6 +117439,16 @@
       },
       {
         "date": "20261222",
+        "pagePath": "/case-studies/andela",
+        "sessions": 2
+      },
+      {
+        "date": "20261222",
+        "pagePath": "/case-studies/netic-aes-save-10-hours-week-on-meeting-prep",
+        "sessions": 2
+      },
+      {
+        "date": "20261222",
         "pagePath": "/case-studies/snowflake-abm",
         "sessions": 2
       },
@@ -117289,6 +117460,16 @@
       {
         "date": "20261222",
         "pagePath": "/use-cases/sales-leaders",
+        "sessions": 2
+      },
+      {
+        "date": "20261223",
+        "pagePath": "/case-studies/launchdarkly",
+        "sessions": 2
+      },
+      {
+        "date": "20261223",
+        "pagePath": "/case-studies/snowflake-abm",
         "sessions": 2
       },
       {
@@ -121543,22 +121724,17 @@
       },
       {
         "date": "20261222",
-        "pagePath": "/case-studies/launchdarkly",
-        "sessions": 1
-      },
-      {
-        "date": "20261222",
-        "pagePath": "/case-studies/netic-aes-save-10-hours-week-on-meeting-prep",
-        "sessions": 1
-      },
-      {
-        "date": "20261222",
-        "pagePath": "/case-studies/simpro",
-        "sessions": 1
-      },
-      {
-        "date": "20261222",
         "pagePath": "/case-studies/singlestore",
+        "sessions": 1
+      },
+      {
+        "date": "20261222",
+        "pagePath": "/use-cases/abm",
+        "sessions": 1
+      },
+      {
+        "date": "20261223",
+        "pagePath": "/case-studies/atomicwork-enterprise-sellers-build-deal-specific-assets-in-5-minutes-with-mutiny",
         "sessions": 1
       }
     ],
@@ -121954,6 +122130,11 @@
         "sessions": 777
       },
       {
+        "isoWeek": "202652",
+        "channelGroup": "Direct",
+        "sessions": 755
+      },
+      {
         "isoWeek": "202603",
         "channelGroup": "Organic Search",
         "sessions": 724
@@ -122077,11 +122258,6 @@
         "isoWeek": "202650",
         "channelGroup": "Organic Search",
         "sessions": 475
-      },
-      {
-        "isoWeek": "202652",
-        "channelGroup": "Direct",
-        "sessions": 466
       },
       {
         "isoWeek": "202633",
@@ -122434,6 +122610,11 @@
         "sessions": 128
       },
       {
+        "isoWeek": "202652",
+        "channelGroup": "Organic Search",
+        "sessions": 128
+      },
+      {
         "isoWeek": "202627",
         "channelGroup": "Organic Social - LinkedIn",
         "sessions": 127
@@ -122574,11 +122755,6 @@
         "sessions": 74
       },
       {
-        "isoWeek": "202652",
-        "channelGroup": "Organic Search",
-        "sessions": 74
-      },
-      {
         "isoWeek": "202619",
         "channelGroup": "Unassigned",
         "sessions": 70
@@ -122706,6 +122882,11 @@
       {
         "isoWeek": "202650",
         "channelGroup": "Organic Social - LinkedIn",
+        "sessions": 54
+      },
+      {
+        "isoWeek": "202652",
+        "channelGroup": "Referral",
         "sessions": 54
       },
       {
@@ -122914,11 +123095,6 @@
         "sessions": 33
       },
       {
-        "isoWeek": "202652",
-        "channelGroup": "Referral",
-        "sessions": 33
-      },
-      {
         "isoWeek": "202607",
         "channelGroup": "Unassigned",
         "sessions": 32
@@ -123089,6 +123265,11 @@
         "sessions": 19
       },
       {
+        "isoWeek": "202652",
+        "channelGroup": "AI Referrals",
+        "sessions": 19
+      },
+      {
         "isoWeek": "202604",
         "channelGroup": "Organic Social",
         "sessions": 18
@@ -123189,6 +123370,11 @@
         "sessions": 15
       },
       {
+        "isoWeek": "202652",
+        "channelGroup": "Organic Social - LinkedIn",
+        "sessions": 15
+      },
+      {
         "isoWeek": "202621",
         "channelGroup": "Organic Social - Twitter",
         "sessions": 14
@@ -123274,11 +123460,6 @@
         "sessions": 11
       },
       {
-        "isoWeek": "202652",
-        "channelGroup": "AI Referrals",
-        "sessions": 11
-      },
-      {
         "isoWeek": "202604",
         "channelGroup": "Email",
         "sessions": 10
@@ -123321,11 +123502,6 @@
       {
         "isoWeek": "202635",
         "channelGroup": "Email",
-        "sessions": 8
-      },
-      {
-        "isoWeek": "202652",
-        "channelGroup": "Organic Social - LinkedIn",
         "sessions": 8
       },
       {
@@ -123386,6 +123562,11 @@
       {
         "isoWeek": "202646",
         "channelGroup": "Organic Social - Twitter",
+        "sessions": 5
+      },
+      {
+        "isoWeek": "202652",
+        "channelGroup": "Unassigned",
         "sessions": 5
       },
       {
@@ -123476,11 +123657,6 @@
       {
         "isoWeek": "202651",
         "channelGroup": "Email",
-        "sessions": 3
-      },
-      {
-        "isoWeek": "202652",
-        "channelGroup": "Unassigned",
         "sessions": 3
       },
       {
@@ -123738,7 +123914,7 @@
       {
         "yearMonth": "202612",
         "channelGroup": "Direct",
-        "sessions": 7126
+        "sessions": 7278
       },
       {
         "yearMonth": "202608",
@@ -123821,14 +123997,14 @@
         "sessions": 1669
       },
       {
+        "yearMonth": "202612",
+        "channelGroup": "Organic Search",
+        "sessions": 1484
+      },
+      {
         "yearMonth": "202606",
         "channelGroup": "Unassigned",
         "sessions": 1478
-      },
-      {
-        "yearMonth": "202612",
-        "channelGroup": "Organic Search",
-        "sessions": 1431
       },
       {
         "yearMonth": "202606",
@@ -123913,7 +124089,7 @@
       {
         "yearMonth": "202612",
         "channelGroup": "Referral",
-        "sessions": 433
+        "sessions": 454
       },
       {
         "yearMonth": "202605",
@@ -123968,7 +124144,7 @@
       {
         "yearMonth": "202612",
         "channelGroup": "Organic Social - LinkedIn",
-        "sessions": 193
+        "sessions": 200
       },
       {
         "yearMonth": "202610",
@@ -124021,19 +124197,19 @@
         "sessions": 158
       },
       {
+        "yearMonth": "202612",
+        "channelGroup": "AI Referrals",
+        "sessions": 150
+      },
+      {
         "yearMonth": "202609",
         "channelGroup": "Unassigned",
         "sessions": 142
       },
       {
         "yearMonth": "202612",
-        "channelGroup": "AI Referrals",
-        "sessions": 142
-      },
-      {
-        "yearMonth": "202612",
         "channelGroup": "Unassigned",
-        "sessions": 134
+        "sessions": 136
       },
       {
         "yearMonth": "202608",
@@ -124443,12 +124619,12 @@
         "sessions": 1716
       },
       {
-        "isoWeek": "202601",
-        "sessions": 778
+        "isoWeek": "202652",
+        "sessions": 979
       },
       {
-        "isoWeek": "202652",
-        "sessions": 596
+        "isoWeek": "202601",
+        "sessions": 778
       }
     ],
     "file9": [
@@ -124498,17 +124674,17 @@
       },
       {
         "yearMonth": "202612",
-        "sessions": 9595
+        "sessions": 9834
       }
     ],
     "periodTotals": {
       "thisWeek": {
         "label": "This Week (so far)",
         "startDate": "2026-12-21",
-        "endDate": "2026-12-22",
-        "sessions": 596,
+        "endDate": "2026-12-23",
+        "sessions": 979,
         "fiscalQuarter": null,
-        "refreshedAt": "2026-12-22T16:54:03.386Z"
+        "refreshedAt": "2026-12-23T16:37:23.289Z"
       },
       "lastWeek": {
         "label": "Last Week",
@@ -124516,62 +124692,62 @@
         "endDate": "2026-12-20",
         "sessions": 3053,
         "fiscalQuarter": null,
-        "refreshedAt": "2026-12-22T16:54:03.386Z"
+        "refreshedAt": "2026-12-23T16:37:23.289Z"
       },
       "last4Weeks": {
         "label": "Last 4 Weeks (incl. current)",
         "startDate": "2026-11-30",
-        "endDate": "2026-12-22",
-        "sessions": 11463,
+        "endDate": "2026-12-23",
+        "sessions": 11717,
         "fiscalQuarter": null,
-        "refreshedAt": "2026-12-22T16:54:03.386Z"
+        "refreshedAt": "2026-12-23T16:37:23.289Z"
       },
       "quarterToDate": {
         "label": "Fiscal Q4 to Date",
         "startDate": "2026-11-01",
-        "endDate": "2026-12-22",
-        "sessions": 30793,
+        "endDate": "2026-12-23",
+        "sessions": 31056,
         "fiscalQuarter": 4,
-        "refreshedAt": "2026-12-22T16:54:03.386Z"
+        "refreshedAt": "2026-12-23T16:37:23.289Z"
       },
       "fiscalYTD": {
         "label": "Fiscal YTD",
         "startDate": "2026-02-01",
-        "endDate": "2026-12-22",
-        "sessions": 1180526,
+        "endDate": "2026-12-23",
+        "sessions": 1180906,
         "fiscalQuarter": 4,
-        "refreshedAt": "2026-12-22T16:54:03.386Z"
+        "refreshedAt": "2026-12-23T16:37:23.289Z"
       }
     },
     "periodChannels": {
       "thisWeek": {
         "label": "This Week (so far)",
         "startDate": "2026-12-21",
-        "endDate": "2026-12-22",
+        "endDate": "2026-12-23",
         "channels": [
           {
             "channel": "Direct",
-            "sessions": 466
+            "sessions": 755
           },
           {
             "channel": "Organic Search",
-            "sessions": 74
+            "sessions": 128
           },
           {
             "channel": "Referral",
-            "sessions": 33
+            "sessions": 54
           },
           {
             "channel": "AI Referrals",
-            "sessions": 11
+            "sessions": 19
           },
           {
             "channel": "Organic Social - LinkedIn",
-            "sessions": 8
+            "sessions": 15
           },
           {
             "channel": "Unassigned",
-            "sessions": 3
+            "sessions": 5
           },
           {
             "channel": "Email",
@@ -124621,31 +124797,31 @@
       "last4Weeks": {
         "label": "Last 4 Weeks (incl. current)",
         "startDate": "2026-11-30",
-        "endDate": "2026-12-22",
+        "endDate": "2026-12-23",
         "channels": [
           {
             "channel": "Direct",
-            "sessions": 8794
+            "sessions": 8966
           },
           {
             "channel": "Organic Search",
-            "sessions": 1535
+            "sessions": 1589
           },
           {
             "channel": "Referral",
-            "sessions": 466
+            "sessions": 487
           },
           {
             "channel": "Organic Social - LinkedIn",
-            "sessions": 230
+            "sessions": 237
           },
           {
             "channel": "AI Referrals",
-            "sessions": 146
+            "sessions": 154
           },
           {
             "channel": "Unassigned",
-            "sessions": 141
+            "sessions": 143
           },
           {
             "channel": "Email",
@@ -124664,31 +124840,31 @@
       "quarterToDate": {
         "label": "Fiscal Q4 to Date",
         "startDate": "2026-11-01",
-        "endDate": "2026-12-22",
+        "endDate": "2026-12-23",
         "channels": [
           {
             "channel": "Direct",
-            "sessions": 23964
+            "sessions": 24127
           },
           {
             "channel": "Organic Search",
-            "sessions": 3972
+            "sessions": 4023
           },
           {
             "channel": "Referral",
-            "sessions": 1367
+            "sessions": 1388
           },
           {
             "channel": "Organic Social - LinkedIn",
-            "sessions": 926
+            "sessions": 933
           },
           {
             "channel": "Unassigned",
-            "sessions": 432
+            "sessions": 434
           },
           {
             "channel": "AI Referrals",
-            "sessions": 305
+            "sessions": 313
           },
           {
             "channel": "Email",
@@ -124707,23 +124883,23 @@
       "fiscalYTD": {
         "label": "Fiscal YTD",
         "startDate": "2026-02-01",
-        "endDate": "2026-12-22",
+        "endDate": "2026-12-23",
         "channels": [
           {
             "channel": "Direct",
-            "sessions": 1103670
+            "sessions": 1103657
           },
           {
             "channel": "Organic Search",
-            "sessions": 42709
+            "sessions": 42765
           },
           {
             "channel": "Referral",
-            "sessions": 9697
+            "sessions": 9728
           },
           {
             "channel": "Unassigned",
-            "sessions": 7065
+            "sessions": 7064
           },
           {
             "channel": "Organic Social",
@@ -124731,7 +124907,7 @@
           },
           {
             "channel": "Organic Social - LinkedIn",
-            "sessions": 3091
+            "sessions": 3093
           },
           {
             "channel": "Email",
@@ -124739,7 +124915,7 @@
           },
           {
             "channel": "AI Referrals",
-            "sessions": 1387
+            "sessions": 1395
           },
           {
             "channel": "Organic Social - Twitter",
@@ -125130,7 +125306,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -125492,7 +125669,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -125854,7 +126032,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 1,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -126216,7 +126395,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -126578,7 +126758,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -126940,7 +127121,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 2
+          "20261222": 2,
+          "20261223": 0
         }
       },
       {
@@ -127302,7 +127484,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -127664,7 +127847,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -128026,7 +128210,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -128388,7 +128573,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -128750,7 +128936,8 @@
           "20261219": 0,
           "20261220": 1,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -129112,7 +129299,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -129474,7 +129662,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -129836,7 +130025,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -130198,7 +130388,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -130560,7 +130751,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -130922,7 +131114,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -131284,7 +131477,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -131646,7 +131840,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -132008,7 +132203,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -132370,7 +132566,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -132732,7 +132929,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -133094,7 +133292,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -133456,7 +133655,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -133818,7 +134018,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -134180,7 +134381,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -134542,7 +134744,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -134904,7 +135107,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -135266,7 +135470,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -135628,7 +135833,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -135990,7 +136196,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -136352,7 +136559,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -136714,7 +136922,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -137076,7 +137285,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -137438,7 +137648,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -137800,7 +138011,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -138162,7 +138374,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -138524,7 +138737,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -138886,7 +139100,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -139248,7 +139463,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -139610,7 +139826,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -139972,7 +140189,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -140334,7 +140552,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -140696,7 +140915,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -141058,7 +141278,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -141420,7 +141641,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -141782,7 +142004,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -142144,7 +142367,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -142506,7 +142730,8 @@
           "20261219": 0,
           "20261220": 1,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -142868,7 +143093,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -143230,7 +143456,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -143592,7 +143819,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -143954,7 +144182,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -144316,7 +144545,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -144678,7 +144908,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -145040,7 +145271,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -145402,7 +145634,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -145764,7 +145997,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -146126,7 +146360,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -146488,7 +146723,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -146850,7 +147086,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -147212,7 +147449,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -147574,7 +147812,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -147936,7 +148175,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -148298,7 +148538,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -148660,7 +148901,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -149022,7 +149264,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -149384,7 +149627,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -149746,7 +149990,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -150108,7 +150353,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -150470,7 +150716,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -150832,7 +151079,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -151194,7 +151442,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -151556,7 +151805,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -151918,7 +152168,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -152280,7 +152531,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -152642,7 +152894,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -153004,7 +153257,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -153366,7 +153620,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -153728,7 +153983,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -154090,7 +154346,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -154452,7 +154709,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -154814,7 +155072,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -155176,7 +155435,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -155538,7 +155798,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -155900,7 +156161,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -156262,7 +156524,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -156624,7 +156887,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -156986,7 +157250,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -157348,7 +157613,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -157710,7 +157976,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -158072,7 +158339,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -158434,7 +158702,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -158796,7 +159065,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -159158,7 +159428,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -159520,7 +159791,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -159882,7 +160154,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -160244,7 +160517,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -160606,7 +160880,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -160968,7 +161243,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -161330,7 +161606,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -161692,7 +161969,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -162054,7 +162332,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -162416,7 +162695,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -162778,7 +163058,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -163140,7 +163421,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -163502,7 +163784,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -163864,7 +164147,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -164226,7 +164510,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -164588,7 +164873,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -164950,7 +165236,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -165312,7 +165599,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -165674,7 +165962,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -166036,7 +166325,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -166398,7 +166688,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -166760,7 +167051,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -167122,7 +167414,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -167484,7 +167777,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -167846,7 +168140,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -168208,7 +168503,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -168570,7 +168866,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -168932,7 +169229,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -169294,7 +169592,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -169656,7 +169955,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -170018,7 +170318,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -170380,7 +170681,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -170742,7 +171044,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -171104,7 +171407,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -171466,7 +171770,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -171828,7 +172133,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -172190,7 +172496,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -172552,7 +172859,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -172914,7 +173222,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -173276,7 +173585,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -173638,7 +173948,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -174000,7 +174311,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -174362,7 +174674,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -174724,7 +175037,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -175086,7 +175400,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -175448,7 +175763,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -175810,7 +176126,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -176172,7 +176489,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -176534,7 +176852,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -176896,7 +177215,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -177258,7 +177578,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -177620,7 +177941,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -177982,7 +178304,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -178344,7 +178667,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -178706,7 +179030,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -179068,7 +179393,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -179430,7 +179756,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -179792,7 +180119,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -180154,7 +180482,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -180516,7 +180845,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -180878,7 +181208,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -181240,7 +181571,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -181602,7 +181934,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -181964,7 +182297,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -182326,7 +182660,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -182688,7 +183023,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -183050,7 +183386,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -183412,7 +183749,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -183774,7 +184112,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -184136,7 +184475,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -184498,7 +184838,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -184860,7 +185201,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -185222,7 +185564,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -185584,7 +185927,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -185946,7 +186290,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -186308,7 +186653,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -186670,7 +187016,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -187032,7 +187379,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -187394,7 +187742,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -187756,7 +188105,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -188118,7 +188468,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -188480,7 +188831,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -188842,7 +189194,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -189204,7 +189557,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -189566,7 +189920,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -189928,7 +190283,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -190290,7 +190646,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -190652,7 +191009,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -191014,7 +191372,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -191376,7 +191735,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -191738,7 +192098,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -192100,7 +192461,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -192462,7 +192824,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -192824,7 +193187,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -193186,7 +193550,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -193548,7 +193913,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -193910,7 +194276,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -194272,7 +194639,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -194634,7 +195002,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -194996,7 +195365,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -195358,7 +195728,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -195720,7 +196091,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -196082,7 +196454,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -196444,7 +196817,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -196806,7 +197180,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -197168,7 +197543,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -197530,7 +197906,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -197892,7 +198269,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -198254,7 +198632,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -198616,7 +198995,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -198978,7 +199358,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -199340,7 +199721,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -199702,7 +200084,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -200064,7 +200447,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -200426,7 +200810,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -200788,7 +201173,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -201150,7 +201536,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -201512,7 +201899,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -201874,7 +202262,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -202236,7 +202625,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -202598,7 +202988,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -202960,7 +203351,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -203322,7 +203714,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -203684,7 +204077,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -204046,7 +204440,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -204408,7 +204803,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -204770,7 +205166,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -205132,7 +205529,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -205494,7 +205892,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -205856,7 +206255,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -206218,7 +206618,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -206580,7 +206981,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -206942,7 +207344,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -207304,7 +207707,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -207666,7 +208070,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -208028,7 +208433,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -208390,7 +208796,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -208752,7 +209159,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -209114,7 +209522,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -209476,7 +209885,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -209838,7 +210248,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -210200,7 +210611,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -210562,7 +210974,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -210924,7 +211337,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -211286,7 +211700,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -211648,7 +212063,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -212010,7 +212426,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -212372,7 +212789,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -212734,7 +213152,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -213096,7 +213515,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -213458,7 +213878,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -213820,7 +214241,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -214182,7 +214604,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -214544,7 +214967,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -214906,7 +215330,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -215268,7 +215693,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -215630,7 +216056,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -215992,7 +216419,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -216354,7 +216782,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -216716,7 +217145,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -217078,7 +217508,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -217440,7 +217871,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -217802,7 +218234,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -218164,7 +218597,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -218526,7 +218960,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -218888,7 +219323,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -219250,7 +219686,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -219612,7 +220049,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -219974,7 +220412,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -220336,7 +220775,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -220698,7 +221138,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -221060,7 +221501,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -221422,7 +221864,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -221784,7 +222227,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -222146,7 +222590,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -222508,7 +222953,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -222870,7 +223316,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -223232,7 +223679,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -223594,7 +224042,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -223956,7 +224405,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -224318,7 +224768,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -224680,7 +225131,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -225042,7 +225494,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -225404,7 +225857,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -225766,7 +226220,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -226128,7 +226583,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -226490,7 +226946,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -226852,7 +227309,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -227214,7 +227672,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -227576,7 +228035,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -227938,7 +228398,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -228300,7 +228761,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -228662,7 +229124,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -229024,7 +229487,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -229386,7 +229850,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -229748,7 +230213,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -230110,7 +230576,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -230472,7 +230939,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -230834,7 +231302,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -231196,7 +231665,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -231558,7 +232028,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -231920,7 +232391,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -232282,7 +232754,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -232644,7 +233117,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -233006,7 +233480,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -233368,7 +233843,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -233730,7 +234206,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -234092,7 +234569,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -234454,7 +234932,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -234816,7 +235295,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -235178,7 +235658,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -235540,7 +236021,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -235902,7 +236384,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -236264,7 +236747,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -236626,7 +237110,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -236988,7 +237473,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -237350,7 +237836,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -237712,7 +238199,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -238074,7 +238562,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -238436,7 +238925,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -238798,7 +239288,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -239160,7 +239651,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -239522,7 +240014,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -239884,7 +240377,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -240246,7 +240740,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -240608,7 +241103,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -240970,7 +241466,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -241332,7 +241829,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -241694,7 +242192,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -242056,7 +242555,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -242418,7 +242918,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -242780,7 +243281,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -243142,7 +243644,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -243504,7 +244007,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -243866,7 +244370,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -244228,7 +244733,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -244590,7 +245096,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -244952,7 +245459,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -245314,7 +245822,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -245676,7 +246185,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -246038,7 +246548,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -246400,7 +246911,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -246762,7 +247274,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -247124,7 +247637,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -247486,7 +248000,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -247848,7 +248363,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -248210,7 +248726,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -248572,7 +249089,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -248934,7 +249452,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -249296,7 +249815,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -249658,7 +250178,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -250020,7 +250541,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -250382,7 +250904,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -250744,7 +251267,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -251106,7 +251630,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -251468,7 +251993,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -251830,7 +252356,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -252192,7 +252719,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -252554,7 +253082,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -252916,7 +253445,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -253278,7 +253808,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -253640,7 +254171,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -254002,7 +254534,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -254364,7 +254897,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -254726,7 +255260,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -255088,7 +255623,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -255450,7 +255986,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -255812,7 +256349,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -256174,7 +256712,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -256536,7 +257075,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -256898,7 +257438,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -257260,7 +257801,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -257622,7 +258164,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -257984,7 +258527,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -258346,7 +258890,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -258708,7 +259253,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -259070,7 +259616,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -259432,7 +259979,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -259794,7 +260342,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -260156,7 +260705,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -260518,7 +261068,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -260880,7 +261431,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -261242,7 +261794,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -261604,7 +262157,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -261966,7 +262520,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -262328,7 +262883,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -262690,7 +263246,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -263052,7 +263609,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -263414,7 +263972,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -263776,7 +264335,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -264138,7 +264698,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -264500,7 +265061,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -264862,7 +265424,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -265224,7 +265787,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -265586,7 +266150,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -265948,7 +266513,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -266310,7 +266876,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -266672,7 +267239,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -267034,7 +267602,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -267396,7 +267965,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -267758,7 +268328,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -268120,7 +268691,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -268482,7 +269054,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -268844,7 +269417,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -269206,7 +269780,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -269568,7 +270143,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -269930,7 +270506,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -270292,7 +270869,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -270654,7 +271232,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -271016,7 +271595,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -271378,7 +271958,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -271740,7 +272321,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -272102,7 +272684,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -272464,7 +273047,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -272826,7 +273410,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -273188,7 +273773,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -273550,7 +274136,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -273912,7 +274499,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -274274,7 +274862,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -274636,7 +275225,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -274998,7 +275588,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -275360,7 +275951,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -275722,7 +276314,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -276084,7 +276677,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -276446,7 +277040,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -276808,7 +277403,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -277170,7 +277766,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -277532,7 +278129,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -277894,7 +278492,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -278256,7 +278855,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -278618,7 +279218,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -278980,7 +279581,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -279342,7 +279944,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -279704,7 +280307,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -280066,7 +280670,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -280428,7 +281033,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -280790,7 +281396,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -281152,7 +281759,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -281514,7 +282122,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -281876,7 +282485,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -282238,7 +282848,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -282600,7 +283211,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -282962,7 +283574,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -283324,7 +283937,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -283686,7 +284300,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -284048,7 +284663,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -284410,7 +285026,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -284772,7 +285389,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -285134,7 +285752,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -285496,7 +286115,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -285858,7 +286478,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -286220,7 +286841,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -286582,7 +287204,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -286944,7 +287567,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -287306,7 +287930,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -287668,7 +288293,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -288030,7 +288656,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -288392,7 +289019,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -288754,7 +289382,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -289116,7 +289745,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -289478,7 +290108,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -289840,7 +290471,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -290202,7 +290834,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -290564,7 +291197,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -290926,7 +291560,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -291288,7 +291923,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -291650,7 +292286,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -292012,7 +292649,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -292374,7 +293012,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -292736,7 +293375,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -293098,7 +293738,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -293460,7 +294101,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -293822,7 +294464,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -294184,7 +294827,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -294546,7 +295190,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -294908,7 +295553,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -295270,7 +295916,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -295632,7 +296279,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -295994,7 +296642,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -296356,7 +297005,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -296718,7 +297368,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -297080,7 +297731,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -297442,7 +298094,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -297804,7 +298457,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -298166,7 +298820,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -298528,7 +299183,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -298890,7 +299546,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -299252,7 +299909,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -299614,7 +300272,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -299976,7 +300635,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -300338,7 +300998,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -300700,7 +301361,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -301062,7 +301724,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -301424,7 +302087,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -301786,7 +302450,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -302148,7 +302813,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -302510,7 +303176,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -302872,7 +303539,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -303234,7 +303902,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -303596,7 +304265,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -303958,7 +304628,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -304320,7 +304991,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -304682,7 +305354,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -305044,7 +305717,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -305406,7 +306080,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -305768,7 +306443,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -306130,7 +306806,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -306492,7 +307169,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -306854,7 +307532,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -307216,7 +307895,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -307578,7 +308258,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -307940,7 +308621,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -308302,7 +308984,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -308664,7 +309347,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -309026,7 +309710,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -309388,7 +310073,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -309750,7 +310436,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -310112,7 +310799,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -310474,7 +311162,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -310836,7 +311525,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -311198,7 +311888,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -311560,7 +312251,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -311922,7 +312614,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -312284,7 +312977,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -312646,7 +313340,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -313008,7 +313703,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -313370,7 +314066,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -313732,7 +314429,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -314094,7 +314792,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -314456,7 +315155,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -314818,7 +315518,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -315180,7 +315881,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -315542,7 +316244,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -315904,7 +316607,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -316266,7 +316970,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -316628,7 +317333,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -316990,7 +317696,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -317352,7 +318059,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -317714,7 +318422,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -318076,7 +318785,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -318438,7 +319148,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -318800,7 +319511,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -319162,7 +319874,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -319524,7 +320237,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -319886,7 +320600,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -320248,7 +320963,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -320610,7 +321326,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -320972,7 +321689,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -321334,7 +322052,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -321696,7 +322415,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -322058,7 +322778,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -322420,7 +323141,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -322782,7 +323504,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -323144,7 +323867,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -323506,7 +324230,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -323868,7 +324593,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -324230,7 +324956,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -324592,7 +325319,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -324954,7 +325682,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -325316,7 +326045,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -325678,7 +326408,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -326040,7 +326771,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -326402,7 +327134,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -326764,7 +327497,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -327126,7 +327860,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -327488,7 +328223,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -327850,7 +328586,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -328212,7 +328949,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -328574,7 +329312,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -328936,7 +329675,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -329298,7 +330038,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -329660,7 +330401,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -330022,7 +330764,8 @@
           "20261219": 1,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -330384,7 +331127,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -330746,7 +331490,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -331108,7 +331853,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -331470,7 +332216,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -331832,7 +332579,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -332194,7 +332942,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -332556,7 +333305,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -332918,7 +333668,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -333280,7 +334031,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -333642,7 +334394,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -334004,7 +334757,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -334366,7 +335120,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -334728,7 +335483,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -335090,7 +335846,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -335452,7 +336209,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -335814,7 +336572,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -336176,7 +336935,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -336538,7 +337298,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -336900,7 +337661,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -337262,7 +338024,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -337624,7 +338387,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -337986,7 +338750,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       },
       {
@@ -338348,7 +339113,8 @@
           "20261219": 0,
           "20261220": 0,
           "20261221": 0,
-          "20261222": 0
+          "20261222": 0,
+          "20261223": 0
         }
       }
     ],
@@ -338708,9 +339474,10 @@
       "20261219": 0,
       "20261220": 0,
       "20261221": 0,
-      "20261222": 0
+      "20261222": 1,
+      "20261223": 0
     },
-    "pulledAt": "2026-12-22T17:09:14.423Z"
+    "pulledAt": "2026-12-23T16:42:45.893Z"
   },
   "hubspot": {
     "enterpriseDeals": [
@@ -340137,6 +340904,6 @@
         "source": "DIRECT_TRAFFIC"
       }
     ],
-    "pulledAt": "2026-12-22T17:09:06.683Z"
+    "pulledAt": "2026-12-23T16:42:39.049Z"
   }
 }

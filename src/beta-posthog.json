@@ -1,7 +1,7 @@
 {
   "_emailsMasked": true,
   "source": "PostHog project 381053 (dashboard 2240501 logic)",
-  "pulledAt": "2026-12-22T17:08:52.151Z",
+  "pulledAt": "2026-12-23T16:42:24.619Z",
   "rolloutStart": "2026-10-21",
   "rolloutStartUtc": "2026-10-21T01:00:00Z",
   "tz": "America/New_York",
@@ -11,7 +11,7 @@
     "cal": 70,
     "rec": 80,
     "perms": 77,
-    "a1": 26,
+    "a1": 27,
     "a2": 11
   },
   "creators": [
@@ -3681,6 +3681,7 @@
       "email": "a•••••@airwallex.com",
       "orgUtc": "2026-12-10T13:09:20.231Z",
       "org": "2026-12-10T08:09",
+      "a1": "2026-12-22T16:40",
       "orgs": [
         {
           "co": "3068ee44-86b0-4de9-b1a9-33f91d58ea49",
