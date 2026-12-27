@@ -200,7 +200,11 @@ if (src.endsWith('.csv')) {
   // as-is (the never-completed rule stays unchanged historically). No rows are
   // added; a fill is skipped if the user already has a row for that company.
   const FILL_FROM = '2026-10-21';
-  const allUsersFile = files.filter((f) => f.startsWith('all_users')).sort().pop();
+  // Metabase names the export either all_users*.csv or _customer_health__all_users_*.csv
+  // (Dec 27 2026). Newest by the timestamp in the name; an undated file is used only if no dated one exists.
+  const allUsersStamp = (f) => (f.match(/\d{4}-\d{2}-\d{2}T[\d_.]+/) || [''])[0];
+  const allUsersFile = files.filter((f) => /^(_customer_health__)?all_users/.test(f))
+    .sort((x, y) => allUsersStamp(x).localeCompare(allUsersStamp(y))).pop();
   if (allUsersFile) {
     const coByUser = new Map();
     for (const u of readTable(path.join(src, allUsersFile), ['id', 'company_id'])) if (u.company_id) coByUser.set(u.id, u.company_id);
