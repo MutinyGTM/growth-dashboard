@@ -16,7 +16,6 @@ One page tracking Mutiny's self-serve (PLG) funnel, plus AI-engine visibility.
   4. **Paid** — self-serve companies paying in Stripe, and the users in them
   5. **Retained** — do paying companies keep paying (monthly cohorts), credits used
   6. **Expanding** — not built yet
-- **AEO tab:** add `?aeo` to the URL. Shows Mutiny's visibility in AI answers (Peec), what AI reads, a backlog and outreach list.
 - **Filter by** (top of page): **Granularity** (Daily / Weekly / Monthly) and **Date range** (presets like last 30 days, this quarter, or a custom range). Default: Daily, from Oct 21 2026 to the latest data. Quarters and years are **fiscal** (the year starts Feb 1).
 
 ### Where the numbers come from
@@ -30,7 +29,6 @@ One page tracking Mutiny's self-serve (PLG) funnel, plus AI-engine visibility.
 | **HubSpot** | Enterprise meetings (deals entering Stage 0/1), original source per sign up |
 | **Amplitude** | Channel answer totals and accepted invites, as a backup only |
 | **GA4** (workbook download) | Still pulled; its cards are hidden |
-| **Peec AI** | AEO tab |
 
 ---
 
@@ -46,20 +44,18 @@ Do these in order. Steps marked **Cowork** are things you ask Claude to do; the 
    - **GA4:** GA4 Dashboard Feed → Extensions → Apps Script → run `refreshGA4()` → download the whole workbook as `data/master-feed.xlsx`.
    - **Metabase:** put the latest CSVs (including `all_users.csv`) in `data/data-queries/`. A scheduled job downloads them each morning to `~/Metabase Exports/growth-dashboard`.
    - **Framer:** export a small Framer Analytics CSV (yesterday → today) into `data/framer/`. Keep the older files there.
-3. **Refresh Peec** — tell Cowork: *"refresh data/peec.json"* **(Cowork)**. This appends the last **full** day to `data/peec-v2.json` (today's partial day is skipped because it would misstate visibility).
-4. **Pull the data:**
+3. **Pull the data:**
    ```sh
    npm run pull-data
    ```
    This pulls Stripe, PostHog and HubSpot, ingests the Metabase / Framer / GA4 files, and writes the reports. **If it prints a Stripe STOP** (a self-serve customer on an annual plan), decide how to handle that customer, then run `node scripts/pull-stripe.mjs` on its own.
-5. **Review the reports** — Cowork summarizes `reports/unusual-activity.md` (multi-company sign ups, domain bursts, spikes) and `reports/org-creators-compare.html` (PostHog vs dashboard org creators). Nothing is excluded without your OK.
-6. **Refresh AEO** — tell Cowork: *"refresh AEO"* **(Cowork)**. Follows `data/aeo/REFRESH.md`. Must run after `pull-data` and before the build.
-7. **Build WITHOUT re-pulling:**
+4. **Review the reports** — Cowork summarizes `reports/unusual-activity.md` (multi-company sign ups, domain bursts, spikes) and `reports/org-creators-compare.html` (PostHog vs dashboard org creators). Nothing is excluded without your OK.
+5. **Build WITHOUT re-pulling:**
    ```sh
    npm run build:nodata
    ```
    This first masks every email in the dashboard's data files (`j•••••@acme.com`) because the repo and site are public. Real emails stay in `data/unmasked/` on your Mac only.
-8. **Commit & push** (GitHub Pages rebuilds in ~60–90s):
+6. **Commit & push** (GitHub Pages rebuilds in ~60–90s):
    ```sh
    git add . && git commit -m "data refresh" && git push
    ```
@@ -102,6 +98,5 @@ Do these in order. Steps marked **Cowork** are things you ask Claude to do; the 
 | Sign up | Org creator; PostHog Organization Created from Oct 21 2026 |
 | Activated | A2 = recorded 3 meetings (from Oct 29 2026) |
 | Fiscal year | Starts Feb 1 |
-| Refresh | inputs → `npm run pull-data` → refresh AEO → `npm run build:nodata` → push |
-| AEO tab | add `?aeo` to the URL |
+| Refresh | inputs → `npm run pull-data` → `npm run build:nodata` → push |
 | Deploy | `git push` to `main` (Pages rebuilds ~60–90s) |

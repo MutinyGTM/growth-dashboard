@@ -8,16 +8,17 @@ For the plain-English refresh steps and metric definitions, see `DASHBOARD_GUIDE
 
 ## What this is
 
-One React/Recharts dashboard tracking Mutiny's PLG funnel: website visitors → sign ups → activated → paid → retained → expanding, plus an AEO (AI-engine visibility) tab. Repo: `github.com/MutinyGTM/growth-dashboard`. Built with Vite + vite-plugin-singlefile into one self-contained `dist/index.html` (~9 MB, mostly `src/data.json`); deploys to GitHub Pages on every push to `main` via `.github/workflows/deploy.yml`.
+One React/Recharts dashboard tracking Mutiny's PLG funnel: website visitors → sign ups → activated → paid → retained → expanding. Repo: `github.com/MutinyGTM/growth-dashboard`. Built with Vite + vite-plugin-singlefile into one self-contained `dist/index.html` (~9 MB, mostly `src/data.json`); deploys to GitHub Pages on every push to `main` via `.github/workflows/deploy.yml`.
 
 ### Routes
 
-There is **one page and no query-param routes** except `?aeo`:
+There is **one page and no query-param routes**:
 
 | URL | Shows |
 |---|---|
 | *(none)* | The dashboard. Tabs are hash links: `#visitors`, `#signup` (default), `#activation`, `#paid`, `#retained`, `#expanding` |
-| `?aeo` | Adds the AEO tab next to the funnel tabs (`#aeo` opens it directly) |
+
+Removed Dec 27 2026: `?aeo` (the AEO tab; old links land on the default page). Its components (`aeo_*.jsx`), `src/aeo.json` and `data/aeo/` are still in the repo but nothing on the page loads them.
 
 Removed Dec 15 2026: `?original` (the old dashboard, `mutiny_growth_dashboard.jsx`, deleted), `?posthog` (PostHog-built signup rows for comparison, deleted), `?beta` (old links still land on the default page).
 
@@ -90,6 +91,8 @@ Metabase CSVs: a launchd job (`npm run install-metabase-schedule`, `scripts/pull
 ---
 
 ## The Peec refresh (AEO tab)
+
+**Not part of the daily refresh since Dec 27 2026:** the AEO tab was removed from the dashboard. Kept for reference.
 
 - `data/peec.json` is **frozen** at Oct 27 2026 (old prompt set). Never append to it.
 - `data/peec-v2.json` is the live series since the Oct 28 2026 Peec reset (145 prompts, 6 topics). "Refresh Peec" = append the last **full** day here. `aeo_peec_charts.jsx` imports both files directly; `pull-data` doesn't touch them.
